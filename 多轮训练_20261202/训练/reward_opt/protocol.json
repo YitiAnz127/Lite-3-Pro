@@ -1,0 +1,204 @@
+{
+  "model_sha256": "80c8620ef5aa7995b1324c033cf0f971ec5d3ffb6a38bd12f34e9530ec7e8bfc",
+  "parameters": [
+    "person_threshold",
+    "lift_factor",
+    "traversal_speed",
+    "cruise_speed"
+  ],
+  "parameter_bounds": [
+    [
+      0.22,
+      0.46
+    ],
+    [
+      0.72,
+      1.28
+    ],
+    [
+      0.24,
+      0.36
+    ],
+    [
+      0.32,
+      0.43
+    ]
+  ],
+  "initial": {
+    "person_threshold": 0.34,
+    "lift_factor": 1.0,
+    "traversal_speed": 0.32,
+    "cruise_speed": 0.39
+  },
+  "variant": "stable",
+  "stability": 1.0,
+  "mujoco": "3.3.7",
+  "onnxruntime": "1.20.1",
+  "fit": [
+    [
+      "stress",
+      "threshold",
+      7200013
+    ],
+    [
+      "stress",
+      "curb",
+      7200013
+    ],
+    [
+      "stress",
+      "ramp",
+      7200013
+    ],
+    [
+      "stress",
+      "pedestrian",
+      7200013
+    ],
+    [
+      "stress",
+      "edge",
+      7200013
+    ],
+    [
+      "stress",
+      "depth_loss",
+      7200013
+    ],
+    [
+      "regular",
+      "indoor",
+      7200037
+    ],
+    [
+      "regular",
+      "sidewalk",
+      7200037
+    ]
+  ],
+  "confirmation": [
+    [
+      "stress",
+      "threshold",
+      7250051
+    ],
+    [
+      "stress",
+      "curb",
+      7250051
+    ],
+    [
+      "stress",
+      "ramp",
+      7250051
+    ],
+    [
+      "stress",
+      "pedestrian",
+      7250051
+    ],
+    [
+      "stress",
+      "edge",
+      7250051
+    ],
+    [
+      "stress",
+      "depth_loss",
+      7250051
+    ],
+    [
+      "regular",
+      "indoor",
+      7250087
+    ],
+    [
+      "regular",
+      "sidewalk",
+      7250087
+    ]
+  ],
+  "monitor": [
+    [
+      "stress",
+      "threshold",
+      7300007
+    ],
+    [
+      "stress",
+      "curb",
+      7300007
+    ],
+    [
+      "stress",
+      "ramp",
+      7300007
+    ],
+    [
+      "stress",
+      "pedestrian",
+      7300007
+    ],
+    [
+      "stress",
+      "edge",
+      7300007
+    ],
+    [
+      "stress",
+      "depth_loss",
+      7300007
+    ],
+    [
+      "stress",
+      "threshold",
+      7300043
+    ],
+    [
+      "stress",
+      "curb",
+      7300043
+    ],
+    [
+      "stress",
+      "ramp",
+      7300043
+    ],
+    [
+      "stress",
+      "pedestrian",
+      7300043
+    ],
+    [
+      "stress",
+      "edge",
+      7300043
+    ],
+    [
+      "stress",
+      "depth_loss",
+      7300043
+    ]
+  ],
+  "rng_seed": 20261202,
+  "population": 8,
+  "max_generations": 10,
+  "ranking": [
+    "fewest unsafe",
+    "most passed",
+    "highest mean reward"
+  ],
+  "monitor_used_for": "Plateau and fresh final verification only",
+  "evaluation": "All episode measurements are fresh; no cached episode scores.",
+  "initial_sidecar_sha256": null,
+  "source_sha256": {
+    "policy.py": "56567e47e74d096026a9c2dced0cbfcd90e91777ba5b112178d3bd98da1e0aa9",
+    "avoidance.py": "610cd3231ce9e29e03c4d87b56b08bdc8716d1c5fd280ef37e348ba6bdcdbcd9",
+    "evaluate.py": "bd1614c8dd3d8dfd204ab404588aa2266eb03ab1987eeb4066801baa2301813c",
+    "stress.py": "e01b5363a23d2e93061f1c11fbb9233c5981b41611d8e66975a9636e02506a1b",
+    "robot.py": "0163ba840edadb7dfc25c618d3de1453cacae7adc4ca924e5be6e8f40122d50a",
+    "tune_commands.py": "0fa689c30718e39c60d08a6b5247d3e09fb3701bff0119de8f2df40ca509fa26",
+    "reward_fit.py": "ce1000828bcf517836c72489ba545b92260523f80946d79e998a9bd70c87b357",
+    "stable_control.py": "1ce3f8060ae7dfb2c3882439e0190a329fdde33e79e1e3c570422f0ced58b752"
+  }
+}

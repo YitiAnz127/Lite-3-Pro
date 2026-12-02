@@ -1,0 +1,130 @@
+{
+  "method": "bounded episodic return search",
+  "settings": {
+    "person_threshold": 0.34,
+    "lift_factor": 1.0,
+    "traversal_speed": 0.32,
+    "cruise_speed": 0.39
+  },
+  "selected": "nominal",
+  "candidates": {
+    "nominal": {
+      "person_threshold": 0.34,
+      "lift_factor": 1.0,
+      "traversal_speed": 0.32,
+      "cruise_speed": 0.39
+    },
+    "slow": {
+      "person_threshold": 0.3,
+      "lift_factor": 0.94,
+      "traversal_speed": 0.29,
+      "cruise_speed": 0.36
+    },
+    "high_step": {
+      "person_threshold": 0.34,
+      "lift_factor": 1.2,
+      "traversal_speed": 0.32,
+      "cruise_speed": 0.39
+    },
+    "high_early": {
+      "person_threshold": 0.29,
+      "lift_factor": 1.14,
+      "traversal_speed": 0.3,
+      "cruise_speed": 0.38
+    },
+    "low_brisk": {
+      "person_threshold": 0.35,
+      "lift_factor": 0.82,
+      "traversal_speed": 0.35,
+      "cruise_speed": 0.42
+    },
+    "mid_quick": {
+      "person_threshold": 0.33,
+      "lift_factor": 1.06,
+      "traversal_speed": 0.345,
+      "cruise_speed": 0.415
+    },
+    "high_quick": {
+      "person_threshold": 0.315,
+      "lift_factor": 1.17,
+      "traversal_speed": 0.35,
+      "cruise_speed": 0.405
+    },
+    "gentle": {
+      "person_threshold": 0.365,
+      "lift_factor": 0.89,
+      "traversal_speed": 0.28,
+      "cruise_speed": 0.37
+    }
+  },
+  "search": {
+    "nominal": {
+      "unsafe": 0,
+      "passed": 12,
+      "total": 14,
+      "mean_return": 7.527242358979413
+    },
+    "slow": {
+      "unsafe": 0,
+      "passed": 13,
+      "total": 14,
+      "mean_return": 7.955224150085696
+    },
+    "high_step": {
+      "unsafe": 1,
+      "passed": 11,
+      "total": 14,
+      "mean_return": 5.752457040563438
+    },
+    "high_early": {
+      "unsafe": 4,
+      "passed": 10,
+      "total": 14,
+      "mean_return": 2.15367927164968
+    },
+    "low_brisk": {
+      "unsafe": 0,
+      "passed": 13,
+      "total": 14,
+      "mean_return": 8.196562706862808
+    },
+    "mid_quick": {
+      "unsafe": 1,
+      "passed": 10,
+      "total": 14,
+      "mean_return": 4.989035807406758
+    },
+    "high_quick": {
+      "unsafe": 0,
+      "passed": 13,
+      "total": 14,
+      "mean_return": 8.179684832033335
+    },
+    "gentle": {
+      "unsafe": 1,
+      "passed": 11,
+      "total": 14,
+      "mean_return": 5.498207661193425
+    }
+  },
+  "confirmation": {
+    "nominal": {
+      "unsafe": 0,
+      "passed": 14,
+      "total": 14,
+      "mean_return": 8.73586173417126
+    },
+    "low_brisk": {
+      "unsafe": 0,
+      "passed": 12,
+      "total": 14,
+      "mean_return": 7.482135259264368
+    },
+    "high_quick": {
+      "unsafe": 0,
+      "passed": 10,
+      "total": 14,
+      "mean_return": 6.095191415509005
+    }
+  }
+}

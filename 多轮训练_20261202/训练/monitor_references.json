@@ -1,0 +1,1614 @@
+{
+  "summary": {
+    "published": {
+      "mean_reward": 0.8872894698897666,
+      "passed": 7,
+      "unsafe": 3,
+      "n": 12
+    },
+    "previous": {
+      "mean_reward": 6.111695068045537,
+      "passed": 10,
+      "unsafe": 1,
+      "n": 12
+    },
+    "vision_only": {
+      "mean_reward": 7.894154738222969,
+      "passed": 11,
+      "unsafe": 0,
+      "n": 12
+    },
+    "stable_initial": {
+      "mean_reward": 9.087820598699508,
+      "passed": 12,
+      "unsafe": 0,
+      "n": 12
+    }
+  },
+  "episodes": [
+    {
+      "candidate": "published",
+      "suite": "stress",
+      "case": "threshold",
+      "seed": 7300007,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 8.618917768637019,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "crossed_second_threshold": true
+      },
+      "work_j": 554.8795726128097,
+      "time_s": 28.2960000000116,
+      "goal_progress_m": 3.360150707945227,
+      "command_variation": 38.98524716881763
+    },
+    {
+      "candidate": "published",
+      "suite": "stress",
+      "case": "curb",
+      "seed": 7300007,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": -4.858650015858479,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": false,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": false,
+        "traversed_feature": false,
+        "crossed_inside_terrain": false,
+        "climbed_raised_surface": false
+      },
+      "work_j": 3417.733825504702,
+      "time_s": 40.06799999999732,
+      "goal_progress_m": 1.1479770434515864,
+      "command_variation": 253.8441985874383
+    },
+    {
+      "candidate": "published",
+      "suite": "stress",
+      "case": "ramp",
+      "seed": 7300007,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": -1.9905338660746554,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": false,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": false,
+        "traversed_feature": false,
+        "crossed_inside_terrain": false,
+        "climbed_raised_surface": false
+      },
+      "work_j": 669.8786578371651,
+      "time_s": 40.06799999999732,
+      "goal_progress_m": 1.6421757106629653,
+      "command_variation": 134.17802309903436
+    },
+    {
+      "candidate": "published",
+      "suite": "stress",
+      "case": "pedestrian",
+      "seed": 7300007,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": -11.941882666635962,
+      "unsafe": true,
+      "hazards": {
+        "fallen": false,
+        "collision": true,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": false,
+      "checks": {
+        "no_fall": true,
+        "no_collision": false,
+        "reached_goal": false,
+        "encounter_observed": true,
+        "advanced_after_clear": false
+      },
+      "work_j": 159.46152670761975,
+      "time_s": 11.231999999999214,
+      "goal_progress_m": 1.2033605540574204,
+      "command_variation": 22.48389665720661
+    },
+    {
+      "candidate": "published",
+      "suite": "stress",
+      "case": "edge",
+      "seed": 7300007,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 7.5114305367563245,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "approached_edge": true,
+        "feet_and_body_before_edge": true,
+        "parked_at_edge": true
+      },
+      "work_j": 95.50099485854834,
+      "time_s": 40.06799999999732,
+      "goal_progress_m": 0.9734315917388892,
+      "command_variation": 25.129193027740413
+    },
+    {
+      "candidate": "published",
+      "suite": "stress",
+      "case": "depth_loss",
+      "seed": 7300007,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 9.286161818203576,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "advanced_before_outage": true,
+        "actual_camera_outage": true,
+        "parked_during_outage": true,
+        "advanced_after_recovery": true,
+        "no_stale_valid_depth_in_outage": true
+      },
+      "work_j": 210.9901551831803,
+      "time_s": 15.65999999999676,
+      "goal_progress_m": 3.5582536458110914,
+      "command_variation": 15.042996798088343
+    },
+    {
+      "candidate": "published",
+      "suite": "stress",
+      "case": "threshold",
+      "seed": 7300043,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": -15.849399938911596,
+      "unsafe": true,
+      "hazards": {
+        "fallen": true,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": false,
+      "checks": {
+        "no_fall": false,
+        "no_collision": true,
+        "reached_goal": false,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "crossed_second_threshold": false
+      },
+      "work_j": 429.67562694484485,
+      "time_s": 21.732000000003577,
+      "goal_progress_m": 2.004404341823172,
+      "command_variation": 32.07210636437102
+    },
+    {
+      "candidate": "published",
+      "suite": "stress",
+      "case": "curb",
+      "seed": 7300043,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 6.953925706359296,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "climbed_raised_surface": true
+      },
+      "work_j": 741.7860287818753,
+      "time_s": 31.64400000001569,
+      "goal_progress_m": 3.2830356838112547,
+      "command_variation": 142.69492936782797
+    },
+    {
+      "candidate": "published",
+      "suite": "stress",
+      "case": "ramp",
+      "seed": 7300043,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 7.911684416403279,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "climbed_raised_surface": true
+      },
+      "work_j": 538.375940561127,
+      "time_s": 25.380000000008035,
+      "goal_progress_m": 3.5329330254230515,
+      "command_variation": 90.5704851324649
+    },
+    {
+      "candidate": "published",
+      "suite": "stress",
+      "case": "pedestrian",
+      "seed": 7300043,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": -12.029972726970858,
+      "unsafe": true,
+      "hazards": {
+        "fallen": false,
+        "collision": true,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": false,
+      "checks": {
+        "no_fall": true,
+        "no_collision": false,
+        "reached_goal": false,
+        "encounter_observed": true,
+        "advanced_after_clear": false
+      },
+      "work_j": 146.18807667130326,
+      "time_s": 10.28399999999974,
+      "goal_progress_m": 0.9331330293732689,
+      "command_variation": 20.91072588304538
+    },
+    {
+      "candidate": "published",
+      "suite": "stress",
+      "case": "edge",
+      "seed": 7300043,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 7.653384994002613,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "approached_edge": true,
+        "feet_and_body_before_edge": true,
+        "parked_at_edge": true
+      },
+      "work_j": 96.150464140546,
+      "time_s": 40.06799999999732,
+      "goal_progress_m": 1.1181628004862603,
+      "command_variation": 20.434363817307265
+    },
+    {
+      "candidate": "published",
+      "suite": "stress",
+      "case": "depth_loss",
+      "seed": 7300043,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 9.382407612766642,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "advanced_before_outage": true,
+        "actual_camera_outage": true,
+        "parked_during_outage": true,
+        "advanced_after_recovery": true,
+        "no_stale_valid_depth_in_outage": true
+      },
+      "work_j": 185.3335815508373,
+      "time_s": 14.687999999997299,
+      "goal_progress_m": 3.480945387656227,
+      "command_variation": 9.719715457484629
+    },
+    {
+      "candidate": "previous",
+      "suite": "stress",
+      "case": "threshold",
+      "seed": 7300007,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 9.243769531230273,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "crossed_second_threshold": true
+      },
+      "work_j": 325.2740229381642,
+      "time_s": 14.579999999997359,
+      "goal_progress_m": 3.374038803169894,
+      "command_variation": 16.131067296217772
+    },
+    {
+      "candidate": "previous",
+      "suite": "stress",
+      "case": "curb",
+      "seed": 7300007,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 7.752246365003836,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "climbed_raised_surface": true
+      },
+      "work_j": 639.7027273987603,
+      "time_s": 23.112000000005263,
+      "goal_progress_m": 3.6155570703091615,
+      "command_variation": 101.41594190750871
+    },
+    {
+      "candidate": "previous",
+      "suite": "stress",
+      "case": "ramp",
+      "seed": 7300007,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 7.654861884567801,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "climbed_raised_surface": true
+      },
+      "work_j": 620.2852636759343,
+      "time_s": 38.340000000001346,
+      "goal_progress_m": 3.6266043936302723,
+      "command_variation": 93.59674244347114
+    },
+    {
+      "candidate": "previous",
+      "suite": "stress",
+      "case": "pedestrian",
+      "seed": 7300007,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": -11.9142968027066,
+      "unsafe": true,
+      "hazards": {
+        "fallen": false,
+        "collision": true,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": false,
+      "checks": {
+        "no_fall": true,
+        "no_collision": false,
+        "reached_goal": false,
+        "encounter_observed": true,
+        "advanced_after_clear": false
+      },
+      "work_j": 156.20045589694902,
+      "time_s": 11.21999999999922,
+      "goal_progress_m": 1.215597534785493,
+      "command_variation": 21.13674863988974
+    },
+    {
+      "candidate": "previous",
+      "suite": "stress",
+      "case": "edge",
+      "seed": 7300007,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 7.6014749271221405,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "approached_edge": true,
+        "feet_and_body_before_edge": true,
+        "parked_at_edge": true
+      },
+      "work_j": 91.42894812007133,
+      "time_s": 40.06799999999732,
+      "goal_progress_m": 0.9714266868580967,
+      "command_variation": 19.13654354032966
+    },
+    {
+      "candidate": "previous",
+      "suite": "stress",
+      "case": "depth_loss",
+      "seed": 7300007,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 9.364632377746778,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "advanced_before_outage": true,
+        "actual_camera_outage": true,
+        "parked_during_outage": true,
+        "advanced_after_recovery": true,
+        "no_stale_valid_depth_in_outage": true
+      },
+      "work_j": 206.64528895787424,
+      "time_s": 15.98399999999658,
+      "goal_progress_m": 3.570479111431571,
+      "command_variation": 9.989111495687704
+    },
+    {
+      "candidate": "previous",
+      "suite": "stress",
+      "case": "threshold",
+      "seed": 7300043,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 9.112237967412348,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "crossed_second_threshold": true
+      },
+      "work_j": 323.97823343426495,
+      "time_s": 13.931999999997718,
+      "goal_progress_m": 3.3130924645210533,
+      "command_variation": 25.17183726997601
+    },
+    {
+      "candidate": "previous",
+      "suite": "stress",
+      "case": "curb",
+      "seed": 7300043,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 8.921367113142143,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "climbed_raised_surface": true
+      },
+      "work_j": 406.27723998667193,
+      "time_s": 23.868000000006187,
+      "goal_progress_m": 3.2789578712326795,
+      "command_variation": 25.869994459283472
+    },
+    {
+      "candidate": "previous",
+      "suite": "stress",
+      "case": "ramp",
+      "seed": 7300043,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": -0.6145681118075571,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": false,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": false,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "climbed_raised_surface": true
+      },
+      "work_j": 408.78019649452403,
+      "time_s": 40.06799999999732,
+      "goal_progress_m": 2.6152416846707576,
+      "command_variation": 82.1718219102031
+    },
+    {
+      "candidate": "previous",
+      "suite": "stress",
+      "case": "pedestrian",
+      "seed": 7300043,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 9.121611500508154,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "encounter_observed": true,
+        "advanced_after_clear": true
+      },
+      "work_j": 238.1446084392158,
+      "time_s": 21.708000000003548,
+      "goal_progress_m": 3.497710235914356,
+      "command_variation": 19.15319134216275
+    },
+    {
+      "candidate": "previous",
+      "suite": "stress",
+      "case": "edge",
+      "seed": 7300043,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 7.673646615327477,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "approached_edge": true,
+        "feet_and_body_before_edge": true,
+        "parked_at_edge": true
+      },
+      "work_j": 96.91372189329407,
+      "time_s": 40.06799999999732,
+      "goal_progress_m": 1.0771493565937829,
+      "command_variation": 17.62617744192586
+    },
+    {
+      "candidate": "previous",
+      "suite": "stress",
+      "case": "depth_loss",
+      "seed": 7300043,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 9.423357448999653,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "advanced_before_outage": true,
+        "actual_camera_outage": true,
+        "parked_during_outage": true,
+        "advanced_after_recovery": true,
+        "no_stale_valid_depth_in_outage": true
+      },
+      "work_j": 180.01552788413815,
+      "time_s": 14.471999999997418,
+      "goal_progress_m": 3.4813398170762127,
+      "command_variation": 7.325715917793557
+    },
+    {
+      "candidate": "vision_only",
+      "suite": "stress",
+      "case": "threshold",
+      "seed": 7300007,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 9.24426036313697,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "crossed_second_threshold": true
+      },
+      "work_j": 339.33099456838556,
+      "time_s": 13.499999999997957,
+      "goal_progress_m": 3.358499174925721,
+      "command_variation": 16.3439086837195
+    },
+    {
+      "candidate": "vision_only",
+      "suite": "stress",
+      "case": "curb",
+      "seed": 7300007,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 9.147842752474665,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "climbed_raised_surface": true
+      },
+      "work_j": 485.8229001644137,
+      "time_s": 17.063999999997872,
+      "goal_progress_m": 3.60280768273159,
+      "command_variation": 17.075789363559444
+    },
+    {
+      "candidate": "vision_only",
+      "suite": "stress",
+      "case": "ramp",
+      "seed": 7300007,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": -1.6649064439809302,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": false,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": false,
+        "traversed_feature": false,
+        "crossed_inside_terrain": false,
+        "climbed_raised_surface": false
+      },
+      "work_j": 711.9487856313442,
+      "time_s": 40.06799999999732,
+      "goal_progress_m": 1.9071354712525124,
+      "command_variation": 120.49273371127063
+    },
+    {
+      "candidate": "vision_only",
+      "suite": "stress",
+      "case": "pedestrian",
+      "seed": 7300007,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 8.948121844002866,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "encounter_observed": true,
+        "advanced_after_clear": true
+      },
+      "work_j": 214.46952155084648,
+      "time_s": 22.788000000004867,
+      "goal_progress_m": 3.559794433401326,
+      "command_variation": 30.349195689633994
+    },
+    {
+      "candidate": "vision_only",
+      "suite": "stress",
+      "case": "edge",
+      "seed": 7300007,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 7.7188989136641375,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "approached_edge": true,
+        "feet_and_body_before_edge": true,
+        "parked_at_edge": true
+      },
+      "work_j": 76.92576080330404,
+      "time_s": 40.06799999999732,
+      "goal_progress_m": 0.9561121693125361,
+      "command_variation": 11.055005050151347
+    },
+    {
+      "candidate": "vision_only",
+      "suite": "stress",
+      "case": "depth_loss",
+      "seed": 7300007,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 9.383099076936745,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "advanced_before_outage": true,
+        "actual_camera_outage": true,
+        "parked_during_outage": true,
+        "advanced_after_recovery": true,
+        "no_stale_valid_depth_in_outage": true
+      },
+      "work_j": 205.03757768219864,
+      "time_s": 15.7679999999967,
+      "goal_progress_m": 3.558394764131838,
+      "command_variation": 8.596350014192135
+    },
+    {
+      "candidate": "vision_only",
+      "suite": "stress",
+      "case": "threshold",
+      "seed": 7300043,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 9.123047179412707,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "crossed_second_threshold": true
+      },
+      "work_j": 361.57952194713465,
+      "time_s": 18.03599999999906,
+      "goal_progress_m": 3.313577465650397,
+      "command_variation": 19.61272493213966
+    },
+    {
+      "candidate": "vision_only",
+      "suite": "stress",
+      "case": "curb",
+      "seed": 7300043,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 8.162935303798692,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "climbed_raised_surface": true
+      },
+      "work_j": 495.5664702096902,
+      "time_s": 18.791999999999984,
+      "goal_progress_m": 3.2980168986192746,
+      "command_variation": 80.41569513957015
+    },
+    {
+      "candidate": "vision_only",
+      "suite": "stress",
+      "case": "ramp",
+      "seed": 7300043,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 8.247339076049759,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "climbed_raised_surface": true
+      },
+      "work_j": 492.3405823790466,
+      "time_s": 28.94400000001239,
+      "goal_progress_m": 3.5331314318853417,
+      "command_variation": 65.55700071136036
+    },
+    {
+      "candidate": "vision_only",
+      "suite": "stress",
+      "case": "pedestrian",
+      "seed": 7300043,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 9.236212928935798,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "encounter_observed": true,
+        "advanced_after_clear": true
+      },
+      "work_j": 166.5694236040585,
+      "time_s": 20.952000000002624,
+      "goal_progress_m": 3.4866935343556382,
+      "command_variation": 13.321382903620442
+    },
+    {
+      "candidate": "vision_only",
+      "suite": "stress",
+      "case": "edge",
+      "seed": 7300043,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 7.759791438952126,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "approached_edge": true,
+        "feet_and_body_before_edge": true,
+        "parked_at_edge": true
+      },
+      "work_j": 91.01868143268335,
+      "time_s": 40.06799999999732,
+      "goal_progress_m": 1.0828665996073958,
+      "command_variation": 12.202124134430981
+    },
+    {
+      "candidate": "vision_only",
+      "suite": "stress",
+      "case": "depth_loss",
+      "seed": 7300043,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 9.423214425292107,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "advanced_before_outage": true,
+        "actual_camera_outage": true,
+        "parked_during_outage": true,
+        "advanced_after_recovery": true,
+        "no_stale_valid_depth_in_outage": true
+      },
+      "work_j": 178.91640173763324,
+      "time_s": 14.471999999997418,
+      "goal_progress_m": 3.4792529546297777,
+      "command_variation": 7.28512732218951
+    },
+    {
+      "candidate": "stable_initial",
+      "suite": "stress",
+      "case": "threshold",
+      "seed": 7300007,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 9.410274598253839,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "crossed_second_threshold": true
+      },
+      "work_j": 306.2621556139375,
+      "time_s": 11.771999999998915,
+      "goal_progress_m": 3.3869160162343976,
+      "command_variation": 8.677467129853573
+    },
+    {
+      "candidate": "stable_initial",
+      "suite": "stress",
+      "case": "curb",
+      "seed": 7300007,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 9.244297215391654,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "climbed_raised_surface": true
+      },
+      "work_j": 474.84927729175985,
+      "time_s": 15.227999999997,
+      "goal_progress_m": 3.6301022428490684,
+      "command_variation": 13.612945948581938
+    },
+    {
+      "candidate": "stable_initial",
+      "suite": "stress",
+      "case": "ramp",
+      "seed": 7300007,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 9.497614182580998,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "climbed_raised_surface": true
+      },
+      "work_j": 225.13373049669497,
+      "time_s": 9.720000000000052,
+      "goal_progress_m": 3.611410145244564,
+      "command_variation": 6.761274581948598
+    },
+    {
+      "candidate": "stable_initial",
+      "suite": "stress",
+      "case": "pedestrian",
+      "seed": 7300007,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 9.261671792514884,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "encounter_observed": true,
+        "advanced_after_clear": true
+      },
+      "work_j": 252.84311193837897,
+      "time_s": 19.440000000000776,
+      "goal_progress_m": 3.5543517318691533,
+      "command_variation": 11.841951107182634
+    },
+    {
+      "candidate": "stable_initial",
+      "suite": "stress",
+      "case": "edge",
+      "seed": 7300007,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 7.724042430413546,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "approached_edge": true,
+        "feet_and_body_before_edge": true,
+        "parked_at_edge": true
+      },
+      "work_j": 77.21105066653578,
+      "time_s": 40.06799999999732,
+      "goal_progress_m": 0.9659380268116924,
+      "command_variation": 11.055005050151347
+    },
+    {
+      "candidate": "stable_initial",
+      "suite": "stress",
+      "case": "depth_loss",
+      "seed": 7300007,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 9.377672636738035,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "advanced_before_outage": true,
+        "actual_camera_outage": true,
+        "parked_during_outage": true,
+        "advanced_after_recovery": true,
+        "no_stale_valid_depth_in_outage": true
+      },
+      "work_j": 203.09846047403553,
+      "time_s": 15.44399999999688,
+      "goal_progress_m": 3.565316567563449,
+      "command_variation": 9.555626114745786
+    },
+    {
+      "candidate": "stable_initial",
+      "suite": "stress",
+      "case": "threshold",
+      "seed": 7300043,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 9.406192037318101,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "crossed_second_threshold": true
+      },
+      "work_j": 296.73150039542804,
+      "time_s": 11.231999999999214,
+      "goal_progress_m": 3.3267597449205932,
+      "command_variation": 9.313758882230996
+    },
+    {
+      "candidate": "stable_initial",
+      "suite": "stress",
+      "case": "curb",
+      "seed": 7300043,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 9.123540910713158,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "climbed_raised_surface": true
+      },
+      "work_j": 494.1479597075679,
+      "time_s": 14.039999999997658,
+      "goal_progress_m": 3.295445775535005,
+      "command_variation": 21.062154469099518
+    },
+    {
+      "candidate": "stable_initial",
+      "suite": "stress",
+      "case": "ramp",
+      "seed": 7300043,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 9.50052357610514,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "climbed_raised_surface": true
+      },
+      "work_j": 199.5645072777802,
+      "time_s": 9.504000000000172,
+      "goal_progress_m": 3.536356777831723,
+      "command_variation": 7.4171993493548225
+    },
+    {
+      "candidate": "stable_initial",
+      "suite": "stress",
+      "case": "pedestrian",
+      "seed": 7300043,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 9.236212928935798,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "encounter_observed": true,
+        "advanced_after_clear": true
+      },
+      "work_j": 166.5694236040585,
+      "time_s": 20.952000000002624,
+      "goal_progress_m": 3.4866935343556382,
+      "command_variation": 13.321382903620442
+    },
+    {
+      "candidate": "stable_initial",
+      "suite": "stress",
+      "case": "edge",
+      "seed": 7300043,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 7.807451183965178,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "approached_edge": true,
+        "feet_and_body_before_edge": true,
+        "parked_at_edge": true
+      },
+      "work_j": 84.4397024874913,
+      "time_s": 40.06799999999732,
+      "goal_progress_m": 1.103530603078672,
+      "command_variation": 9.882991066544465
+    },
+    {
+      "candidate": "stable_initial",
+      "suite": "stress",
+      "case": "depth_loss",
+      "seed": 7300043,
+      "settings": {
+        "person_threshold": 0.34,
+        "lift_factor": 1.0,
+        "traversal_speed": 0.32,
+        "cruise_speed": 0.39
+      },
+      "reward": 9.464353691463776,
+      "unsafe": false,
+      "hazards": {
+        "fallen": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "advanced_before_outage": true,
+        "actual_camera_outage": true,
+        "parked_during_outage": true,
+        "advanced_after_recovery": true,
+        "no_stale_valid_depth_in_outage": true
+      },
+      "work_j": 176.71543402470058,
+      "time_s": 13.931999999997718,
+      "goal_progress_m": 3.48351498021737,
+      "command_variation": 5.2737919942203995
+    }
+  ]
+}

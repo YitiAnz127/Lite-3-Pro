@@ -1,0 +1,13 @@
+# Preserve the exact bytes fingerprinted in the experiment and acceptance reports.
+* -text
+*.md text eol=lf
+*.cmd text eol=crlf
+*.onnx binary
+*.pt binary
+*.npz binary
+*.zip binary
+*.mp4 binary
+*.png binary
+*.jpg binary
+*.STL binary
+

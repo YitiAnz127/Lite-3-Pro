@@ -1,0 +1,9 @@
+{
+  "settings": {
+    "person_threshold": 0.34,
+    "lift_factor": 1.0,
+    "traversal_speed": 0.32,
+    "cruise_speed": 0.39
+  },
+  "selected": "nominal"
+}

@@ -1,0 +1,76 @@
+{
+  "linux": [
+    {
+      "suite": "historical18",
+      "layout": "threshold",
+      "case": "threshold",
+      "seed": 751063,
+      "n_brace": 7,
+      "old_pass": true,
+      "old_time": 15.44399999999688,
+      "old_work": 549.0236088904867
+    },
+    {
+      "suite": "independent24",
+      "layout": "curb",
+      "case": "curb",
+      "seed": 9100031,
+      "n_brace": 7,
+      "old_pass": true,
+      "old_time": 13.823999999997778,
+      "old_work": 442.5869124091339
+    },
+    {
+      "suite": "independent24",
+      "layout": "curb",
+      "case": "curb",
+      "seed": 9100067,
+      "n_brace": 6,
+      "old_pass": false,
+      "old_time": 7.872000000000964,
+      "old_work": 330.6936911810632
+    }
+  ],
+  "windows": [
+    {
+      "suite": "historical18",
+      "layout": "curb",
+      "case": "curb",
+      "seed": 751001,
+      "n_brace": 7,
+      "old_pass": true,
+      "old_time": 12.311999999998616,
+      "old_work": 338.8595304140096
+    },
+    {
+      "suite": "historical18",
+      "layout": "threshold",
+      "case": "threshold",
+      "seed": 751063,
+      "n_brace": 7,
+      "old_pass": true,
+      "old_time": 14.255999999997538,
+      "old_work": 378.0537614074891
+    },
+    {
+      "suite": "independent24",
+      "layout": "threshold",
+      "case": "threshold",
+      "seed": 9100007,
+      "n_brace": 4,
+      "old_pass": true,
+      "old_time": 23.112000000005263,
+      "old_work": 509.7273542431279
+    },
+    {
+      "suite": "independent24",
+      "layout": "curb",
+      "case": "curb",
+      "seed": 9100031,
+      "n_brace": 7,
+      "old_pass": true,
+      "old_time": 12.311999999998616,
+      "old_work": 353.83800308272936
+    }
+  ]
+}

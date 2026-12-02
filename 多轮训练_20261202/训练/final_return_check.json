@@ -1,0 +1,646 @@
+{
+  "curve": [
+    {
+      "generation": "1",
+      "n": 12,
+      "mean_reward": 9.099975931045096,
+      "passed": 12,
+      "unsafe": 0
+    },
+    {
+      "generation": "2",
+      "n": 12,
+      "mean_reward": 9.032031118027303,
+      "passed": 12,
+      "unsafe": 0
+    },
+    {
+      "generation": "3",
+      "n": 12,
+      "mean_reward": 9.032031118027303,
+      "passed": 12,
+      "unsafe": 0
+    },
+    {
+      "generation": "4",
+      "n": 12,
+      "mean_reward": 9.032031118027303,
+      "passed": 12,
+      "unsafe": 0
+    },
+    {
+      "generation": "5",
+      "n": 12,
+      "mean_reward": 9.032031118027303,
+      "passed": 12,
+      "unsafe": 0
+    },
+    {
+      "generation": "repeat",
+      "n": 12,
+      "mean_reward": 9.032031118027303,
+      "passed": 12,
+      "unsafe": 0
+    }
+  ],
+  "plateau": {
+    "reached": true,
+    "generations": 5,
+    "last4_measured_range": 0.0,
+    "last4_counts_identical": true,
+    "last3_best_reward_improvements": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "retest": {
+    "reached": true,
+    "generations": 5,
+    "last4_measured_range": 0.0,
+    "last4_counts_identical": true,
+    "last3_best_reward_improvements": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "episodes": [
+    {
+      "generation": "1",
+      "case": "threshold",
+      "seed": 7300007,
+      "reward": 9.375235835498927,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "1",
+      "case": "curb",
+      "seed": 7300007,
+      "reward": 9.261888115112011,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "1",
+      "case": "ramp",
+      "seed": 7300007,
+      "reward": 9.497614182580998,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "1",
+      "case": "pedestrian",
+      "seed": 7300007,
+      "reward": 9.261671792514884,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "1",
+      "case": "edge",
+      "seed": 7300007,
+      "reward": 7.724042430413546,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "1",
+      "case": "depth_loss",
+      "seed": 7300007,
+      "reward": 9.377672636738035,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "1",
+      "case": "threshold",
+      "seed": 7300043,
+      "reward": 9.413949500811578,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "1",
+      "case": "curb",
+      "seed": 7300043,
+      "reward": 9.285574951183396,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "1",
+      "case": "ramp",
+      "seed": 7300043,
+      "reward": 9.494043923323035,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "1",
+      "case": "pedestrian",
+      "seed": 7300043,
+      "reward": 9.236212928935798,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "1",
+      "case": "edge",
+      "seed": 7300043,
+      "reward": 7.807451183965178,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "1",
+      "case": "depth_loss",
+      "seed": 7300043,
+      "reward": 9.464353691463776,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "2",
+      "case": "threshold",
+      "seed": 7300007,
+      "reward": 9.025339268047048,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "2",
+      "case": "curb",
+      "seed": 7300007,
+      "reward": 9.155061367699886,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "2",
+      "case": "ramp",
+      "seed": 7300007,
+      "reward": 9.258691170055549,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "2",
+      "case": "pedestrian",
+      "seed": 7300007,
+      "reward": 9.262966052324254,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "2",
+      "case": "edge",
+      "seed": 7300007,
+      "reward": 7.725865572188016,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "2",
+      "case": "depth_loss",
+      "seed": 7300007,
+      "reward": 9.24533977583489,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "2",
+      "case": "threshold",
+      "seed": 7300043,
+      "reward": 9.3481763028697,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "2",
+      "case": "curb",
+      "seed": 7300043,
+      "reward": 9.356404149066442,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "2",
+      "case": "ramp",
+      "seed": 7300043,
+      "reward": 9.505802479697795,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "2",
+      "case": "pedestrian",
+      "seed": 7300043,
+      "reward": 9.218290945514452,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "2",
+      "case": "edge",
+      "seed": 7300043,
+      "reward": 7.817595068825628,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "2",
+      "case": "depth_loss",
+      "seed": 7300043,
+      "reward": 9.464841264203994,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "3",
+      "case": "threshold",
+      "seed": 7300007,
+      "reward": 9.025339268047048,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "3",
+      "case": "curb",
+      "seed": 7300007,
+      "reward": 9.155061367699886,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "3",
+      "case": "ramp",
+      "seed": 7300007,
+      "reward": 9.258691170055549,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "3",
+      "case": "pedestrian",
+      "seed": 7300007,
+      "reward": 9.262966052324254,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "3",
+      "case": "edge",
+      "seed": 7300007,
+      "reward": 7.725865572188016,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "3",
+      "case": "depth_loss",
+      "seed": 7300007,
+      "reward": 9.24533977583489,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "3",
+      "case": "threshold",
+      "seed": 7300043,
+      "reward": 9.3481763028697,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "3",
+      "case": "curb",
+      "seed": 7300043,
+      "reward": 9.356404149066442,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "3",
+      "case": "ramp",
+      "seed": 7300043,
+      "reward": 9.505802479697795,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "3",
+      "case": "pedestrian",
+      "seed": 7300043,
+      "reward": 9.218290945514452,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "3",
+      "case": "edge",
+      "seed": 7300043,
+      "reward": 7.817595068825628,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "3",
+      "case": "depth_loss",
+      "seed": 7300043,
+      "reward": 9.464841264203994,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "4",
+      "case": "threshold",
+      "seed": 7300007,
+      "reward": 9.025339268047048,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "4",
+      "case": "curb",
+      "seed": 7300007,
+      "reward": 9.155061367699886,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "4",
+      "case": "ramp",
+      "seed": 7300007,
+      "reward": 9.258691170055549,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "4",
+      "case": "pedestrian",
+      "seed": 7300007,
+      "reward": 9.262966052324254,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "4",
+      "case": "edge",
+      "seed": 7300007,
+      "reward": 7.725865572188016,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "4",
+      "case": "depth_loss",
+      "seed": 7300007,
+      "reward": 9.24533977583489,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "4",
+      "case": "threshold",
+      "seed": 7300043,
+      "reward": 9.3481763028697,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "4",
+      "case": "curb",
+      "seed": 7300043,
+      "reward": 9.356404149066442,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "4",
+      "case": "ramp",
+      "seed": 7300043,
+      "reward": 9.505802479697795,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "4",
+      "case": "pedestrian",
+      "seed": 7300043,
+      "reward": 9.218290945514452,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "4",
+      "case": "edge",
+      "seed": 7300043,
+      "reward": 7.817595068825628,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "4",
+      "case": "depth_loss",
+      "seed": 7300043,
+      "reward": 9.464841264203994,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "5",
+      "case": "threshold",
+      "seed": 7300007,
+      "reward": 9.025339268047048,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "5",
+      "case": "curb",
+      "seed": 7300007,
+      "reward": 9.155061367699886,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "5",
+      "case": "ramp",
+      "seed": 7300007,
+      "reward": 9.258691170055549,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "5",
+      "case": "pedestrian",
+      "seed": 7300007,
+      "reward": 9.262966052324254,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "5",
+      "case": "edge",
+      "seed": 7300007,
+      "reward": 7.725865572188016,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "5",
+      "case": "depth_loss",
+      "seed": 7300007,
+      "reward": 9.24533977583489,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "5",
+      "case": "threshold",
+      "seed": 7300043,
+      "reward": 9.3481763028697,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "5",
+      "case": "curb",
+      "seed": 7300043,
+      "reward": 9.356404149066442,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "5",
+      "case": "ramp",
+      "seed": 7300043,
+      "reward": 9.505802479697795,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "5",
+      "case": "pedestrian",
+      "seed": 7300043,
+      "reward": 9.218290945514452,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "5",
+      "case": "edge",
+      "seed": 7300043,
+      "reward": 7.817595068825628,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "5",
+      "case": "depth_loss",
+      "seed": 7300043,
+      "reward": 9.464841264203994,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "repeat",
+      "case": "threshold",
+      "seed": 7300007,
+      "reward": 9.025339268047048,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "repeat",
+      "case": "curb",
+      "seed": 7300007,
+      "reward": 9.155061367699886,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "repeat",
+      "case": "ramp",
+      "seed": 7300007,
+      "reward": 9.258691170055549,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "repeat",
+      "case": "pedestrian",
+      "seed": 7300007,
+      "reward": 9.262966052324254,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "repeat",
+      "case": "edge",
+      "seed": 7300007,
+      "reward": 7.725865572188016,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "repeat",
+      "case": "depth_loss",
+      "seed": 7300007,
+      "reward": 9.24533977583489,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "repeat",
+      "case": "threshold",
+      "seed": 7300043,
+      "reward": 9.3481763028697,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "repeat",
+      "case": "curb",
+      "seed": 7300043,
+      "reward": 9.356404149066442,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "repeat",
+      "case": "ramp",
+      "seed": 7300043,
+      "reward": 9.505802479697795,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "repeat",
+      "case": "pedestrian",
+      "seed": 7300043,
+      "reward": 9.218290945514452,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "repeat",
+      "case": "edge",
+      "seed": 7300043,
+      "reward": 7.817595068825628,
+      "passed": true,
+      "unsafe": false
+    },
+    {
+      "generation": "repeat",
+      "case": "depth_loss",
+      "seed": 7300043,
+      "reward": 9.464841264203994,
+      "passed": true,
+      "unsafe": false
+    }
+  ]
+}

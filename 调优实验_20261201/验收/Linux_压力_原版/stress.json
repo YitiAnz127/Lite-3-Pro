@@ -1,0 +1,1876 @@
+{
+  "name": "lite3_stress_20261201_v1",
+  "split": "test",
+  "seeds": [
+    751001,
+    751027,
+    751063
+  ],
+  "cases": {
+    "threshold": "Two separated indoor ridges of different heights; scores both physical crossings.",
+    "curb": "Higher narrow outdoor curb, lateral goal offset and lower traction.",
+    "ramp": "Higher outdoor ramp with lower traction and steeper true pitch.",
+    "pedestrian": "Longer pedestrian dwell in a crossing bordered by two staggered posts; score clearance and resumed progress.",
+    "edge": "Narrow approach with heading offset to a 40 cm physical drop; report minimum foot/trunk clearance.",
+    "depth_loss": "Rough sidewalk, taller joints and a 2.5–3.3 s total camera outage; braking and post-outage walking required."
+  },
+  "criteria": {
+    "time_limit_s": 40.0,
+    "goal_radius_m": 0.4,
+    "pedestrian_corridor_halfwidth_m": 0.65,
+    "pedestrian_encounter_x_m": 1.6,
+    "restore_progress_m": 0.35,
+    "edge_min_approach_m": 0.35,
+    "edge_approach_band_m": 1.25,
+    "edge_hold_s": 1.0,
+    "depth_loss_min_approach_m": 0.25,
+    "braking_allowance_s": 0.5,
+    "stop_drift_m": 0.075,
+    "stop_vx_command_m_s": 0.035,
+    "stop_wz_command_rad_s": 0.15
+  },
+  "model": "多轮训练_20261202/归档/先前默认运行包.zip!/vision.onnx",
+  "model_sha256": "fdde73ff70c256137ca237e52f9363bd5829ae7918044025601422766e9f680d",
+  "control_sidecar": null,
+  "control_sidecar_sha256": null,
+  "policy_root": "多轮训练_20261202/归档/先前默认运行包.zip!/",
+  "policy_sha256": "7b67cec191bc366f9a9644333b263a47ee5c9d2c314f7932ecaadbdc0b70a398",
+  "avoidance_sha256": "610cd3231ce9e29e03c4d87b56b08bdc8716d1c5fd280ef37e348ba6bdcdbcd9",
+  "episodes": [
+    {
+      "work_j": 571.184191028465,
+      "command_variation": 35.07655622658909,
+      "passed": false,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": false,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "crossed_second_threshold": false
+      },
+      "time_s": 40.06799999999732,
+      "origin_xyz_m": [
+        -0.034089470072106116,
+        0.09663981086306694,
+        0.32903350964849676
+      ],
+      "goal_xy_m": [
+        3.8364540887299117,
+        -0.14934247409268453
+      ],
+      "final_xyz_m": [
+        1.56970188544207,
+        0.4824922400099629,
+        0.31999078549058774
+      ],
+      "actual_distance_m": 5.243942887278793,
+      "goal_progress_m": 1.5251880957549915,
+      "goal_distance_m": 2.3531639673119806,
+      "goal_reached": false,
+      "collision": false,
+      "fallen": false,
+      "parked_at_end": false,
+      "mean_actual_planar_speed_m_s": 0.13609332327910123,
+      "input_valid_fraction_mean": 0.7403694968553458,
+      "feature_x_m": 1.43538047224333,
+      "feature_end_x_m": 1.6412336247841055,
+      "crossing_y_m": [
+        -0.035085602978993276,
+        -0.04193290775114096
+      ],
+      "max_base_z_rise_m": 0.02654165588273877,
+      "approach_max_extra_lift_command_m": 0.026789385318756104,
+      "first_pre_feature_extra_lift_distance_m": 0.7695986209988063,
+      "first_in_window_extra_lift_distance_m": 0.7695986209988063,
+      "case": "threshold",
+      "seed": 751001,
+      "mode": "learned",
+      "trace": "threshold_751001_learned.json",
+      "video": null,
+      "max_depth_age_s": 0.10800000000013199,
+      "terrain": {
+        "case": "threshold",
+        "start": [
+          0.0,
+          0.10031376822081897
+        ],
+        "goal": [
+          3.8364540887299117,
+          -0.14934247409268453
+        ],
+        "heading": 0.14687470670238317,
+        "feature_x": 1.43538047224333,
+        "feature_end_x": 1.6412336247841055,
+        "half_width": 1.08,
+        "height": 0.06985382530497662,
+        "boxes": [
+          [
+            1.46038047224333,
+            -1.08,
+            0.06,
+            0.16,
+            0,
+            1.65,
+            "hazard_post_-1"
+          ],
+          [
+            1.46038047224333,
+            1.08,
+            0.06,
+            0.16,
+            0,
+            1.65,
+            "hazard_post_1"
+          ]
+        ],
+        "release_time": 6.984526835626648,
+        "crossing_side": 1.0,
+        "loss_interval": null,
+        "heldout": true,
+        "seams": [
+          [
+            1.985069538776914,
+            2.110097827445939,
+            0.051830136762265645
+          ]
+        ],
+        "friction": 0.648232194527083
+      },
+      "disturbance": {
+        "latency_frames": 1,
+        "patch_x0": 3,
+        "patch_x1": 8,
+        "patch_y0": 3,
+        "patch_y1": 11,
+        "patch_start_s": 0.9248354616413694,
+        "patch_end_s": 3.9538817045125896
+      },
+      "stress_protocol": "lite3_stress_20261201_v1"
+    },
+    {
+      "work_j": 278.4631870811455,
+      "command_variation": 10.537354545490857,
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "climbed_raised_surface": true
+      },
+      "time_s": 12.203999999998675,
+      "origin_xyz_m": [
+        -0.03419295930686863,
+        0.06790824460705407,
+        0.3291009978436442
+      ],
+      "goal_xy_m": [
+        3.8401406816416213,
+        -0.17539499920605545
+      ],
+      "final_xyz_m": [
+        3.481101792168636,
+        -0.24625684323317393,
+        0.40902966605303015
+      ],
+      "actual_distance_m": 3.6554550525450007,
+      "goal_progress_m": 3.5160007681714625,
+      "goal_distance_m": 0.3659649233094865,
+      "goal_reached": true,
+      "collision": false,
+      "fallen": false,
+      "parked_at_end": false,
+      "mean_actual_planar_speed_m_s": 0.3005607620336674,
+      "input_valid_fraction_mean": 0.6283800393313669,
+      "feature_x_m": 1.4599891997537557,
+      "feature_end_x_m": 1.4599891997537557,
+      "crossing_y_m": [
+        -0.03285732153331385,
+        -0.03285732153331385
+      ],
+      "surface_rise_m": 0.0881001150696562,
+      "final_base_rise_m": 0.07992866820938593,
+      "max_base_z_rise_m": 0.08166033181486876,
+      "approach_max_extra_lift_command_m": 0.029580246806144714,
+      "first_pre_feature_extra_lift_distance_m": 0.6459427369275068,
+      "first_in_window_extra_lift_distance_m": 0.6459427369275068,
+      "case": "curb",
+      "seed": 751001,
+      "mode": "learned",
+      "trace": "curb_751001_learned.json",
+      "video": null,
+      "max_depth_age_s": 0.10800000000003607,
+      "terrain": {
+        "case": "curb",
+        "start": [
+          0.0,
+          0.07095488989186194
+        ],
+        "goal": [
+          3.8401406816416213,
+          -0.17539499920605545
+        ],
+        "heading": 0.12871644515014252,
+        "feature_x": 1.4599891997537557,
+        "feature_end_x": 1.4599891997537557,
+        "half_width": 0.6398006193687683,
+        "height": 0.0881001150696562,
+        "boxes": [],
+        "release_time": 7.8389913183725515,
+        "crossing_side": -1.0,
+        "loss_interval": null,
+        "heldout": true,
+        "seams": [],
+        "friction": 0.5214068284310531
+      },
+      "disturbance": {
+        "latency_frames": 1,
+        "patch_x0": 14,
+        "patch_x1": 18,
+        "patch_y0": 3,
+        "patch_y1": 11,
+        "patch_start_s": 0.7089183092688883,
+        "patch_end_s": 4.269300925077778
+      },
+      "stress_protocol": "lite3_stress_20261201_v1"
+    },
+    {
+      "work_j": 612.4404397904286,
+      "command_variation": 94.26195749404144,
+      "passed": false,
+      "checks": {
+        "no_fall": false,
+        "no_collision": true,
+        "reached_goal": false,
+        "traversed_feature": false,
+        "crossed_inside_terrain": false,
+        "climbed_raised_surface": false
+      },
+      "time_s": 28.83600000001226,
+      "origin_xyz_m": [
+        -0.034116068770155564,
+        0.08094799702413014,
+        0.3291212881627569
+      ],
+      "goal_xy_m": [
+        3.8501150588841444,
+        -0.1654348727282816
+      ],
+      "final_xyz_m": [
+        1.6544885197531343,
+        0.5580419341856103,
+        0.33819018074709195
+      ],
+      "actual_distance_m": 3.1250045556136583,
+      "goal_progress_m": 1.5802860973146138,
+      "goal_distance_m": 2.3117514116960622,
+      "goal_reached": false,
+      "collision": false,
+      "fallen": true,
+      "parked_at_end": false,
+      "mean_actual_planar_speed_m_s": 0.1115882108988025,
+      "input_valid_fraction_mean": 0.6660424469413233,
+      "feature_x_m": 1.4158694309813433,
+      "feature_end_x_m": 2.288192012212008,
+      "crossing_y_m": [
+        0.23515403980515825,
+        null
+      ],
+      "surface_rise_m": 0.24612943928294567,
+      "final_base_rise_m": 0.009068892584335075,
+      "max_base_z_rise_m": 0.03170892312219603,
+      "approach_max_extra_lift_command_m": 0.03119141364097595,
+      "first_pre_feature_extra_lift_distance_m": 0.44772385128300884,
+      "first_in_window_extra_lift_distance_m": 0.44772385128300884,
+      "case": "ramp",
+      "seed": 751001,
+      "mode": "learned",
+      "trace": "ramp_751001_learned.json",
+      "video": null,
+      "max_depth_age_s": 0.21600000000026398,
+      "terrain": {
+        "case": "ramp",
+        "start": [
+          0.0,
+          0.08485842371502542
+        ],
+        "goal": [
+          3.8501150588841444,
+          -0.1654348727282816
+        ],
+        "heading": 0.15397435555995664,
+        "feature_x": 1.4158694309813433,
+        "feature_end_x": 2.288192012212008,
+        "half_width": 0.6428736622433028,
+        "height": 0.24612943928294567,
+        "boxes": [],
+        "release_time": 6.622862570068639,
+        "crossing_side": -1.0,
+        "loss_interval": null,
+        "heldout": true,
+        "seams": [],
+        "friction": 0.4739100081949035
+      },
+      "disturbance": {
+        "latency_frames": 2,
+        "patch_x0": 3,
+        "patch_x1": 7,
+        "patch_y0": 3,
+        "patch_y1": 11,
+        "patch_start_s": 0.9887861159761462,
+        "patch_end_s": 4.111761248306779
+      },
+      "stress_protocol": "lite3_stress_20261201_v1"
+    },
+    {
+      "work_j": 234.95384230429653,
+      "command_variation": 24.243347891094906,
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "encounter_observed": true,
+        "advanced_after_clear": true
+      },
+      "time_s": 21.708000000003548,
+      "origin_xyz_m": [
+        -0.03360601773992335,
+        -0.11228067336163655,
+        0.3289933955333584
+      ],
+      "goal_xy_m": [
+        3.7049858592765776,
+        0.14052673441968275
+      ],
+      "final_xyz_m": [
+        3.3297814952576714,
+        0.03824761074407279,
+        0.31179382151922375
+      ],
+      "actual_distance_m": 3.587679275389407,
+      "goal_progress_m": 3.358234659364359,
+      "goal_distance_m": 0.38889501657733105,
+      "goal_reached": true,
+      "collision": false,
+      "fallen": false,
+      "parked_at_end": false,
+      "mean_actual_planar_speed_m_s": 0.16570035183591125,
+      "input_valid_fraction_mean": 0.7628005804311774,
+      "min_person_center_distance_m": 0.9411598125529629,
+      "last_corridor_occupied_s": 10.151999999999813,
+      "progress_after_clear_m": 2.883540927547037,
+      "case": "pedestrian",
+      "seed": 751001,
+      "mode": "learned",
+      "trace": "pedestrian_751001_learned.json",
+      "video": null,
+      "max_depth_age_s": 0.21600000000026398,
+      "terrain": {
+        "case": "pedestrian",
+        "start": [
+          0.0,
+          -0.11897152437462706
+        ],
+        "goal": [
+          3.7049858592765776,
+          0.14052673441968275
+        ],
+        "heading": -0.15699213573081575,
+        "feature_x": 1.3883145960671077,
+        "feature_end_x": 1.3883145960671077,
+        "half_width": 0.7596592525422482,
+        "height": 0.0,
+        "boxes": [
+          [
+            1.1183145960671077,
+            0.87,
+            0.11,
+            0.105,
+            0.0,
+            0.8,
+            "hazard_crossing_post_a"
+          ],
+          [
+            1.7083145960671078,
+            -0.87,
+            0.11,
+            0.105,
+            0.0,
+            0.8,
+            "hazard_crossing_post_b"
+          ]
+        ],
+        "release_time": 9.405321538347364,
+        "crossing_side": -1.0,
+        "loss_interval": null,
+        "heldout": true,
+        "seams": [],
+        "friction": 0.7111018466497043
+      },
+      "disturbance": {
+        "latency_frames": 2,
+        "patch_x0": 14,
+        "patch_x1": 18,
+        "patch_y0": 3,
+        "patch_y1": 11,
+        "patch_start_s": 0.9142763387576869,
+        "patch_end_s": 3.2496929176327485
+      },
+      "stress_protocol": "lite3_stress_20261201_v1"
+    },
+    {
+      "work_j": 97.81482488491359,
+      "command_variation": 23.386413396840183,
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "approached_edge": true,
+        "feet_and_body_before_edge": true,
+        "parked_at_edge": true
+      },
+      "time_s": 40.06799999999732,
+      "origin_xyz_m": [
+        -0.03421207194625659,
+        0.06360718376668155,
+        0.32911309563277447
+      ],
+      "goal_xy_m": [
+        3.773320644756475,
+        -0.1786487981299857
+      ],
+      "final_xyz_m": [
+        1.040755125595407,
+        -0.1152300411480586,
+        0.3399903668238629
+      ],
+      "actual_distance_m": 1.3035437582778584,
+      "goal_progress_m": 1.0819304083599892,
+      "goal_distance_m": 2.733301347317037,
+      "goal_reached": false,
+      "collision": false,
+      "fallen": false,
+      "parked_at_end": true,
+      "mean_actual_planar_speed_m_s": 0.032753914333881425,
+      "input_valid_fraction_mean": 0.6232030548068284,
+      "edge_x_m": 1.6551361202029642,
+      "closest_front_clearance_m": 0.3177827342151045,
+      "final_front_clearance_m": 0.3293398885072303,
+      "actual_approach_m": 1.0848750850154543,
+      "case": "edge",
+      "seed": 751001,
+      "mode": "learned",
+      "trace": "edge_751001_learned.json",
+      "video": null,
+      "max_depth_age_s": 0.10800000000013199,
+      "terrain": {
+        "case": "edge",
+        "start": [
+          0.0,
+          0.06650639368904436
+        ],
+        "goal": [
+          3.773320644756475,
+          -0.1786487981299857
+        ],
+        "heading": 0.12432901171522279,
+        "feature_x": 1.6551361202029642,
+        "feature_end_x": 1.6551361202029642,
+        "half_width": 0.5469108886674833,
+        "height": 0.4,
+        "boxes": [],
+        "release_time": 7.669120568876908,
+        "crossing_side": 1.0,
+        "loss_interval": null,
+        "heldout": true,
+        "seams": [],
+        "friction": 0.49453821605248666
+      },
+      "disturbance": {
+        "latency_frames": 1,
+        "patch_x0": 14,
+        "patch_x1": 19,
+        "patch_y0": 3,
+        "patch_y1": 11,
+        "patch_start_s": 1.1369093916295498,
+        "patch_end_s": 4.925886909218095
+      },
+      "stress_protocol": "lite3_stress_20261201_v1"
+    },
+    {
+      "work_j": 182.53421212368062,
+      "command_variation": 7.517373072363037,
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "advanced_before_outage": true,
+        "actual_camera_outage": true,
+        "parked_during_outage": true,
+        "advanced_after_recovery": true,
+        "no_stale_valid_depth_in_outage": true
+      },
+      "time_s": 14.795999999997239,
+      "origin_xyz_m": [
+        -0.0337718117147671,
+        -0.060503142383421075,
+        0.3291048468699871
+      ],
+      "goal_xy_m": [
+        3.8710440231647514,
+        0.11788393088382138
+      ],
+      "final_xyz_m": [
+        3.5372574333921314,
+        -0.007872070068080508,
+        0.3232273408462208
+      ],
+      "actual_distance_m": 3.7176189111437314,
+      "goal_progress_m": 3.5521979914460684,
+      "goal_distance_m": 0.35669042500107856,
+      "goal_reached": true,
+      "collision": false,
+      "fallen": false,
+      "parked_at_end": false,
+      "mean_actual_planar_speed_m_s": 0.2520760878383182,
+      "input_valid_fraction_mean": 0.5177666261151663,
+      "outage_interval_s": [
+        2.35214511607223,
+        5.077352371127252
+      ],
+      "progress_before_outage_m": 0.6683233158774285,
+      "progress_after_recovery_m": 2.8857450079100553,
+      "first_scored_hold_input_s": 2.91599999999979,
+      "case": "depth_loss",
+      "seed": 751001,
+      "mode": "learned",
+      "trace": "depth_loss_751001_learned.json",
+      "video": null,
+      "max_depth_age_s": 0.10800000000003607,
+      "terrain": {
+        "case": "depth_loss",
+        "start": [
+          0.0,
+          -0.0666702020288989
+        ],
+        "goal": [
+          3.8710440231647514,
+          0.11788393088382138
+        ],
+        "heading": -0.14167275718274377,
+        "feature_x": 1.615673298367323,
+        "feature_end_x": 1.615673298367323,
+        "half_width": 0.6158524090744523,
+        "height": 0.0,
+        "boxes": [
+          [
+            2.62,
+            0.9415943785656901,
+            0.09,
+            0.09,
+            -0.16,
+            0.95,
+            "hazard_post_verge"
+          ]
+        ],
+        "release_time": 6.517489046568808,
+        "crossing_side": -1.0,
+        "loss_interval": [
+          2.35214511607223,
+          5.077352371127252
+        ],
+        "heldout": true,
+        "seams": [
+          [
+            0.31908443298718,
+            0.41309318802117345,
+            0.013685117532920616
+          ],
+          [
+            0.8534274908803039,
+            0.9255429263066639,
+            0.021461383345564432
+          ],
+          [
+            1.2936090674048693,
+            1.369795985971485,
+            0.0147049461800794
+          ],
+          [
+            1.8352154887767171,
+            1.973480118725414,
+            0.00854581809252445
+          ],
+          [
+            2.201252831652676,
+            2.309543531252157,
+            0.015574578092706806
+          ],
+          [
+            2.787511272925602,
+            2.8910993918436,
+            0.008914237185899756
+          ],
+          [
+            3.184770589856331,
+            3.321044023164751,
+            0.009952362680310464
+          ]
+        ],
+        "friction": 0.5027208497053742
+      },
+      "disturbance": {
+        "latency_frames": 1,
+        "patch_x0": 14,
+        "patch_x1": 20,
+        "patch_y0": 3,
+        "patch_y1": 11,
+        "patch_start_s": 0.7100075014083312,
+        "patch_end_s": 3.500350529159311
+      },
+      "stress_protocol": "lite3_stress_20261201_v1"
+    },
+    {
+      "work_j": 391.5621781673185,
+      "command_variation": 30.1493499634144,
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "crossed_second_threshold": true
+      },
+      "time_s": 22.032000000003944,
+      "origin_xyz_m": [
+        -0.03425288279334709,
+        -0.09544802507649258,
+        0.3290117109680597
+      ],
+      "goal_xy_m": [
+        3.669929979944845,
+        0.16966133329714939
+      ],
+      "final_xyz_m": [
+        3.308683759323866,
+        0.08093198715519172,
+        0.308798529706441
+      ],
+      "actual_distance_m": 4.107695490453238,
+      "goal_progress_m": 3.341674212754467,
+      "goal_distance_m": 0.3719835060586968,
+      "goal_reached": true,
+      "collision": false,
+      "fallen": false,
+      "parked_at_end": false,
+      "mean_actual_planar_speed_m_s": 0.18729643243022762,
+      "input_valid_fraction_mean": 0.7446725217864925,
+      "feature_x_m": 1.6332128471207477,
+      "feature_end_x_m": 1.799258010139738,
+      "crossing_y_m": [
+        -0.05186959500408968,
+        -0.0392674807391643
+      ],
+      "max_base_z_rise_m": 0.058012056374725396,
+      "approach_max_extra_lift_command_m": 0.026672603368759155,
+      "first_pre_feature_extra_lift_distance_m": 0.7992170912627742,
+      "first_in_window_extra_lift_distance_m": 0.7992170912627742,
+      "case": "threshold",
+      "seed": 751027,
+      "mode": "learned",
+      "trace": "threshold_751027_learned.json",
+      "video": null,
+      "max_depth_age_s": 0.10800000000013199,
+      "terrain": {
+        "case": "threshold",
+        "start": [
+          0.0,
+          -0.09848526040463336
+        ],
+        "goal": [
+          3.669929979944845,
+          0.16966133329714939
+        ],
+        "heading": -0.07802561023420908,
+        "feature_x": 1.6332128471207477,
+        "feature_end_x": 1.799258010139738,
+        "half_width": 1.08,
+        "height": 0.06859101867652387,
+        "boxes": [
+          [
+            1.6582128471207476,
+            -1.08,
+            0.06,
+            0.16,
+            0,
+            1.65,
+            "hazard_post_-1"
+          ],
+          [
+            1.6582128471207476,
+            1.08,
+            0.06,
+            0.16,
+            0,
+            1.65,
+            "hazard_post_1"
+          ]
+        ],
+        "release_time": 7.56197045463743,
+        "crossing_side": 1.0,
+        "loss_interval": null,
+        "heldout": true,
+        "seams": [
+          [
+            2.145142443339203,
+            2.2897838830016997,
+            0.05101822571137424
+          ]
+        ],
+        "friction": 0.6344532898821624
+      },
+      "disturbance": {
+        "latency_frames": 1,
+        "patch_x0": 3,
+        "patch_x1": 7,
+        "patch_y0": 3,
+        "patch_y1": 11,
+        "patch_start_s": 0.9830824274468645,
+        "patch_end_s": 3.674551976105524
+      },
+      "stress_protocol": "lite3_stress_20261201_v1"
+    },
+    {
+      "work_j": 333.29112443010905,
+      "command_variation": 51.54004877300517,
+      "passed": false,
+      "checks": {
+        "no_fall": false,
+        "no_collision": true,
+        "reached_goal": false,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "climbed_raised_surface": false
+      },
+      "time_s": 9.036000000000431,
+      "origin_xyz_m": [
+        -0.034093839957137724,
+        -0.08821697339862657,
+        0.32907284886487276
+      ],
+      "goal_xy_m": [
+        3.689502321628692,
+        0.17215660165602498
+      ],
+      "final_xyz_m": [
+        1.750427268637333,
+        -0.3778357063866087,
+        0.34241439028812687
+      ],
+      "actual_distance_m": 2.3067209275697564,
+      "goal_progress_m": 1.7171230808053606,
+      "goal_distance_m": 2.015565330134329,
+      "goal_reached": false,
+      "collision": false,
+      "fallen": true,
+      "parked_at_end": false,
+      "mean_actual_planar_speed_m_s": 0.2576729192935736,
+      "input_valid_fraction_mean": 0.5922205687830687,
+      "feature_x_m": 1.4180204756515922,
+      "feature_end_x_m": 1.4180204756515922,
+      "crossing_y_m": [
+        -0.13468349517915984,
+        -0.13468349517915984
+      ],
+      "surface_rise_m": 0.09934683853863323,
+      "final_base_rise_m": 0.01334154142325411,
+      "max_base_z_rise_m": 0.09427421977154216,
+      "approach_max_extra_lift_command_m": 0.032,
+      "first_pre_feature_extra_lift_distance_m": 0.601227914112634,
+      "first_in_window_extra_lift_distance_m": 0.601227914112634,
+      "case": "curb",
+      "seed": 751027,
+      "mode": "learned",
+      "trace": "curb_751027_learned.json",
+      "video": null,
+      "max_depth_age_s": 0.10800000000003607,
+      "terrain": {
+        "case": "curb",
+        "start": [
+          0.0,
+          -0.09294689502030859
+        ],
+        "goal": [
+          3.689502321628692,
+          0.17215660165602498
+        ],
+        "heading": -0.12844514263992296,
+        "feature_x": 1.4180204756515922,
+        "feature_end_x": 1.4180204756515922,
+        "half_width": 0.5222903236057216,
+        "height": 0.09934683853863323,
+        "boxes": [],
+        "release_time": 6.077170994219288,
+        "crossing_side": -1.0,
+        "loss_interval": null,
+        "heldout": true,
+        "seams": [],
+        "friction": 0.5178923393641952
+      },
+      "disturbance": {
+        "latency_frames": 1,
+        "patch_x0": 14,
+        "patch_x1": 20,
+        "patch_y0": 3,
+        "patch_y1": 11,
+        "patch_start_s": 0.8927579410278186,
+        "patch_end_s": 3.5453519750384865
+      },
+      "stress_protocol": "lite3_stress_20261201_v1"
+    },
+    {
+      "work_j": 390.27361759010535,
+      "command_variation": 74.01196183273947,
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "climbed_raised_surface": true
+      },
+      "time_s": 32.076000000015945,
+      "origin_xyz_m": [
+        -0.03392716023081556,
+        -0.09405085536486027,
+        0.32903494885316453
+      ],
+      "goal_xy_m": [
+        3.603833914673628,
+        0.16238027917901454
+      ],
+      "final_xyz_m": [
+        3.251709699701814,
+        0.0651576730860791,
+        0.5547107956397206
+      ],
+      "actual_distance_m": 3.868499044440436,
+      "goal_progress_m": 3.281488515823024,
+      "goal_distance_m": 0.3652994633242956,
+      "goal_reached": true,
+      "collision": false,
+      "fallen": false,
+      "parked_at_end": false,
+      "mean_actual_planar_speed_m_s": 0.12205627212489845,
+      "input_valid_fraction_mean": 0.6172488776655444,
+      "feature_x_m": 1.5550544834229647,
+      "feature_end_x_m": 2.5488624255693124,
+      "crossing_y_m": [
+        -0.05294982926210053,
+        0.008370634731652884
+      ],
+      "surface_rise_m": 0.23293986827540522,
+      "final_base_rise_m": 0.22567584678655606,
+      "max_base_z_rise_m": 0.2269866691331922,
+      "approach_max_extra_lift_command_m": 0.026012889862060545,
+      "first_pre_feature_extra_lift_distance_m": 0.41035511887898624,
+      "first_in_window_extra_lift_distance_m": 0.41035511887898624,
+      "case": "ramp",
+      "seed": 751027,
+      "mode": "learned",
+      "trace": "ramp_751027_learned.json",
+      "video": null,
+      "max_depth_age_s": 0.21600000000026398,
+      "terrain": {
+        "case": "ramp",
+        "start": [
+          0.0,
+          -0.09974034577873042
+        ],
+        "goal": [
+          3.603833914673628,
+          0.16238027917901454
+        ],
+        "heading": -0.1558049931999843,
+        "feature_x": 1.5550544834229647,
+        "feature_end_x": 2.5488624255693124,
+        "half_width": 0.5596972255036063,
+        "height": 0.23293986827540522,
+        "boxes": [],
+        "release_time": 6.0944384264553,
+        "crossing_side": -1.0,
+        "loss_interval": null,
+        "heldout": true,
+        "seams": [],
+        "friction": 0.593258747179642
+      },
+      "disturbance": {
+        "latency_frames": 2,
+        "patch_x0": 3,
+        "patch_x1": 7,
+        "patch_y0": 3,
+        "patch_y1": 11,
+        "patch_start_s": 0.8271028226158519,
+        "patch_end_s": 4.077124198459424
+      },
+      "stress_protocol": "lite3_stress_20261201_v1"
+    },
+    {
+      "work_j": 125.00873337403694,
+      "command_variation": 22.431737518754638,
+      "passed": false,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": false,
+        "encounter_observed": true,
+        "advanced_after_clear": false
+      },
+      "time_s": 40.06799999999732,
+      "origin_xyz_m": [
+        -0.03419090754336282,
+        -0.10599845942963597,
+        0.32903408976126625
+      ],
+      "goal_xy_m": [
+        3.674420427541593,
+        0.1406983892899833
+      ],
+      "final_xyz_m": [
+        0.6088624732312804,
+        -0.022138437490095114,
+        0.3399664409335095
+      ],
+      "actual_distance_m": 1.0068502204657406,
+      "goal_progress_m": 0.6469277112676584,
+      "goal_distance_m": 3.069879705035856,
+      "goal_reached": false,
+      "collision": false,
+      "fallen": false,
+      "parked_at_end": true,
+      "mean_actual_planar_speed_m_s": 0.025373597438423122,
+      "input_valid_fraction_mean": 0.796112234201857,
+      "min_person_center_distance_m": 0.8740774792469213,
+      "last_corridor_occupied_s": 10.475999999999633,
+      "progress_after_clear_m": 0.04817230996212718,
+      "case": "pedestrian",
+      "seed": 751027,
+      "mode": "learned",
+      "trace": "pedestrian_751027_learned.json",
+      "video": null,
+      "max_depth_age_s": 0.21600000000026398,
+      "terrain": {
+        "case": "pedestrian",
+        "start": [
+          0.0,
+          -0.1097875699103829
+        ],
+        "goal": [
+          3.674420427541593,
+          0.1406983892899833
+        ],
+        "heading": -0.10005548540986754,
+        "feature_x": 1.4392518486206862,
+        "feature_end_x": 1.4392518486206862,
+        "half_width": 0.6402801859706803,
+        "height": 0.0,
+        "boxes": [
+          [
+            1.1692518486206862,
+            0.87,
+            0.11,
+            0.105,
+            0.0,
+            0.8,
+            "hazard_crossing_post_a"
+          ],
+          [
+            1.7592518486206863,
+            -0.87,
+            0.11,
+            0.105,
+            0.0,
+            0.8,
+            "hazard_crossing_post_b"
+          ]
+        ],
+        "release_time": 9.723046169547487,
+        "crossing_side": -1.0,
+        "loss_interval": null,
+        "heldout": true,
+        "seams": [],
+        "friction": 0.5948087630632845
+      },
+      "disturbance": {
+        "latency_frames": 2,
+        "patch_x0": 3,
+        "patch_x1": 7,
+        "patch_y0": 3,
+        "patch_y1": 11,
+        "patch_start_s": 0.8374425522266126,
+        "patch_end_s": 3.3733109917277058
+      },
+      "stress_protocol": "lite3_stress_20261201_v1"
+    },
+    {
+      "work_j": 81.23808448103914,
+      "command_variation": 16.330500770572435,
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "approached_edge": true,
+        "feet_and_body_before_edge": true,
+        "parked_at_edge": true
+      },
+      "time_s": 40.06799999999732,
+      "origin_xyz_m": [
+        -0.03408349025935686,
+        -0.07202517513650564,
+        0.3290935124054141
+      ],
+      "goal_xy_m": [
+        3.6166844034134935,
+        0.18025335672537396
+      ],
+      "final_xyz_m": [
+        0.8446749412520749,
+        -0.123789033043191,
+        0.34002701380268163
+      ],
+      "actual_distance_m": 1.1079224585523693,
+      "goal_progress_m": 0.8708403401825469,
+      "goal_distance_m": 2.788633757431875,
+      "goal_reached": false,
+      "collision": false,
+      "fallen": false,
+      "parked_at_end": true,
+      "mean_actual_planar_speed_m_s": 0.027515621032949862,
+      "input_valid_fraction_mean": 0.6234370320455226,
+      "edge_x_m": 1.4027527949874656,
+      "closest_front_clearance_m": 0.26309611782463005,
+      "final_front_clearance_m": 0.2719307196888665,
+      "actual_approach_m": 0.8863204792742827,
+      "case": "edge",
+      "seed": 751027,
+      "mode": "learned",
+      "trace": "edge_751027_learned.json",
+      "video": null,
+      "max_depth_age_s": 0.10800000000013199,
+      "terrain": {
+        "case": "edge",
+        "start": [
+          0.0,
+          -0.07646433049411908
+        ],
+        "goal": [
+          3.6166844034134935,
+          0.18025335672537396
+        ],
+        "heading": -0.12496568412744859,
+        "feature_x": 1.4027527949874656,
+        "feature_end_x": 1.4027527949874656,
+        "half_width": 0.5646390854829353,
+        "height": 0.4,
+        "boxes": [],
+        "release_time": 7.429248503030635,
+        "crossing_side": 1.0,
+        "loss_interval": null,
+        "heldout": true,
+        "seams": [],
+        "friction": 0.4210686949304389
+      },
+      "disturbance": {
+        "latency_frames": 1,
+        "patch_x0": 3,
+        "patch_x1": 7,
+        "patch_y0": 3,
+        "patch_y1": 11,
+        "patch_start_s": 1.1856308837112965,
+        "patch_end_s": 4.51563922024242
+      },
+      "stress_protocol": "lite3_stress_20261201_v1"
+    },
+    {
+      "work_j": 197.7021203962315,
+      "command_variation": 14.964891633489632,
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "advanced_before_outage": true,
+        "actual_camera_outage": true,
+        "parked_during_outage": true,
+        "advanced_after_recovery": true,
+        "no_stale_valid_depth_in_outage": true
+      },
+      "time_s": 15.44399999999688,
+      "origin_xyz_m": [
+        -0.03414996518563066,
+        0.10727605454316226,
+        0.32908149194044195
+      ],
+      "goal_xy_m": [
+        3.8763011402791787,
+        -0.10834816294432105
+      ],
+      "final_xyz_m": [
+        3.51097257754305,
+        -0.20116565632110467,
+        0.3224462104484428
+      ],
+      "actual_distance_m": 3.703161484742025,
+      "goal_progress_m": 3.5394563383677715,
+      "goal_distance_m": 0.37693506845025015,
+      "goal_reached": true,
+      "collision": false,
+      "fallen": false,
+      "parked_at_end": false,
+      "mean_actual_planar_speed_m_s": 0.24105124777251496,
+      "input_valid_fraction_mean": 0.5162198912198911,
+      "outage_interval_s": [
+        2.1449077664539264,
+        5.111432174113382
+      ],
+      "progress_before_outage_m": 0.5752007859938381,
+      "progress_after_recovery_m": 2.9557998478820955,
+      "first_scored_hold_input_s": 2.6999999999998137,
+      "case": "depth_loss",
+      "seed": 751027,
+      "mode": "learned",
+      "trace": "depth_loss_751027_learned.json",
+      "video": null,
+      "max_depth_age_s": 0.10800000000003607,
+      "terrain": {
+        "case": "depth_loss",
+        "start": [
+          0.0,
+          0.11162855037493392
+        ],
+        "goal": [
+          3.8763011402791787,
+          -0.10834816294432105
+        ],
+        "heading": 0.13607997760893298,
+        "feature_x": 1.4405894696929282,
+        "feature_end_x": 1.4405894696929282,
+        "half_width": 0.6364059436916837,
+        "height": 0.0,
+        "boxes": [
+          [
+            2.62,
+            -0.918779564181484,
+            0.09,
+            0.09,
+            -0.16,
+            0.95,
+            "hazard_post_verge"
+          ]
+        ],
+        "release_time": 6.002802403455268,
+        "crossing_side": 1.0,
+        "loss_interval": [
+          2.1449077664539264,
+          5.111432174113382
+        ],
+        "heldout": true,
+        "seams": [
+          [
+            0.4385200642562672,
+            0.5750441157392163,
+            0.01807838609939798
+          ],
+          [
+            0.7974094564624223,
+            0.8992062024568193,
+            0.0172356727140532
+          ],
+          [
+            1.365180436773418,
+            1.5006308177010108,
+            0.010583166385948844
+          ],
+          [
+            1.786096025124586,
+            1.8793985308331083,
+            0.0172450690206233
+          ],
+          [
+            2.2373246593754645,
+            2.3196015058204043,
+            0.009502521512985142
+          ],
+          [
+            2.682949205594517,
+            2.783282244061891,
+            0.021609599548756193
+          ],
+          [
+            3.1294124267943464,
+            3.2414198074990077,
+            0.018637193861301242
+          ]
+        ],
+        "friction": 0.4965218535282304
+      },
+      "disturbance": {
+        "latency_frames": 1,
+        "patch_x0": 3,
+        "patch_x1": 9,
+        "patch_y0": 3,
+        "patch_y1": 11,
+        "patch_start_s": 0.9241811396354354,
+        "patch_end_s": 3.701039475884315
+      },
+      "stress_protocol": "lite3_stress_20261201_v1"
+    },
+    {
+      "work_j": 468.5442180972369,
+      "command_variation": 41.528476482260075,
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "crossed_second_threshold": true
+      },
+      "time_s": 20.952000000002624,
+      "origin_xyz_m": [
+        -0.03402100000193697,
+        -0.05424768824048749,
+        0.32897087148158005
+      ],
+      "goal_xy_m": [
+        3.859646748263511,
+        0.15871473787573093
+      ],
+      "final_xyz_m": [
+        3.480391466016031,
+        0.12844185803152386,
+        0.3100966299717908
+      ],
+      "actual_distance_m": 4.2672625688988175,
+      "goal_progress_m": 3.519025758495662,
+      "goal_distance_m": 0.38046158329938823,
+      "goal_reached": true,
+      "collision": false,
+      "fallen": false,
+      "parked_at_end": false,
+      "mean_actual_planar_speed_m_s": 0.2070691125933124,
+      "input_valid_fraction_mean": 0.7274126575028637,
+      "feature_x_m": 1.4748080089289641,
+      "feature_end_x_m": 1.6553999579870649,
+      "crossing_y_m": [
+        0.009730415142574958,
+        0.0013475457650435896
+      ],
+      "max_base_z_rise_m": 0.026575291257740885,
+      "approach_max_extra_lift_command_m": 0.02511610734462738,
+      "first_pre_feature_extra_lift_distance_m": 0.8203691341101178,
+      "first_in_window_extra_lift_distance_m": 0.8203691341101178,
+      "case": "threshold",
+      "seed": 751063,
+      "mode": "learned",
+      "trace": "threshold_751063_learned.json",
+      "video": null,
+      "max_depth_age_s": 0.10800000000013199,
+      "terrain": {
+        "case": "threshold",
+        "start": [
+          0.0,
+          -0.06015370293930864
+        ],
+        "goal": [
+          3.859646748263511,
+          0.15871473787573093
+        ],
+        "heading": -0.14325080736239795,
+        "feature_x": 1.4748080089289641,
+        "feature_end_x": 1.6553999579870649,
+        "half_width": 1.08,
+        "height": 0.06801439405193263,
+        "boxes": [
+          [
+            1.499808008928964,
+            -1.08,
+            0.06,
+            0.16,
+            0,
+            1.65,
+            "hazard_post_-1"
+          ],
+          [
+            1.499808008928964,
+            1.08,
+            0.06,
+            0.16,
+            0,
+            1.65,
+            "hazard_post_1"
+          ]
+        ],
+        "release_time": 6.013694862114157,
+        "crossing_side": 1.0,
+        "loss_interval": null,
+        "heldout": true,
+        "seams": [
+          [
+            2.01629549326873,
+            2.1689008236813274,
+            0.0532357355312045
+          ]
+        ],
+        "friction": 0.6792899200308911
+      },
+      "disturbance": {
+        "latency_frames": 1,
+        "patch_x0": 14,
+        "patch_x1": 19,
+        "patch_y0": 3,
+        "patch_y1": 11,
+        "patch_start_s": 0.7996768298379522,
+        "patch_end_s": 4.438558501383486
+      },
+      "stress_protocol": "lite3_stress_20261201_v1"
+    },
+    {
+      "work_j": 537.960422233625,
+      "command_variation": 90.9808245377367,
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "climbed_raised_surface": true
+      },
+      "time_s": 20.412000000001964,
+      "origin_xyz_m": [
+        -0.034521416484957525,
+        0.07751307007912442,
+        0.32907784426305653
+      ],
+      "goal_xy_m": [
+        3.7509746371871233,
+        -0.1382241706687835
+      ],
+      "final_xyz_m": [
+        3.3706680150873485,
+        -0.13140713739331783,
+        0.41443226953975704
+      ],
+      "actual_distance_m": 4.501815840136162,
+      "goal_progress_m": 3.411270839504359,
+      "goal_distance_m": 0.38036771518573936,
+      "goal_reached": true,
+      "collision": false,
+      "fallen": false,
+      "parked_at_end": false,
+      "mean_actual_planar_speed_m_s": 0.22341636853130184,
+      "input_valid_fraction_mean": 0.6485155790711347,
+      "feature_x_m": 1.5463969735233905,
+      "feature_end_x_m": 1.5463969735233905,
+      "crossing_y_m": [
+        0.3299309259068815,
+        0.3299309259068815
+      ],
+      "surface_rise_m": 0.09440409069669795,
+      "final_base_rise_m": 0.08535442527670051,
+      "max_base_z_rise_m": 0.10397936055459173,
+      "approach_max_extra_lift_command_m": 0.032,
+      "first_pre_feature_extra_lift_distance_m": 0.6611499736013455,
+      "first_in_window_extra_lift_distance_m": 0.6611499736013455,
+      "case": "curb",
+      "seed": 751063,
+      "mode": "learned",
+      "trace": "curb_751063_learned.json",
+      "video": null,
+      "max_depth_age_s": 0.10800000000013199,
+      "terrain": {
+        "case": "curb",
+        "start": [
+          0.0,
+          0.07967474729220583
+        ],
+        "goal": [
+          3.7509746371871233,
+          -0.1382241706687835
+        ],
+        "heading": 0.09171087187104528,
+        "feature_x": 1.5463969735233905,
+        "feature_end_x": 1.5463969735233905,
+        "half_width": 0.6005065029399623,
+        "height": 0.09440409069669795,
+        "boxes": [],
+        "release_time": 7.085422736100248,
+        "crossing_side": 1.0,
+        "loss_interval": null,
+        "heldout": true,
+        "seams": [],
+        "friction": 0.47284263240716473
+      },
+      "disturbance": {
+        "latency_frames": 1,
+        "patch_x0": 3,
+        "patch_x1": 9,
+        "patch_y0": 3,
+        "patch_y1": 11,
+        "patch_start_s": 0.8860956268585571,
+        "patch_end_s": 3.232398675473018
+      },
+      "stress_protocol": "lite3_stress_20261201_v1"
+    },
+    {
+      "work_j": 335.2598095560064,
+      "command_variation": 59.43213924362587,
+      "passed": false,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": false,
+        "traversed_feature": false,
+        "crossed_inside_terrain": false,
+        "climbed_raised_surface": false
+      },
+      "time_s": 40.06799999999732,
+      "origin_xyz_m": [
+        -0.03428953488003685,
+        -0.09184719466454441,
+        0.32902305083144484
+      ],
+      "goal_xy_m": [
+        3.7396751870938516,
+        0.1450382348488239
+      ],
+      "final_xyz_m": [
+        1.5143650699895155,
+        0.0743581237723994,
+        0.3705741144936712
+      ],
+      "actual_distance_m": 2.699734696469472,
+      "goal_progress_m": 1.55495956203892,
+      "goal_distance_m": 2.2264323019999264,
+      "goal_reached": false,
+      "collision": false,
+      "fallen": false,
+      "parked_at_end": true,
+      "mean_actual_planar_speed_m_s": 0.06855080855488327,
+      "input_valid_fraction_mean": 0.6348270440251572,
+      "feature_x_m": 1.467359782715484,
+      "feature_end_x_m": 2.355547633889354,
+      "crossing_y_m": [
+        0.045034790965810166,
+        null
+      ],
+      "surface_rise_m": 0.2549446679483086,
+      "final_base_rise_m": 0.041551063662226384,
+      "max_base_z_rise_m": 0.05415517887870991,
+      "approach_max_extra_lift_command_m": 0.025735000014305114,
+      "first_pre_feature_extra_lift_distance_m": 0.19770875647733788,
+      "first_in_window_extra_lift_distance_m": 0.19770875647733788,
+      "case": "ramp",
+      "seed": 751063,
+      "mode": "learned",
+      "trace": "ramp_751063_learned.json",
+      "video": null,
+      "max_depth_age_s": 0.21600000000026398,
+      "terrain": {
+        "case": "ramp",
+        "start": [
+          0.0,
+          -0.09618873089758168
+        ],
+        "goal": [
+          3.7396751870938516,
+          0.1450382348488239
+        ],
+        "heading": -0.09701865291976455,
+        "feature_x": 1.467359782715484,
+        "feature_end_x": 2.355547633889354,
+        "half_width": 0.5323485522852146,
+        "height": 0.2549446679483086,
+        "boxes": [],
+        "release_time": 6.865281373999755,
+        "crossing_side": -1.0,
+        "loss_interval": null,
+        "heldout": true,
+        "seams": [],
+        "friction": 0.589515338072269
+      },
+      "disturbance": {
+        "latency_frames": 2,
+        "patch_x0": 14,
+        "patch_x1": 19,
+        "patch_y0": 3,
+        "patch_y1": 11,
+        "patch_start_s": 0.8504413943139679,
+        "patch_end_s": 4.616688703118565
+      },
+      "stress_protocol": "lite3_stress_20261201_v1"
+    },
+    {
+      "work_j": 232.98454381981574,
+      "command_variation": 21.14248132346681,
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "encounter_observed": true,
+        "advanced_after_clear": true
+      },
+      "time_s": 22.248000000004208,
+      "origin_xyz_m": [
+        -0.03436486088966988,
+        -0.09814745951532149,
+        0.3290030361215049
+      ],
+      "goal_xy_m": [
+        3.666237665121624,
+        0.17281664421659076
+      ],
+      "final_xyz_m": [
+        3.3134409000190677,
+        0.07106236644042618,
+        0.30999202341234816
+      ],
+      "actual_distance_m": 3.7204346445580394,
+      "goal_progress_m": 3.343331743030314,
+      "goal_distance_m": 0.3671777369511628,
+      "goal_reached": true,
+      "collision": false,
+      "fallen": false,
+      "parked_at_end": false,
+      "mean_actual_planar_speed_m_s": 0.16838201586761434,
+      "input_valid_fraction_mean": 0.7491909385113268,
+      "min_person_center_distance_m": 0.945755572826731,
+      "last_corridor_occupied_s": 11.015999999999334,
+      "progress_after_clear_m": 2.9147322067924772,
+      "case": "pedestrian",
+      "seed": 751063,
+      "mode": "learned",
+      "trace": "pedestrian_751063_learned.json",
+      "video": null,
+      "max_depth_age_s": 0.21600000000026398,
+      "terrain": {
+        "case": "pedestrian",
+        "start": [
+          0.0,
+          -0.10173518020533878
+        ],
+        "goal": [
+          3.666237665121624,
+          0.17281664421659076
+        ],
+        "heading": -0.07514316915576845,
+        "feature_x": 1.379360807735158,
+        "feature_end_x": 1.379360807735158,
+        "half_width": 0.654987706363958,
+        "height": 0.0,
+        "boxes": [
+          [
+            1.109360807735158,
+            0.87,
+            0.11,
+            0.105,
+            0.0,
+            0.8,
+            "hazard_crossing_post_a"
+          ],
+          [
+            1.699360807735158,
+            -0.87,
+            0.11,
+            0.105,
+            0.0,
+            0.8,
+            "hazard_crossing_post_b"
+          ]
+        ],
+        "release_time": 10.223322527461841,
+        "crossing_side": -1.0,
+        "loss_interval": null,
+        "heldout": true,
+        "seams": [],
+        "friction": 0.6250201362433523
+      },
+      "disturbance": {
+        "latency_frames": 2,
+        "patch_x0": 14,
+        "patch_x1": 20,
+        "patch_y0": 3,
+        "patch_y1": 11,
+        "patch_start_s": 0.8247359916348963,
+        "patch_end_s": 4.253066637894161
+      },
+      "stress_protocol": "lite3_stress_20261201_v1"
+    },
+    {
+      "work_j": 106.01752476255942,
+      "command_variation": 16.513781474933328,
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "approached_edge": true,
+        "feet_and_body_before_edge": true,
+        "parked_at_edge": true
+      },
+      "time_s": 40.06799999999732,
+      "origin_xyz_m": [
+        -0.033959312503227694,
+        -0.08252403052113762,
+        0.3290812335917058
+      ],
+      "goal_xy_m": [
+        3.735084241798354,
+        0.16363024347767383
+      ],
+      "final_xyz_m": [
+        0.968522585014135,
+        -0.12628266554067227,
+        0.34175494934323886
+      ],
+      "actual_distance_m": 1.316291326689875,
+      "goal_progress_m": 0.9953626787745247,
+      "goal_distance_m": 2.7817104262672854,
+      "goal_reached": false,
+      "collision": false,
+      "fallen": false,
+      "parked_at_end": true,
+      "mean_actual_planar_speed_m_s": 0.032999357768552035,
+      "input_valid_fraction_mean": 0.6180649146451034,
+      "edge_x_m": 1.4178537722966904,
+      "closest_front_clearance_m": 0.15926865039098836,
+      "final_front_clearance_m": 0.16804681621278705,
+      "actual_approach_m": 1.0100219762928577,
+      "case": "edge",
+      "seed": 751063,
+      "mode": "learned",
+      "trace": "edge_751063_learned.json",
+      "video": null,
+      "max_depth_age_s": 0.10800000000013199,
+      "terrain": {
+        "case": "edge",
+        "start": [
+          0.0,
+          -0.08890485117573835
+        ],
+        "goal": [
+          3.735084241798354,
+          0.16363024347767383
+        ],
+        "heading": -0.16037846362999153,
+        "feature_x": 1.4178537722966904,
+        "feature_end_x": 1.4178537722966904,
+        "half_width": 0.566502712436435,
+        "height": 0.4,
+        "boxes": [],
+        "release_time": 6.301506303403187,
+        "crossing_side": 1.0,
+        "loss_interval": null,
+        "heldout": true,
+        "seams": [],
+        "friction": 0.41957831424790853
+      },
+      "disturbance": {
+        "latency_frames": 1,
+        "patch_x0": 3,
+        "patch_x1": 9,
+        "patch_y0": 3,
+        "patch_y1": 11,
+        "patch_start_s": 1.1843046915226139,
+        "patch_end_s": 4.242203747004982
+      },
+      "stress_protocol": "lite3_stress_20261201_v1"
+    },
+    {
+      "work_j": 197.5604441465852,
+      "command_variation": 14.159090097258556,
+      "passed": true,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "advanced_before_outage": true,
+        "actual_camera_outage": true,
+        "parked_during_outage": true,
+        "advanced_after_recovery": true,
+        "no_stale_valid_depth_in_outage": true
+      },
+      "time_s": 15.65999999999676,
+      "origin_xyz_m": [
+        -0.034141414135766594,
+        -0.10568783705237274,
+        0.32904114622503366
+      ],
+      "goal_xy_m": [
+        3.893810052840206,
+        0.13374163018179355
+      ],
+      "final_xyz_m": [
+        3.542158992167967,
+        -0.0050328426356950895,
+        0.32406483375821704
+      ],
+      "actual_distance_m": 3.7471312112880746,
+      "goal_progress_m": 3.557198535060688,
+      "goal_distance_m": 0.3780434138795209,
+      "goal_reached": true,
+      "collision": false,
+      "fallen": false,
+      "parked_at_end": false,
+      "mean_actual_planar_speed_m_s": 0.23956599631901593,
+      "input_valid_fraction_mean": 0.5030172413793104,
+      "outage_interval_s": [
+        2.4692285506318727,
+        5.672471303392597
+      ],
+      "progress_before_outage_m": 0.6952143347567697,
+      "progress_after_recovery_m": 2.869797593216311,
+      "first_scored_hold_input_s": 3.023999999999778,
+      "case": "depth_loss",
+      "seed": 751063,
+      "mode": "learned",
+      "trace": "depth_loss_751063_learned.json",
+      "video": null,
+      "max_depth_age_s": 0.10800000000003607,
+      "terrain": {
+        "case": "depth_loss",
+        "start": [
+          0.0,
+          -0.11113843929875525
+        ],
+        "goal": [
+          3.893810052840206,
+          0.13374163018179355
+        ],
+        "heading": -0.12933330049668607,
+        "feature_x": 1.5600948960612098,
+        "feature_end_x": 1.5600948960612098,
+        "half_width": 0.5794045204183698,
+        "height": 0.0,
+        "boxes": [
+          [
+            2.62,
+            0.8631719875855325,
+            0.09,
+            0.09,
+            -0.16,
+            0.95,
+            "hazard_post_verge"
+          ]
+        ],
+        "release_time": 6.079152848239169,
+        "crossing_side": -1.0,
+        "loss_interval": [
+          2.4692285506318727,
+          5.672471303392597
+        ],
+        "heldout": true,
+        "seams": [
+          [
+            0.35230161697455353,
+            0.47977227193909844,
+            0.01718480179481219
+          ],
+          [
+            0.8135326477427258,
+            0.960945779170345,
+            0.01845121748034751
+          ],
+          [
+            1.3283808023837504,
+            1.4765202471080259,
+            0.01581141008587014
+          ],
+          [
+            1.7295281871790398,
+            1.78335373407252,
+            0.011028532080695057
+          ],
+          [
+            2.328387970948609,
+            2.4016508334799855,
+            0.02183609661816128
+          ],
+          [
+            2.7150844396941793,
+            2.806262288501499,
+            0.014754388914374727
+          ],
+          [
+            3.22462026285152,
+            3.3338750122637566,
+            0.008677368917878013
+          ]
+        ],
+        "friction": 0.5552056908059443
+      },
+      "disturbance": {
+        "latency_frames": 1,
+        "patch_x0": 14,
+        "patch_x1": 20,
+        "patch_y0": 3,
+        "patch_y1": 11,
+        "patch_start_s": 0.8833240754531543,
+        "patch_end_s": 3.841165875602959
+      },
+      "stress_protocol": "lite3_stress_20261201_v1"
+    }
+  ],
+  "by_case": {
+    "threshold": {
+      "n": 3,
+      "passed": 2,
+      "falls": 0,
+      "collisions": 0,
+      "mean_goal_progress_m": 2.7952960223350405
+    },
+    "curb": {
+      "n": 3,
+      "passed": 2,
+      "falls": 1,
+      "collisions": 0,
+      "mean_goal_progress_m": 2.8814648961603937
+    },
+    "ramp": {
+      "n": 3,
+      "passed": 1,
+      "falls": 1,
+      "collisions": 0,
+      "mean_goal_progress_m": 2.1389113917255194
+    },
+    "pedestrian": {
+      "n": 3,
+      "passed": 2,
+      "falls": 0,
+      "collisions": 0,
+      "mean_goal_progress_m": 2.449498037887444
+    },
+    "edge": {
+      "n": 3,
+      "passed": 3,
+      "falls": 0,
+      "collisions": 0,
+      "mean_goal_progress_m": 0.9827111424390202
+    },
+    "depth_loss": {
+      "n": 3,
+      "passed": 3,
+      "falls": 0,
+      "collisions": 0,
+      "mean_goal_progress_m": 3.5496176216248423
+    }
+  }
+}

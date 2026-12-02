@@ -1,0 +1,18 @@
+Physical index, UUID, model, free MiB, utilization %
+0, [redacted], NVIDIA L20, 2267, 0
+1, [redacted], NVIDIA L20, 6347, 0
+2, [redacted], NVIDIA L20, 4734, 100
+3, [redacted], NVIDIA L20, 2180, 100
+4, [redacted], NVIDIA L20, 3466, 0
+5, [redacted], NVIDIA L20, 3670, 0
+6, [redacted], NVIDIA L20, 5465, 100
+7, [redacted], NVIDIA L20, 3794, 100
+
+epoch 0: static 0.1329, rollout 0.1701
+epoch 4: static 0.1382, rollout 0.0918
+epoch 8: static 0.1372, rollout 0.0934
+epoch 12: static 0.1361, rollout 0.0836
+epoch 16: static 0.1322, rollout 0.0809
+epoch 20: static 0.1324, rollout 0.0805
+epoch 24: static 0.1323, rollout 0.0818
+Completed on physical GPU 1; ONNX max difference 4.47e-07

@@ -1,0 +1,30 @@
+{
+  "physical_gpu": {
+    "physical_index": 1,
+    "uuid": null,
+    "name": "NVIDIA L20",
+    "free_mib": 6347,
+    "utilization": 0
+  },
+  "seed": 617,
+  "epochs": 24,
+  "optimizer": "AdamW",
+  "initial_lr": 0.00025,
+  "final_lr": 3.5e-05,
+  "weight_decay": 0.0001,
+  "grad_norm_clip": 1.0,
+  "static_batch": 144,
+  "rollout_batch": 112,
+  "train_static": 42123,
+  "train_rollout": 10645,
+  "heads": [
+    "free",
+    "lift",
+    "drop",
+    "person"
+  ],
+  "extra_underprediction": 0.35,
+  "clean_supervision": 0.2,
+  "pair_consistency": 0.15,
+  "initial_checkpoint": "../runs/lite3_terrain_02/best.pt"
+}

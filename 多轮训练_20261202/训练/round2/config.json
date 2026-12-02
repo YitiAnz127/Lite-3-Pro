@@ -1,0 +1,31 @@
+{
+  "stage": 2,
+  "seed": 12022,
+  "gpu": {
+    "physical_index": 4,
+    "uuid": null,
+    "name": "NVIDIA L20",
+    "free_mib": 31489,
+    "utilization": 0
+  },
+  "lr": 0.00014,
+  "min_lr": 2.5e-05,
+  "max_epochs": 30,
+  "batch": [
+    278,
+    282,
+    56,
+    24
+  ],
+  "counts": [
+    109824,
+    31745,
+    42123,
+    10645
+  ],
+  "updates_per_epoch": 396,
+  "init": "round1/best.pt",
+  "optimizer": "AdamW",
+  "grad_clip": 1.0,
+  "weight_decay": 0.0001
+}

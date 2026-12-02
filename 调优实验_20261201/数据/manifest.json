@@ -1,0 +1,2861 @@
+{
+  "mujoco": "3.3.7",
+  "onnxruntime": "1.20.1",
+  "frame_selection": {
+    "train": "Uniform temporal coverage plus risk-weighted draws without replacement",
+    "val": "Uniform temporal coverage, no use of labels for selection"
+  },
+  "method": "Frozen-policy supervised terrain-label aggregation, one pass",
+  "teacher_sha256": {
+    "vision.onnx": "fdde73ff70c256137ca237e52f9363bd5829ae7918044025601422766e9f680d",
+    "assets/lite3_gait.onnx": "efa6581d314d8c0442881453d39fc082c09b28bbaa3029d328fcd61fa25b57c7",
+    "assets/Lite3.xml": "45ddd5323aacf125635c0018fe77cc7b68b060721735896734a3601a6a2b33fa",
+    "policy.py": "7b67cec191bc366f9a9644333b263a47ee5c9d2c314f7932ecaadbdc0b70a398",
+    "env.py": "19a22c255253714695c5394c28e83f1292e641a47190cfe7a46fe1ac30c460f9",
+    "terrain.py": "4c02c56923016a325d347bd55478c17536787bfa1a14f3f2e0311c0ad1183489",
+    "robot.py": "0163ba840edadb7dfc25c618d3de1453cacae7adc4ca924e5be6e8f40122d50a",
+    "avoidance.py": "610cd3231ce9e29e03c4d87b56b08bdc8716d1c5fd280ef37e348ba6bdcdbcd9"
+  },
+  "heads": [
+    "free",
+    "lift",
+    "drop",
+    "person"
+  ],
+  "cases": [
+    "indoor",
+    "threshold",
+    "sidewalk",
+    "ramp",
+    "curb",
+    "pedestrian",
+    "edge",
+    "depth_loss"
+  ],
+  "augmentations": [
+    "native",
+    "occlusion",
+    "depth_noise",
+    "occlusion_and_depth_noise"
+  ],
+  "fields": {
+    "clean_depth": "Ideal noiseless optical-depth raycast from the same pose",
+    "source_depth": "Native sensor observation before supplementary corruption",
+    "depth": "Paired training input; identical to source_depth where aug_kind is zero",
+    "target": "Privileged geometry labels only; same labels for all views of this pose",
+    "executed_action": "Frozen controller output; retained for provenance only",
+    "policy_augmented": "If true the controller received depth, otherwise source_depth",
+    "pose_xyyaw": "Privileged per-frame provenance, excluded from model inputs"
+  },
+  "split_rule": "One trajectory per layout; disjoint numerical seed blocks per split and case",
+  "references": [
+    "https://proceedings.mlr.press/v15/ross11a.html",
+    "https://arxiv.org/abs/2201.08117"
+  ],
+  "splits": {
+    "train": {
+      "frames": 10645,
+      "episodes": 104,
+      "cases": {
+        "indoor": {
+          "count": 1586,
+          "fraction": 0.14899
+        },
+        "threshold": {
+          "count": 1405,
+          "fraction": 0.13199
+        },
+        "sidewalk": {
+          "count": 1482,
+          "fraction": 0.13922
+        },
+        "ramp": {
+          "count": 1242,
+          "fraction": 0.11667
+        },
+        "curb": {
+          "count": 1231,
+          "fraction": 0.11564
+        },
+        "pedestrian": {
+          "count": 1528,
+          "fraction": 0.14354
+        },
+        "edge": {
+          "count": 975,
+          "fraction": 0.09159
+        },
+        "depth_loss": {
+          "count": 1196,
+          "fraction": 0.11235
+        }
+      },
+      "augmentation": {
+        "native": {
+          "count": 5420,
+          "fraction": 0.50916
+        },
+        "occlusion": {
+          "count": 1793,
+          "fraction": 0.16844
+        },
+        "depth_noise": {
+          "count": 1756,
+          "fraction": 0.16496
+        },
+        "occlusion_and_depth_noise": {
+          "count": 1676,
+          "fraction": 0.15744
+        }
+      },
+      "any_sector_over_025": {
+        "obstructed": {
+          "count": 5373,
+          "fraction": 0.50474
+        },
+        "lift": {
+          "count": 1513,
+          "fraction": 0.14213
+        },
+        "drop": {
+          "count": 4220,
+          "fraction": 0.39643
+        },
+        "person": {
+          "count": 722,
+          "fraction": 0.06783
+        }
+      },
+      "actual_policy_degraded": {
+        "count": 2511,
+        "fraction": 0.23589
+      },
+      "mean_valid_fraction": 0.66338
+    },
+    "val": {
+      "frames": 1565,
+      "episodes": 16,
+      "cases": {
+        "indoor": {
+          "count": 244,
+          "fraction": 0.15591
+        },
+        "threshold": {
+          "count": 215,
+          "fraction": 0.13738
+        },
+        "sidewalk": {
+          "count": 214,
+          "fraction": 0.13674
+        },
+        "ramp": {
+          "count": 183,
+          "fraction": 0.11693
+        },
+        "curb": {
+          "count": 197,
+          "fraction": 0.12588
+        },
+        "pedestrian": {
+          "count": 186,
+          "fraction": 0.11885
+        },
+        "edge": {
+          "count": 150,
+          "fraction": 0.09585
+        },
+        "depth_loss": {
+          "count": 176,
+          "fraction": 0.11246
+        }
+      },
+      "augmentation": {
+        "native": {
+          "count": 699,
+          "fraction": 0.44665
+        },
+        "occlusion": {
+          "count": 266,
+          "fraction": 0.16997
+        },
+        "depth_noise": {
+          "count": 325,
+          "fraction": 0.20767
+        },
+        "occlusion_and_depth_noise": {
+          "count": 275,
+          "fraction": 0.17572
+        }
+      },
+      "any_sector_over_025": {
+        "obstructed": {
+          "count": 822,
+          "fraction": 0.52524
+        },
+        "lift": {
+          "count": 213,
+          "fraction": 0.1361
+        },
+        "drop": {
+          "count": 690,
+          "fraction": 0.44089
+        },
+        "person": {
+          "count": 82,
+          "fraction": 0.0524
+        }
+      },
+      "actual_policy_degraded": {
+        "count": 406,
+        "fraction": 0.25942
+      },
+      "mean_valid_fraction": 0.6606
+    }
+  },
+  "episodes": {
+    "train": [
+      {
+        "case": "indoor",
+        "layout_seed": 2400000,
+        "episode_id": 2400000,
+        "observed_steps": 136,
+        "discarded_full_loss": 0,
+        "selected_frames": 122,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 9.0,
+          "period_steps": 30.0,
+          "duration_steps": 11.0,
+          "patch_x": 10.0,
+          "patch_y": 0.0,
+          "patch_width": 7.0,
+          "patch_height": 5.0,
+          "bias_m": -0.003905880944488755,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "indoor",
+        "layout_seed": 2400001,
+        "episode_id": 2400001,
+        "observed_steps": 145,
+        "discarded_full_loss": 0,
+        "selected_frames": 122,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 11.0,
+          "period_steps": 40.0,
+          "duration_steps": 19.0,
+          "patch_x": 3.0,
+          "patch_y": 6.0,
+          "patch_width": 7.0,
+          "patch_height": 6.0,
+          "bias_m": 0.0027152520617169003,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "indoor",
+        "layout_seed": 2400002,
+        "episode_id": 2400002,
+        "observed_steps": 153,
+        "discarded_full_loss": 0,
+        "selected_frames": 122,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 12.0,
+          "period_steps": 33.0,
+          "duration_steps": 12.0,
+          "patch_x": 1.0,
+          "patch_y": 0.0,
+          "patch_width": 11.0,
+          "patch_height": 6.0,
+          "bias_m": -0.01913609851752481,
+          "first_kind": 3.0
+        }
+      },
+      {
+        "case": "indoor",
+        "layout_seed": 2400003,
+        "episode_id": 2400003,
+        "observed_steps": 156,
+        "discarded_full_loss": 0,
+        "selected_frames": 122,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 7.0,
+          "period_steps": 21.0,
+          "duration_steps": 11.0,
+          "patch_x": 0.0,
+          "patch_y": 6.0,
+          "patch_width": 8.0,
+          "patch_height": 7.0,
+          "bias_m": 0.002372158813228109,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "indoor",
+        "layout_seed": 2400004,
+        "episode_id": 2400004,
+        "observed_steps": 142,
+        "discarded_full_loss": 0,
+        "selected_frames": 122,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 15.0,
+          "period_steps": 21.0,
+          "duration_steps": 12.0,
+          "patch_x": 3.0,
+          "patch_y": 6.0,
+          "patch_width": 8.0,
+          "patch_height": 5.0,
+          "bias_m": 0.02321894410871074,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "indoor",
+        "layout_seed": 2400005,
+        "episode_id": 2400005,
+        "observed_steps": 157,
+        "discarded_full_loss": 0,
+        "selected_frames": 122,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 1.0,
+          "period_steps": 36.0,
+          "duration_steps": 14.0,
+          "patch_x": 11.0,
+          "patch_y": 4.0,
+          "patch_width": 5.0,
+          "patch_height": 4.0,
+          "bias_m": -0.019531322217429023,
+          "first_kind": 3.0
+        }
+      },
+      {
+        "case": "indoor",
+        "layout_seed": 2400006,
+        "episode_id": 2400006,
+        "observed_steps": 150,
+        "discarded_full_loss": 0,
+        "selected_frames": 122,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 7.0,
+          "period_steps": 36.0,
+          "duration_steps": 13.0,
+          "patch_x": 2.0,
+          "patch_y": 1.0,
+          "patch_width": 11.0,
+          "patch_height": 3.0,
+          "bias_m": -0.02387637709174686,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "indoor",
+        "layout_seed": 2400007,
+        "episode_id": 2400007,
+        "observed_steps": 146,
+        "discarded_full_loss": 0,
+        "selected_frames": 122,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 6.0,
+          "period_steps": 41.0,
+          "duration_steps": 12.0,
+          "patch_x": 12.0,
+          "patch_y": 6.0,
+          "patch_width": 6.0,
+          "patch_height": 3.0,
+          "bias_m": -0.023673904571045953,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "indoor",
+        "layout_seed": 2400008,
+        "episode_id": 2400008,
+        "observed_steps": 137,
+        "discarded_full_loss": 0,
+        "selected_frames": 122,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 18.0,
+          "period_steps": 37.0,
+          "duration_steps": 15.0,
+          "patch_x": 8.0,
+          "patch_y": 4.0,
+          "patch_width": 7.0,
+          "patch_height": 7.0,
+          "bias_m": -0.010557680283503807,
+          "first_kind": 3.0
+        }
+      },
+      {
+        "case": "indoor",
+        "layout_seed": 2400009,
+        "episode_id": 2400009,
+        "observed_steps": 148,
+        "discarded_full_loss": 0,
+        "selected_frames": 122,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 24.0,
+          "period_steps": 35.0,
+          "duration_steps": 12.0,
+          "patch_x": 6.0,
+          "patch_y": 6.0,
+          "patch_width": 9.0,
+          "patch_height": 5.0,
+          "bias_m": 0.011917261581631436,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "indoor",
+        "layout_seed": 2400010,
+        "episode_id": 2400010,
+        "observed_steps": 146,
+        "discarded_full_loss": 0,
+        "selected_frames": 122,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 23.0,
+          "period_steps": 30.0,
+          "duration_steps": 10.0,
+          "patch_x": 9.0,
+          "patch_y": 2.0,
+          "patch_width": 8.0,
+          "patch_height": 3.0,
+          "bias_m": -0.004859809284364681,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "indoor",
+        "layout_seed": 2400011,
+        "episode_id": 2400011,
+        "observed_steps": 159,
+        "discarded_full_loss": 0,
+        "selected_frames": 122,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 3.0,
+          "period_steps": 26.0,
+          "duration_steps": 11.0,
+          "patch_x": 13.0,
+          "patch_y": 1.0,
+          "patch_width": 6.0,
+          "patch_height": 6.0,
+          "bias_m": -0.017502698596891693,
+          "first_kind": 3.0
+        }
+      },
+      {
+        "case": "indoor",
+        "layout_seed": 2400012,
+        "episode_id": 2400012,
+        "observed_steps": 132,
+        "discarded_full_loss": 0,
+        "selected_frames": 122,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 23.0,
+          "period_steps": 38.0,
+          "duration_steps": 12.0,
+          "patch_x": 6.0,
+          "patch_y": 5.0,
+          "patch_width": 7.0,
+          "patch_height": 5.0,
+          "bias_m": 0.022716564394457107,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "threshold",
+        "layout_seed": 2401000,
+        "episode_id": 2401000,
+        "observed_steps": 106,
+        "discarded_full_loss": 0,
+        "selected_frames": 106,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 24.0,
+          "period_steps": 26.0,
+          "duration_steps": 13.0,
+          "patch_x": 7.0,
+          "patch_y": 3.0,
+          "patch_width": 11.0,
+          "patch_height": 4.0,
+          "bias_m": 0.009692256083205023,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "threshold",
+        "layout_seed": 2401001,
+        "episode_id": 2401001,
+        "observed_steps": 114,
+        "discarded_full_loss": 0,
+        "selected_frames": 114,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 18.0,
+          "period_steps": 23.0,
+          "duration_steps": 11.0,
+          "patch_x": 10.0,
+          "patch_y": 1.0,
+          "patch_width": 6.0,
+          "patch_height": 5.0,
+          "bias_m": -0.006206417599902009,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "threshold",
+        "layout_seed": 2401002,
+        "episode_id": 2401002,
+        "observed_steps": 95,
+        "discarded_full_loss": 0,
+        "selected_frames": 95,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 5.0,
+          "period_steps": 38.0,
+          "duration_steps": 14.0,
+          "patch_x": 11.0,
+          "patch_y": 0.0,
+          "patch_width": 5.0,
+          "patch_height": 3.0,
+          "bias_m": -0.009291735327976194,
+          "first_kind": 3.0
+        }
+      },
+      {
+        "case": "threshold",
+        "layout_seed": 2401003,
+        "episode_id": 2401003,
+        "observed_steps": 128,
+        "discarded_full_loss": 0,
+        "selected_frames": 122,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 3.0,
+          "period_steps": 24.0,
+          "duration_steps": 20.0,
+          "patch_x": 5.0,
+          "patch_y": 6.0,
+          "patch_width": 8.0,
+          "patch_height": 4.0,
+          "bias_m": 0.018899621826264472,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "threshold",
+        "layout_seed": 2401004,
+        "episode_id": 2401004,
+        "observed_steps": 180,
+        "discarded_full_loss": 0,
+        "selected_frames": 122,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 0.0,
+          "period_steps": 30.0,
+          "duration_steps": 12.0,
+          "patch_x": 10.0,
+          "patch_y": 0.0,
+          "patch_width": 9.0,
+          "patch_height": 7.0,
+          "bias_m": -0.019335021678450078,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "threshold",
+        "layout_seed": 2401005,
+        "episode_id": 2401005,
+        "observed_steps": 154,
+        "discarded_full_loss": 0,
+        "selected_frames": 122,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 9.0,
+          "period_steps": 32.0,
+          "duration_steps": 17.0,
+          "patch_x": 15.0,
+          "patch_y": 3.0,
+          "patch_width": 11.0,
+          "patch_height": 7.0,
+          "bias_m": 0.005118143932684428,
+          "first_kind": 3.0
+        }
+      },
+      {
+        "case": "threshold",
+        "layout_seed": 2401006,
+        "episode_id": 2401006,
+        "observed_steps": 95,
+        "discarded_full_loss": 0,
+        "selected_frames": 95,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 23.0,
+          "period_steps": 36.0,
+          "duration_steps": 10.0,
+          "patch_x": 13.0,
+          "patch_y": 5.0,
+          "patch_width": 6.0,
+          "patch_height": 3.0,
+          "bias_m": -0.007644676615528975,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "threshold",
+        "layout_seed": 2401007,
+        "episode_id": 2401007,
+        "observed_steps": 131,
+        "discarded_full_loss": 0,
+        "selected_frames": 122,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 0.0,
+          "period_steps": 22.0,
+          "duration_steps": 15.0,
+          "patch_x": 12.0,
+          "patch_y": 6.0,
+          "patch_width": 10.0,
+          "patch_height": 5.0,
+          "bias_m": -0.014849532543497763,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "threshold",
+        "layout_seed": 2401008,
+        "episode_id": 2401008,
+        "observed_steps": 90,
+        "discarded_full_loss": 0,
+        "selected_frames": 90,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 24.0,
+          "period_steps": 29.0,
+          "duration_steps": 13.0,
+          "patch_x": 13.0,
+          "patch_y": 0.0,
+          "patch_width": 6.0,
+          "patch_height": 3.0,
+          "bias_m": 0.021823071390002828,
+          "first_kind": 3.0
+        }
+      },
+      {
+        "case": "threshold",
+        "layout_seed": 2401009,
+        "episode_id": 2401009,
+        "observed_steps": 112,
+        "discarded_full_loss": 0,
+        "selected_frames": 112,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 21.0,
+          "period_steps": 37.0,
+          "duration_steps": 13.0,
+          "patch_x": 8.0,
+          "patch_y": 6.0,
+          "patch_width": 7.0,
+          "patch_height": 4.0,
+          "bias_m": -0.018278943032109314,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "threshold",
+        "layout_seed": 2401010,
+        "episode_id": 2401010,
+        "observed_steps": 98,
+        "discarded_full_loss": 0,
+        "selected_frames": 98,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 10.0,
+          "period_steps": 39.0,
+          "duration_steps": 12.0,
+          "patch_x": 15.0,
+          "patch_y": 5.0,
+          "patch_width": 5.0,
+          "patch_height": 4.0,
+          "bias_m": -0.008856143765562364,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "threshold",
+        "layout_seed": 2401011,
+        "episode_id": 2401011,
+        "observed_steps": 110,
+        "discarded_full_loss": 0,
+        "selected_frames": 110,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 9.0,
+          "period_steps": 32.0,
+          "duration_steps": 11.0,
+          "patch_x": 3.0,
+          "patch_y": 4.0,
+          "patch_width": 11.0,
+          "patch_height": 4.0,
+          "bias_m": -0.01684677206529144,
+          "first_kind": 3.0
+        }
+      },
+      {
+        "case": "threshold",
+        "layout_seed": 2401012,
+        "episode_id": 2401012,
+        "observed_steps": 97,
+        "discarded_full_loss": 0,
+        "selected_frames": 97,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 16.0,
+          "period_steps": 25.0,
+          "duration_steps": 20.0,
+          "patch_x": 6.0,
+          "patch_y": 3.0,
+          "patch_width": 6.0,
+          "patch_height": 5.0,
+          "bias_m": -0.015423030132123157,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "sidewalk",
+        "layout_seed": 2402000,
+        "episode_id": 2402000,
+        "observed_steps": 116,
+        "discarded_full_loss": 0,
+        "selected_frames": 116,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 6.0,
+          "period_steps": 35.0,
+          "duration_steps": 13.0,
+          "patch_x": 5.0,
+          "patch_y": 6.0,
+          "patch_width": 5.0,
+          "patch_height": 4.0,
+          "bias_m": -0.011252259401863834,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "sidewalk",
+        "layout_seed": 2402001,
+        "episode_id": 2402001,
+        "observed_steps": 115,
+        "discarded_full_loss": 0,
+        "selected_frames": 115,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 17.0,
+          "period_steps": 39.0,
+          "duration_steps": 18.0,
+          "patch_x": 13.0,
+          "patch_y": 1.0,
+          "patch_width": 11.0,
+          "patch_height": 4.0,
+          "bias_m": -0.02347093777981012,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "sidewalk",
+        "layout_seed": 2402002,
+        "episode_id": 2402002,
+        "observed_steps": 115,
+        "discarded_full_loss": 0,
+        "selected_frames": 115,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 19.0,
+          "period_steps": 26.0,
+          "duration_steps": 20.0,
+          "patch_x": 9.0,
+          "patch_y": 1.0,
+          "patch_width": 10.0,
+          "patch_height": 7.0,
+          "bias_m": -0.014424233296122153,
+          "first_kind": 3.0
+        }
+      },
+      {
+        "case": "sidewalk",
+        "layout_seed": 2402003,
+        "episode_id": 2402003,
+        "observed_steps": 116,
+        "discarded_full_loss": 0,
+        "selected_frames": 116,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 10.0,
+          "period_steps": 39.0,
+          "duration_steps": 17.0,
+          "patch_x": 8.0,
+          "patch_y": 0.0,
+          "patch_width": 7.0,
+          "patch_height": 3.0,
+          "bias_m": 0.012144966956586158,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "sidewalk",
+        "layout_seed": 2402004,
+        "episode_id": 2402004,
+        "observed_steps": 118,
+        "discarded_full_loss": 0,
+        "selected_frames": 118,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 20.0,
+          "period_steps": 41.0,
+          "duration_steps": 15.0,
+          "patch_x": 15.0,
+          "patch_y": 3.0,
+          "patch_width": 6.0,
+          "patch_height": 4.0,
+          "bias_m": 0.004884882922221501,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "sidewalk",
+        "layout_seed": 2402005,
+        "episode_id": 2402005,
+        "observed_steps": 116,
+        "discarded_full_loss": 0,
+        "selected_frames": 116,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 7.0,
+          "period_steps": 37.0,
+          "duration_steps": 19.0,
+          "patch_x": 10.0,
+          "patch_y": 1.0,
+          "patch_width": 8.0,
+          "patch_height": 7.0,
+          "bias_m": 0.002156815567139446,
+          "first_kind": 3.0
+        }
+      },
+      {
+        "case": "sidewalk",
+        "layout_seed": 2402006,
+        "episode_id": 2402006,
+        "observed_steps": 109,
+        "discarded_full_loss": 0,
+        "selected_frames": 109,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 10.0,
+          "period_steps": 27.0,
+          "duration_steps": 15.0,
+          "patch_x": 3.0,
+          "patch_y": 2.0,
+          "patch_width": 8.0,
+          "patch_height": 3.0,
+          "bias_m": 0.010280852437668915,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "sidewalk",
+        "layout_seed": 2402007,
+        "episode_id": 2402007,
+        "observed_steps": 104,
+        "discarded_full_loss": 0,
+        "selected_frames": 104,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 24.0,
+          "period_steps": 31.0,
+          "duration_steps": 11.0,
+          "patch_x": 9.0,
+          "patch_y": 1.0,
+          "patch_width": 9.0,
+          "patch_height": 3.0,
+          "bias_m": -0.009127825440072634,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "sidewalk",
+        "layout_seed": 2402008,
+        "episode_id": 2402008,
+        "observed_steps": 116,
+        "discarded_full_loss": 0,
+        "selected_frames": 116,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 9.0,
+          "period_steps": 38.0,
+          "duration_steps": 19.0,
+          "patch_x": 15.0,
+          "patch_y": 6.0,
+          "patch_width": 11.0,
+          "patch_height": 6.0,
+          "bias_m": -0.012558935546792195,
+          "first_kind": 3.0
+        }
+      },
+      {
+        "case": "sidewalk",
+        "layout_seed": 2402009,
+        "episode_id": 2402009,
+        "observed_steps": 124,
+        "discarded_full_loss": 0,
+        "selected_frames": 122,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 5.0,
+          "period_steps": 31.0,
+          "duration_steps": 13.0,
+          "patch_x": 11.0,
+          "patch_y": 3.0,
+          "patch_width": 11.0,
+          "patch_height": 5.0,
+          "bias_m": 0.02436997752617534,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "sidewalk",
+        "layout_seed": 2402010,
+        "episode_id": 2402010,
+        "observed_steps": 110,
+        "discarded_full_loss": 0,
+        "selected_frames": 110,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 0.0,
+          "period_steps": 40.0,
+          "duration_steps": 18.0,
+          "patch_x": 7.0,
+          "patch_y": 0.0,
+          "patch_width": 11.0,
+          "patch_height": 4.0,
+          "bias_m": -0.019225052574514068,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "sidewalk",
+        "layout_seed": 2402011,
+        "episode_id": 2402011,
+        "observed_steps": 112,
+        "discarded_full_loss": 0,
+        "selected_frames": 112,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 1.0,
+          "period_steps": 41.0,
+          "duration_steps": 17.0,
+          "patch_x": 2.0,
+          "patch_y": 3.0,
+          "patch_width": 5.0,
+          "patch_height": 6.0,
+          "bias_m": 0.01375055433694091,
+          "first_kind": 3.0
+        }
+      },
+      {
+        "case": "sidewalk",
+        "layout_seed": 2402012,
+        "episode_id": 2402012,
+        "observed_steps": 113,
+        "discarded_full_loss": 0,
+        "selected_frames": 113,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 1.0,
+          "period_steps": 31.0,
+          "duration_steps": 12.0,
+          "patch_x": 12.0,
+          "patch_y": 2.0,
+          "patch_width": 7.0,
+          "patch_height": 6.0,
+          "bias_m": -0.012794890827706818,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "ramp",
+        "layout_seed": 2403000,
+        "episode_id": 2403000,
+        "observed_steps": 96,
+        "discarded_full_loss": 0,
+        "selected_frames": 96,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 9.0,
+          "period_steps": 41.0,
+          "duration_steps": 19.0,
+          "patch_x": 15.0,
+          "patch_y": 2.0,
+          "patch_width": 5.0,
+          "patch_height": 3.0,
+          "bias_m": -0.008811724396601057,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "ramp",
+        "layout_seed": 2403001,
+        "episode_id": 2403001,
+        "observed_steps": 90,
+        "discarded_full_loss": 0,
+        "selected_frames": 90,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 2.0,
+          "period_steps": 26.0,
+          "duration_steps": 18.0,
+          "patch_x": 12.0,
+          "patch_y": 1.0,
+          "patch_width": 9.0,
+          "patch_height": 3.0,
+          "bias_m": 0.015571181541134335,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "ramp",
+        "layout_seed": 2403002,
+        "episode_id": 2403002,
+        "observed_steps": 94,
+        "discarded_full_loss": 0,
+        "selected_frames": 94,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 21.0,
+          "period_steps": 21.0,
+          "duration_steps": 16.0,
+          "patch_x": 0.0,
+          "patch_y": 2.0,
+          "patch_width": 11.0,
+          "patch_height": 4.0,
+          "bias_m": 0.014801589556704804,
+          "first_kind": 3.0
+        }
+      },
+      {
+        "case": "ramp",
+        "layout_seed": 2403003,
+        "episode_id": 2403003,
+        "observed_steps": 116,
+        "discarded_full_loss": 0,
+        "selected_frames": 116,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 11.0,
+          "period_steps": 23.0,
+          "duration_steps": 12.0,
+          "patch_x": 9.0,
+          "patch_y": 6.0,
+          "patch_width": 10.0,
+          "patch_height": 7.0,
+          "bias_m": -0.020015331030376438,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "ramp",
+        "layout_seed": 2403004,
+        "episode_id": 2403004,
+        "observed_steps": 96,
+        "discarded_full_loss": 0,
+        "selected_frames": 96,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 8.0,
+          "period_steps": 39.0,
+          "duration_steps": 11.0,
+          "patch_x": 10.0,
+          "patch_y": 0.0,
+          "patch_width": 9.0,
+          "patch_height": 3.0,
+          "bias_m": 0.0043462897023939726,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "ramp",
+        "layout_seed": 2403005,
+        "episode_id": 2403005,
+        "observed_steps": 92,
+        "discarded_full_loss": 0,
+        "selected_frames": 92,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 9.0,
+          "period_steps": 36.0,
+          "duration_steps": 17.0,
+          "patch_x": 11.0,
+          "patch_y": 0.0,
+          "patch_width": 11.0,
+          "patch_height": 7.0,
+          "bias_m": 0.0009574518848174847,
+          "first_kind": 3.0
+        }
+      },
+      {
+        "case": "ramp",
+        "layout_seed": 2403006,
+        "episode_id": 2403006,
+        "observed_steps": 95,
+        "discarded_full_loss": 0,
+        "selected_frames": 95,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 20.0,
+          "period_steps": 39.0,
+          "duration_steps": 10.0,
+          "patch_x": 0.0,
+          "patch_y": 2.0,
+          "patch_width": 8.0,
+          "patch_height": 3.0,
+          "bias_m": -0.0038342744280827623,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "ramp",
+        "layout_seed": 2403007,
+        "episode_id": 2403007,
+        "observed_steps": 97,
+        "discarded_full_loss": 0,
+        "selected_frames": 97,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 19.0,
+          "period_steps": 24.0,
+          "duration_steps": 11.0,
+          "patch_x": 4.0,
+          "patch_y": 5.0,
+          "patch_width": 7.0,
+          "patch_height": 7.0,
+          "bias_m": 0.0174538116208068,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "ramp",
+        "layout_seed": 2403008,
+        "episode_id": 2403008,
+        "observed_steps": 93,
+        "discarded_full_loss": 0,
+        "selected_frames": 93,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 11.0,
+          "period_steps": 30.0,
+          "duration_steps": 11.0,
+          "patch_x": 2.0,
+          "patch_y": 0.0,
+          "patch_width": 5.0,
+          "patch_height": 4.0,
+          "bias_m": 0.004795398287293105,
+          "first_kind": 3.0
+        }
+      },
+      {
+        "case": "ramp",
+        "layout_seed": 2403009,
+        "episode_id": 2403009,
+        "observed_steps": 98,
+        "discarded_full_loss": 0,
+        "selected_frames": 98,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 21.0,
+          "period_steps": 23.0,
+          "duration_steps": 14.0,
+          "patch_x": 4.0,
+          "patch_y": 0.0,
+          "patch_width": 10.0,
+          "patch_height": 7.0,
+          "bias_m": -0.0224177573491032,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "ramp",
+        "layout_seed": 2403010,
+        "episode_id": 2403010,
+        "observed_steps": 92,
+        "discarded_full_loss": 0,
+        "selected_frames": 92,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 5.0,
+          "period_steps": 26.0,
+          "duration_steps": 15.0,
+          "patch_x": 6.0,
+          "patch_y": 2.0,
+          "patch_width": 8.0,
+          "patch_height": 7.0,
+          "bias_m": -0.008517129111704574,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "ramp",
+        "layout_seed": 2403011,
+        "episode_id": 2403011,
+        "observed_steps": 95,
+        "discarded_full_loss": 0,
+        "selected_frames": 95,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 21.0,
+          "period_steps": 36.0,
+          "duration_steps": 15.0,
+          "patch_x": 7.0,
+          "patch_y": 1.0,
+          "patch_width": 5.0,
+          "patch_height": 5.0,
+          "bias_m": -0.024224077606860597,
+          "first_kind": 3.0
+        }
+      },
+      {
+        "case": "ramp",
+        "layout_seed": 2403012,
+        "episode_id": 2403012,
+        "observed_steps": 88,
+        "discarded_full_loss": 0,
+        "selected_frames": 88,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 1.0,
+          "period_steps": 40.0,
+          "duration_steps": 10.0,
+          "patch_x": 4.0,
+          "patch_y": 5.0,
+          "patch_width": 7.0,
+          "patch_height": 4.0,
+          "bias_m": 0.021845967285063835,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "curb",
+        "layout_seed": 2404000,
+        "episode_id": 2404000,
+        "observed_steps": 101,
+        "discarded_full_loss": 0,
+        "selected_frames": 101,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 23.0,
+          "period_steps": 39.0,
+          "duration_steps": 18.0,
+          "patch_x": 2.0,
+          "patch_y": 1.0,
+          "patch_width": 6.0,
+          "patch_height": 6.0,
+          "bias_m": -0.024427078833753862,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "curb",
+        "layout_seed": 2404001,
+        "episode_id": 2404001,
+        "observed_steps": 94,
+        "discarded_full_loss": 0,
+        "selected_frames": 94,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 7.0,
+          "period_steps": 34.0,
+          "duration_steps": 20.0,
+          "patch_x": 11.0,
+          "patch_y": 2.0,
+          "patch_width": 6.0,
+          "patch_height": 6.0,
+          "bias_m": -0.002289186157963745,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "curb",
+        "layout_seed": 2404002,
+        "episode_id": 2404002,
+        "observed_steps": 99,
+        "discarded_full_loss": 0,
+        "selected_frames": 99,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 4.0,
+          "period_steps": 33.0,
+          "duration_steps": 19.0,
+          "patch_x": 15.0,
+          "patch_y": 4.0,
+          "patch_width": 6.0,
+          "patch_height": 3.0,
+          "bias_m": -0.011221502401024541,
+          "first_kind": 3.0
+        }
+      },
+      {
+        "case": "curb",
+        "layout_seed": 2404003,
+        "episode_id": 2404003,
+        "observed_steps": 89,
+        "discarded_full_loss": 0,
+        "selected_frames": 89,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 15.0,
+          "period_steps": 41.0,
+          "duration_steps": 15.0,
+          "patch_x": 5.0,
+          "patch_y": 4.0,
+          "patch_width": 5.0,
+          "patch_height": 5.0,
+          "bias_m": 0.011157759027896993,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "curb",
+        "layout_seed": 2404004,
+        "episode_id": 2404004,
+        "observed_steps": 89,
+        "discarded_full_loss": 0,
+        "selected_frames": 89,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 14.0,
+          "period_steps": 23.0,
+          "duration_steps": 11.0,
+          "patch_x": 7.0,
+          "patch_y": 3.0,
+          "patch_width": 7.0,
+          "patch_height": 7.0,
+          "bias_m": 0.010171752823674989,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "curb",
+        "layout_seed": 2404005,
+        "episode_id": 2404005,
+        "observed_steps": 103,
+        "discarded_full_loss": 0,
+        "selected_frames": 103,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 10.0,
+          "period_steps": 29.0,
+          "duration_steps": 15.0,
+          "patch_x": 13.0,
+          "patch_y": 1.0,
+          "patch_width": 11.0,
+          "patch_height": 6.0,
+          "bias_m": 0.009753388936219132,
+          "first_kind": 3.0
+        }
+      },
+      {
+        "case": "curb",
+        "layout_seed": 2404006,
+        "episode_id": 2404006,
+        "observed_steps": 95,
+        "discarded_full_loss": 0,
+        "selected_frames": 95,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 12.0,
+          "period_steps": 22.0,
+          "duration_steps": 13.0,
+          "patch_x": 9.0,
+          "patch_y": 4.0,
+          "patch_width": 9.0,
+          "patch_height": 3.0,
+          "bias_m": -0.021912490531384856,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "curb",
+        "layout_seed": 2404007,
+        "episode_id": 2404007,
+        "observed_steps": 94,
+        "discarded_full_loss": 0,
+        "selected_frames": 94,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 19.0,
+          "period_steps": 32.0,
+          "duration_steps": 20.0,
+          "patch_x": 5.0,
+          "patch_y": 2.0,
+          "patch_width": 8.0,
+          "patch_height": 3.0,
+          "bias_m": 0.000579063185561602,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "curb",
+        "layout_seed": 2404008,
+        "episode_id": 2404008,
+        "observed_steps": 91,
+        "discarded_full_loss": 0,
+        "selected_frames": 91,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 16.0,
+          "period_steps": 31.0,
+          "duration_steps": 11.0,
+          "patch_x": 5.0,
+          "patch_y": 4.0,
+          "patch_width": 8.0,
+          "patch_height": 5.0,
+          "bias_m": 0.00938726338022431,
+          "first_kind": 3.0
+        }
+      },
+      {
+        "case": "curb",
+        "layout_seed": 2404009,
+        "episode_id": 2404009,
+        "observed_steps": 95,
+        "discarded_full_loss": 0,
+        "selected_frames": 95,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 9.0,
+          "period_steps": 41.0,
+          "duration_steps": 16.0,
+          "patch_x": 13.0,
+          "patch_y": 1.0,
+          "patch_width": 11.0,
+          "patch_height": 3.0,
+          "bias_m": -0.012867430803667474,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "curb",
+        "layout_seed": 2404010,
+        "episode_id": 2404010,
+        "observed_steps": 90,
+        "discarded_full_loss": 0,
+        "selected_frames": 90,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 11.0,
+          "period_steps": 38.0,
+          "duration_steps": 17.0,
+          "patch_x": 12.0,
+          "patch_y": 3.0,
+          "patch_width": 6.0,
+          "patch_height": 5.0,
+          "bias_m": -0.010356703587942995,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "curb",
+        "layout_seed": 2404011,
+        "episode_id": 2404011,
+        "observed_steps": 101,
+        "discarded_full_loss": 0,
+        "selected_frames": 101,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 8.0,
+          "period_steps": 30.0,
+          "duration_steps": 19.0,
+          "patch_x": 7.0,
+          "patch_y": 3.0,
+          "patch_width": 9.0,
+          "patch_height": 6.0,
+          "bias_m": -0.013692304265357303,
+          "first_kind": 3.0
+        }
+      },
+      {
+        "case": "curb",
+        "layout_seed": 2404012,
+        "episode_id": 2404012,
+        "observed_steps": 90,
+        "discarded_full_loss": 0,
+        "selected_frames": 90,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 16.0,
+          "period_steps": 41.0,
+          "duration_steps": 12.0,
+          "patch_x": 3.0,
+          "patch_y": 1.0,
+          "patch_width": 9.0,
+          "patch_height": 7.0,
+          "bias_m": 0.01056912352104318,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "pedestrian",
+        "layout_seed": 2405000,
+        "episode_id": 2405000,
+        "observed_steps": 155,
+        "discarded_full_loss": 0,
+        "selected_frames": 122,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 19.0,
+          "period_steps": 38.0,
+          "duration_steps": 12.0,
+          "patch_x": 1.0,
+          "patch_y": 4.0,
+          "patch_width": 5.0,
+          "patch_height": 5.0,
+          "bias_m": -0.0004533617202774412,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "pedestrian",
+        "layout_seed": 2405001,
+        "episode_id": 2405001,
+        "observed_steps": 173,
+        "discarded_full_loss": 0,
+        "selected_frames": 122,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 2.0,
+          "period_steps": 25.0,
+          "duration_steps": 17.0,
+          "patch_x": 13.0,
+          "patch_y": 3.0,
+          "patch_width": 9.0,
+          "patch_height": 5.0,
+          "bias_m": -0.007376396648965954,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "pedestrian",
+        "layout_seed": 2405002,
+        "episode_id": 2405002,
+        "observed_steps": 161,
+        "discarded_full_loss": 0,
+        "selected_frames": 122,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 19.0,
+          "period_steps": 40.0,
+          "duration_steps": 10.0,
+          "patch_x": 4.0,
+          "patch_y": 3.0,
+          "patch_width": 5.0,
+          "patch_height": 6.0,
+          "bias_m": 0.023892083113572007,
+          "first_kind": 3.0
+        }
+      },
+      {
+        "case": "pedestrian",
+        "layout_seed": 2405003,
+        "episode_id": 2405003,
+        "observed_steps": 186,
+        "discarded_full_loss": 0,
+        "selected_frames": 122,
+        "termination": "time_limit",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 16.0,
+          "period_steps": 28.0,
+          "duration_steps": 15.0,
+          "patch_x": 14.0,
+          "patch_y": 5.0,
+          "patch_width": 5.0,
+          "patch_height": 7.0,
+          "bias_m": 0.009231188806480536,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "pedestrian",
+        "layout_seed": 2405004,
+        "episode_id": 2405004,
+        "observed_steps": 151,
+        "discarded_full_loss": 0,
+        "selected_frames": 122,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 21.0,
+          "period_steps": 25.0,
+          "duration_steps": 13.0,
+          "patch_x": 2.0,
+          "patch_y": 6.0,
+          "patch_width": 9.0,
+          "patch_height": 4.0,
+          "bias_m": -0.015055656482514541,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "pedestrian",
+        "layout_seed": 2405005,
+        "episode_id": 2405005,
+        "observed_steps": 158,
+        "discarded_full_loss": 0,
+        "selected_frames": 122,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 21.0,
+          "period_steps": 35.0,
+          "duration_steps": 11.0,
+          "patch_x": 9.0,
+          "patch_y": 1.0,
+          "patch_width": 9.0,
+          "patch_height": 5.0,
+          "bias_m": -0.019792087782845937,
+          "first_kind": 3.0
+        }
+      },
+      {
+        "case": "pedestrian",
+        "layout_seed": 2405006,
+        "episode_id": 2405006,
+        "observed_steps": 156,
+        "discarded_full_loss": 0,
+        "selected_frames": 122,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 3.0,
+          "period_steps": 24.0,
+          "duration_steps": 17.0,
+          "patch_x": 7.0,
+          "patch_y": 3.0,
+          "patch_width": 8.0,
+          "patch_height": 5.0,
+          "bias_m": -0.013473137838159795,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "pedestrian",
+        "layout_seed": 2405007,
+        "episode_id": 2405007,
+        "observed_steps": 169,
+        "discarded_full_loss": 0,
+        "selected_frames": 122,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 9.0,
+          "period_steps": 39.0,
+          "duration_steps": 19.0,
+          "patch_x": 2.0,
+          "patch_y": 3.0,
+          "patch_width": 6.0,
+          "patch_height": 4.0,
+          "bias_m": -0.018928796978535885,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "pedestrian",
+        "layout_seed": 2405008,
+        "episode_id": 2405008,
+        "observed_steps": 160,
+        "discarded_full_loss": 0,
+        "selected_frames": 122,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 4.0,
+          "period_steps": 39.0,
+          "duration_steps": 15.0,
+          "patch_x": 1.0,
+          "patch_y": 6.0,
+          "patch_width": 6.0,
+          "patch_height": 7.0,
+          "bias_m": 0.023290557731130694,
+          "first_kind": 3.0
+        }
+      },
+      {
+        "case": "pedestrian",
+        "layout_seed": 2405009,
+        "episode_id": 2405009,
+        "observed_steps": 164,
+        "discarded_full_loss": 0,
+        "selected_frames": 122,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 17.0,
+          "period_steps": 37.0,
+          "duration_steps": 10.0,
+          "patch_x": 3.0,
+          "patch_y": 1.0,
+          "patch_width": 8.0,
+          "patch_height": 6.0,
+          "bias_m": -0.004890635348079216,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "pedestrian",
+        "layout_seed": 2405010,
+        "episode_id": 2405010,
+        "observed_steps": 146,
+        "discarded_full_loss": 0,
+        "selected_frames": 122,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 18.0,
+          "period_steps": 41.0,
+          "duration_steps": 15.0,
+          "patch_x": 11.0,
+          "patch_y": 2.0,
+          "patch_width": 7.0,
+          "patch_height": 6.0,
+          "bias_m": 0.00302439662516521,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "pedestrian",
+        "layout_seed": 2405011,
+        "episode_id": 2405011,
+        "observed_steps": 64,
+        "discarded_full_loss": 0,
+        "selected_frames": 64,
+        "termination": "collision",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 1.0,
+          "period_steps": 41.0,
+          "duration_steps": 20.0,
+          "patch_x": 10.0,
+          "patch_y": 6.0,
+          "patch_width": 6.0,
+          "patch_height": 4.0,
+          "bias_m": -0.000650332970157725,
+          "first_kind": 3.0
+        }
+      },
+      {
+        "case": "pedestrian",
+        "layout_seed": 2405012,
+        "episode_id": 2405012,
+        "observed_steps": 157,
+        "discarded_full_loss": 0,
+        "selected_frames": 122,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 6.0,
+          "period_steps": 28.0,
+          "duration_steps": 19.0,
+          "patch_x": 2.0,
+          "patch_y": 2.0,
+          "patch_width": 8.0,
+          "patch_height": 5.0,
+          "bias_m": -0.023350392050623045,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "edge",
+        "layout_seed": 2406000,
+        "episode_id": 2406000,
+        "observed_steps": 75,
+        "discarded_full_loss": 0,
+        "selected_frames": 75,
+        "termination": "edge_stop",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 3.0,
+          "period_steps": 23.0,
+          "duration_steps": 18.0,
+          "patch_x": 4.0,
+          "patch_y": 4.0,
+          "patch_width": 8.0,
+          "patch_height": 3.0,
+          "bias_m": 0.006309681254243478,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "edge",
+        "layout_seed": 2406001,
+        "episode_id": 2406001,
+        "observed_steps": 75,
+        "discarded_full_loss": 0,
+        "selected_frames": 75,
+        "termination": "edge_stop",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 12.0,
+          "period_steps": 27.0,
+          "duration_steps": 20.0,
+          "patch_x": 2.0,
+          "patch_y": 3.0,
+          "patch_width": 7.0,
+          "patch_height": 3.0,
+          "bias_m": -0.001790374982535415,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "edge",
+        "layout_seed": 2406002,
+        "episode_id": 2406002,
+        "observed_steps": 75,
+        "discarded_full_loss": 0,
+        "selected_frames": 75,
+        "termination": "edge_stop",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 20.0,
+          "period_steps": 39.0,
+          "duration_steps": 13.0,
+          "patch_x": 5.0,
+          "patch_y": 2.0,
+          "patch_width": 6.0,
+          "patch_height": 7.0,
+          "bias_m": -0.02270758043481634,
+          "first_kind": 3.0
+        }
+      },
+      {
+        "case": "edge",
+        "layout_seed": 2406003,
+        "episode_id": 2406003,
+        "observed_steps": 75,
+        "discarded_full_loss": 0,
+        "selected_frames": 75,
+        "termination": "edge_stop",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 14.0,
+          "period_steps": 32.0,
+          "duration_steps": 13.0,
+          "patch_x": 13.0,
+          "patch_y": 0.0,
+          "patch_width": 8.0,
+          "patch_height": 4.0,
+          "bias_m": -0.02164026806842926,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "edge",
+        "layout_seed": 2406004,
+        "episode_id": 2406004,
+        "observed_steps": 75,
+        "discarded_full_loss": 0,
+        "selected_frames": 75,
+        "termination": "edge_stop",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 14.0,
+          "period_steps": 22.0,
+          "duration_steps": 17.0,
+          "patch_x": 2.0,
+          "patch_y": 2.0,
+          "patch_width": 10.0,
+          "patch_height": 3.0,
+          "bias_m": -0.000883508482554328,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "edge",
+        "layout_seed": 2406005,
+        "episode_id": 2406005,
+        "observed_steps": 75,
+        "discarded_full_loss": 0,
+        "selected_frames": 75,
+        "termination": "edge_stop",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 18.0,
+          "period_steps": 21.0,
+          "duration_steps": 10.0,
+          "patch_x": 13.0,
+          "patch_y": 0.0,
+          "patch_width": 7.0,
+          "patch_height": 5.0,
+          "bias_m": 0.023636663146053748,
+          "first_kind": 3.0
+        }
+      },
+      {
+        "case": "edge",
+        "layout_seed": 2406006,
+        "episode_id": 2406006,
+        "observed_steps": 75,
+        "discarded_full_loss": 0,
+        "selected_frames": 75,
+        "termination": "edge_stop",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 20.0,
+          "period_steps": 24.0,
+          "duration_steps": 15.0,
+          "patch_x": 3.0,
+          "patch_y": 0.0,
+          "patch_width": 8.0,
+          "patch_height": 7.0,
+          "bias_m": 0.00769509808110054,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "edge",
+        "layout_seed": 2406007,
+        "episode_id": 2406007,
+        "observed_steps": 75,
+        "discarded_full_loss": 0,
+        "selected_frames": 75,
+        "termination": "edge_stop",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 23.0,
+          "period_steps": 25.0,
+          "duration_steps": 20.0,
+          "patch_x": 11.0,
+          "patch_y": 1.0,
+          "patch_width": 10.0,
+          "patch_height": 4.0,
+          "bias_m": 0.012081086196767066,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "edge",
+        "layout_seed": 2406008,
+        "episode_id": 2406008,
+        "observed_steps": 75,
+        "discarded_full_loss": 0,
+        "selected_frames": 75,
+        "termination": "edge_stop",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 19.0,
+          "period_steps": 38.0,
+          "duration_steps": 13.0,
+          "patch_x": 10.0,
+          "patch_y": 1.0,
+          "patch_width": 11.0,
+          "patch_height": 7.0,
+          "bias_m": 0.014636904009285023,
+          "first_kind": 3.0
+        }
+      },
+      {
+        "case": "edge",
+        "layout_seed": 2406009,
+        "episode_id": 2406009,
+        "observed_steps": 75,
+        "discarded_full_loss": 0,
+        "selected_frames": 75,
+        "termination": "edge_stop",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 3.0,
+          "period_steps": 36.0,
+          "duration_steps": 12.0,
+          "patch_x": 10.0,
+          "patch_y": 4.0,
+          "patch_width": 11.0,
+          "patch_height": 5.0,
+          "bias_m": 0.001058807147693186,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "edge",
+        "layout_seed": 2406010,
+        "episode_id": 2406010,
+        "observed_steps": 75,
+        "discarded_full_loss": 0,
+        "selected_frames": 75,
+        "termination": "edge_stop",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 11.0,
+          "period_steps": 24.0,
+          "duration_steps": 16.0,
+          "patch_x": 5.0,
+          "patch_y": 5.0,
+          "patch_width": 5.0,
+          "patch_height": 4.0,
+          "bias_m": -0.01944977044046775,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "edge",
+        "layout_seed": 2406011,
+        "episode_id": 2406011,
+        "observed_steps": 75,
+        "discarded_full_loss": 0,
+        "selected_frames": 75,
+        "termination": "edge_stop",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 22.0,
+          "period_steps": 24.0,
+          "duration_steps": 10.0,
+          "patch_x": 5.0,
+          "patch_y": 1.0,
+          "patch_width": 5.0,
+          "patch_height": 4.0,
+          "bias_m": -0.0060145010954679515,
+          "first_kind": 3.0
+        }
+      },
+      {
+        "case": "edge",
+        "layout_seed": 2406012,
+        "episode_id": 2406012,
+        "observed_steps": 75,
+        "discarded_full_loss": 0,
+        "selected_frames": 75,
+        "termination": "edge_stop",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 5.0,
+          "period_steps": 24.0,
+          "duration_steps": 13.0,
+          "patch_x": 2.0,
+          "patch_y": 1.0,
+          "patch_width": 5.0,
+          "patch_height": 6.0,
+          "bias_m": 0.012677407850092665,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "depth_loss",
+        "layout_seed": 2407000,
+        "episode_id": 2407000,
+        "observed_steps": 104,
+        "discarded_full_loss": 16,
+        "selected_frames": 88,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 0.0,
+          "period_steps": 29.0,
+          "duration_steps": 19.0,
+          "patch_x": 1.0,
+          "patch_y": 0.0,
+          "patch_width": 8.0,
+          "patch_height": 3.0,
+          "bias_m": -0.004450322558724351,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "depth_loss",
+        "layout_seed": 2407001,
+        "episode_id": 2407001,
+        "observed_steps": 107,
+        "discarded_full_loss": 18,
+        "selected_frames": 89,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 8.0,
+          "period_steps": 30.0,
+          "duration_steps": 20.0,
+          "patch_x": 15.0,
+          "patch_y": 3.0,
+          "patch_width": 9.0,
+          "patch_height": 4.0,
+          "bias_m": 0.024676373746174783,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "depth_loss",
+        "layout_seed": 2407002,
+        "episode_id": 2407002,
+        "observed_steps": 105,
+        "discarded_full_loss": 16,
+        "selected_frames": 89,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 21.0,
+          "period_steps": 26.0,
+          "duration_steps": 18.0,
+          "patch_x": 15.0,
+          "patch_y": 4.0,
+          "patch_width": 10.0,
+          "patch_height": 5.0,
+          "bias_m": -0.012892480678396313,
+          "first_kind": 3.0
+        }
+      },
+      {
+        "case": "depth_loss",
+        "layout_seed": 2407003,
+        "episode_id": 2407003,
+        "observed_steps": 110,
+        "discarded_full_loss": 16,
+        "selected_frames": 94,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 8.0,
+          "period_steps": 40.0,
+          "duration_steps": 18.0,
+          "patch_x": 0.0,
+          "patch_y": 3.0,
+          "patch_width": 5.0,
+          "patch_height": 7.0,
+          "bias_m": -0.01270256321904098,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "depth_loss",
+        "layout_seed": 2407004,
+        "episode_id": 2407004,
+        "observed_steps": 106,
+        "discarded_full_loss": 19,
+        "selected_frames": 87,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 0.0,
+          "period_steps": 38.0,
+          "duration_steps": 14.0,
+          "patch_x": 3.0,
+          "patch_y": 1.0,
+          "patch_width": 7.0,
+          "patch_height": 5.0,
+          "bias_m": 0.0005231464297136904,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "depth_loss",
+        "layout_seed": 2407005,
+        "episode_id": 2407005,
+        "observed_steps": 114,
+        "discarded_full_loss": 17,
+        "selected_frames": 97,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 19.0,
+          "period_steps": 30.0,
+          "duration_steps": 17.0,
+          "patch_x": 13.0,
+          "patch_y": 6.0,
+          "patch_width": 6.0,
+          "patch_height": 4.0,
+          "bias_m": 0.011627984917957947,
+          "first_kind": 3.0
+        }
+      },
+      {
+        "case": "depth_loss",
+        "layout_seed": 2407006,
+        "episode_id": 2407006,
+        "observed_steps": 109,
+        "discarded_full_loss": 14,
+        "selected_frames": 95,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 20.0,
+          "period_steps": 29.0,
+          "duration_steps": 11.0,
+          "patch_x": 7.0,
+          "patch_y": 2.0,
+          "patch_width": 9.0,
+          "patch_height": 3.0,
+          "bias_m": -0.016828845705696725,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "depth_loss",
+        "layout_seed": 2407007,
+        "episode_id": 2407007,
+        "observed_steps": 109,
+        "discarded_full_loss": 15,
+        "selected_frames": 94,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 15.0,
+          "period_steps": 40.0,
+          "duration_steps": 10.0,
+          "patch_x": 1.0,
+          "patch_y": 5.0,
+          "patch_width": 5.0,
+          "patch_height": 5.0,
+          "bias_m": 0.022691567287529225,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "depth_loss",
+        "layout_seed": 2407008,
+        "episode_id": 2407008,
+        "observed_steps": 108,
+        "discarded_full_loss": 15,
+        "selected_frames": 93,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 1.0,
+          "period_steps": 25.0,
+          "duration_steps": 12.0,
+          "patch_x": 8.0,
+          "patch_y": 3.0,
+          "patch_width": 6.0,
+          "patch_height": 3.0,
+          "bias_m": -0.014251585776981391,
+          "first_kind": 3.0
+        }
+      },
+      {
+        "case": "depth_loss",
+        "layout_seed": 2407009,
+        "episode_id": 2407009,
+        "observed_steps": 113,
+        "discarded_full_loss": 17,
+        "selected_frames": 96,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 8.0,
+          "period_steps": 33.0,
+          "duration_steps": 20.0,
+          "patch_x": 5.0,
+          "patch_y": 1.0,
+          "patch_width": 10.0,
+          "patch_height": 5.0,
+          "bias_m": -0.004235570225905132,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "depth_loss",
+        "layout_seed": 2407010,
+        "episode_id": 2407010,
+        "observed_steps": 108,
+        "discarded_full_loss": 16,
+        "selected_frames": 92,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 19.0,
+          "period_steps": 32.0,
+          "duration_steps": 10.0,
+          "patch_x": 2.0,
+          "patch_y": 4.0,
+          "patch_width": 9.0,
+          "patch_height": 6.0,
+          "bias_m": -0.012238615104789581,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "depth_loss",
+        "layout_seed": 2407011,
+        "episode_id": 2407011,
+        "observed_steps": 109,
+        "discarded_full_loss": 14,
+        "selected_frames": 95,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 18.0,
+          "period_steps": 24.0,
+          "duration_steps": 18.0,
+          "patch_x": 5.0,
+          "patch_y": 5.0,
+          "patch_width": 11.0,
+          "patch_height": 4.0,
+          "bias_m": -0.0018019597666761936,
+          "first_kind": 3.0
+        }
+      },
+      {
+        "case": "depth_loss",
+        "layout_seed": 2407012,
+        "episode_id": 2407012,
+        "observed_steps": 105,
+        "discarded_full_loss": 18,
+        "selected_frames": 87,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 4.0,
+          "period_steps": 26.0,
+          "duration_steps": 16.0,
+          "patch_x": 3.0,
+          "patch_y": 4.0,
+          "patch_width": 11.0,
+          "patch_height": 6.0,
+          "bias_m": 0.0049145049354973255,
+          "first_kind": 1.0
+        }
+      }
+    ],
+    "val": [
+      {
+        "case": "indoor",
+        "layout_seed": 2800000,
+        "episode_id": 2800000,
+        "observed_steps": 156,
+        "discarded_full_loss": 0,
+        "selected_frames": 122,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 21.0,
+          "period_steps": 36.0,
+          "duration_steps": 10.0,
+          "patch_x": 13.0,
+          "patch_y": 0.0,
+          "patch_width": 9.0,
+          "patch_height": 4.0,
+          "bias_m": -0.015492728367020387,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "indoor",
+        "layout_seed": 2800001,
+        "episode_id": 2800001,
+        "observed_steps": 138,
+        "discarded_full_loss": 0,
+        "selected_frames": 122,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 11.0,
+          "period_steps": 41.0,
+          "duration_steps": 17.0,
+          "patch_x": 15.0,
+          "patch_y": 3.0,
+          "patch_width": 5.0,
+          "patch_height": 4.0,
+          "bias_m": 0.013610617958327055,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "threshold",
+        "layout_seed": 2801000,
+        "episode_id": 2801000,
+        "observed_steps": 93,
+        "discarded_full_loss": 0,
+        "selected_frames": 93,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 18.0,
+          "period_steps": 23.0,
+          "duration_steps": 19.0,
+          "patch_x": 9.0,
+          "patch_y": 4.0,
+          "patch_width": 6.0,
+          "patch_height": 4.0,
+          "bias_m": 0.02379015148036285,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "threshold",
+        "layout_seed": 2801001,
+        "episode_id": 2801001,
+        "observed_steps": 138,
+        "discarded_full_loss": 0,
+        "selected_frames": 122,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 10.0,
+          "period_steps": 22.0,
+          "duration_steps": 17.0,
+          "patch_x": 7.0,
+          "patch_y": 4.0,
+          "patch_width": 6.0,
+          "patch_height": 4.0,
+          "bias_m": -0.01615202865407045,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "sidewalk",
+        "layout_seed": 2802000,
+        "episode_id": 2802000,
+        "observed_steps": 109,
+        "discarded_full_loss": 0,
+        "selected_frames": 109,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 11.0,
+          "period_steps": 23.0,
+          "duration_steps": 17.0,
+          "patch_x": 3.0,
+          "patch_y": 3.0,
+          "patch_width": 5.0,
+          "patch_height": 5.0,
+          "bias_m": 0.004656543869206858,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "sidewalk",
+        "layout_seed": 2802001,
+        "episode_id": 2802001,
+        "observed_steps": 105,
+        "discarded_full_loss": 0,
+        "selected_frames": 105,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 2.0,
+          "period_steps": 22.0,
+          "duration_steps": 12.0,
+          "patch_x": 6.0,
+          "patch_y": 4.0,
+          "patch_width": 8.0,
+          "patch_height": 3.0,
+          "bias_m": -0.00043321638257665107,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "ramp",
+        "layout_seed": 2803000,
+        "episode_id": 2803000,
+        "observed_steps": 89,
+        "discarded_full_loss": 0,
+        "selected_frames": 89,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 14.0,
+          "period_steps": 24.0,
+          "duration_steps": 17.0,
+          "patch_x": 12.0,
+          "patch_y": 4.0,
+          "patch_width": 11.0,
+          "patch_height": 6.0,
+          "bias_m": 0.014080158296937241,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "ramp",
+        "layout_seed": 2803001,
+        "episode_id": 2803001,
+        "observed_steps": 94,
+        "discarded_full_loss": 0,
+        "selected_frames": 94,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 11.0,
+          "period_steps": 32.0,
+          "duration_steps": 15.0,
+          "patch_x": 11.0,
+          "patch_y": 0.0,
+          "patch_width": 8.0,
+          "patch_height": 5.0,
+          "bias_m": 0.006257265820394438,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "curb",
+        "layout_seed": 2804000,
+        "episode_id": 2804000,
+        "observed_steps": 100,
+        "discarded_full_loss": 0,
+        "selected_frames": 100,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 9.0,
+          "period_steps": 22.0,
+          "duration_steps": 13.0,
+          "patch_x": 3.0,
+          "patch_y": 3.0,
+          "patch_width": 11.0,
+          "patch_height": 3.0,
+          "bias_m": 0.015606102553253731,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "curb",
+        "layout_seed": 2804001,
+        "episode_id": 2804001,
+        "observed_steps": 97,
+        "discarded_full_loss": 0,
+        "selected_frames": 97,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 23.0,
+          "period_steps": 36.0,
+          "duration_steps": 20.0,
+          "patch_x": 10.0,
+          "patch_y": 1.0,
+          "patch_width": 9.0,
+          "patch_height": 5.0,
+          "bias_m": -0.014537988936368457,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "pedestrian",
+        "layout_seed": 2805000,
+        "episode_id": 2805000,
+        "observed_steps": 163,
+        "discarded_full_loss": 0,
+        "selected_frames": 122,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 17.0,
+          "period_steps": 33.0,
+          "duration_steps": 18.0,
+          "patch_x": 2.0,
+          "patch_y": 6.0,
+          "patch_width": 10.0,
+          "patch_height": 3.0,
+          "bias_m": 0.010301501543431166,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "pedestrian",
+        "layout_seed": 2805001,
+        "episode_id": 2805001,
+        "observed_steps": 64,
+        "discarded_full_loss": 0,
+        "selected_frames": 64,
+        "termination": "collision",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 15.0,
+          "period_steps": 23.0,
+          "duration_steps": 16.0,
+          "patch_x": 1.0,
+          "patch_y": 0.0,
+          "patch_width": 11.0,
+          "patch_height": 5.0,
+          "bias_m": -0.019806812185417424,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "edge",
+        "layout_seed": 2806000,
+        "episode_id": 2806000,
+        "observed_steps": 75,
+        "discarded_full_loss": 0,
+        "selected_frames": 75,
+        "termination": "edge_stop",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 4.0,
+          "period_steps": 25.0,
+          "duration_steps": 11.0,
+          "patch_x": 1.0,
+          "patch_y": 4.0,
+          "patch_width": 7.0,
+          "patch_height": 7.0,
+          "bias_m": -0.008478296783788836,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "edge",
+        "layout_seed": 2806001,
+        "episode_id": 2806001,
+        "observed_steps": 75,
+        "discarded_full_loss": 0,
+        "selected_frames": 75,
+        "termination": "edge_stop",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 10.0,
+          "period_steps": 28.0,
+          "duration_steps": 17.0,
+          "patch_x": 14.0,
+          "patch_y": 0.0,
+          "patch_width": 8.0,
+          "patch_height": 7.0,
+          "bias_m": 0.011985109947623473,
+          "first_kind": 2.0
+        }
+      },
+      {
+        "case": "depth_loss",
+        "layout_seed": 2807000,
+        "episode_id": 2807000,
+        "observed_steps": 105,
+        "discarded_full_loss": 16,
+        "selected_frames": 89,
+        "termination": "reached",
+        "policy_augmented": false,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 4.0,
+          "period_steps": 39.0,
+          "duration_steps": 20.0,
+          "patch_x": 0.0,
+          "patch_y": 6.0,
+          "patch_width": 8.0,
+          "patch_height": 3.0,
+          "bias_m": -0.008632603656888754,
+          "first_kind": 1.0
+        }
+      },
+      {
+        "case": "depth_loss",
+        "layout_seed": 2807001,
+        "episode_id": 2807001,
+        "observed_steps": 103,
+        "discarded_full_loss": 16,
+        "selected_frames": 87,
+        "termination": "reached",
+        "policy_augmented": true,
+        "heldout_geometry": false,
+        "corruption_schedule": {
+          "phase_steps": 14.0,
+          "period_steps": 37.0,
+          "duration_steps": 12.0,
+          "patch_x": 14.0,
+          "patch_y": 1.0,
+          "patch_width": 5.0,
+          "patch_height": 5.0,
+          "bias_m": -0.007868225787175498,
+          "first_kind": 2.0
+        }
+      }
+    ]
+  }
+}

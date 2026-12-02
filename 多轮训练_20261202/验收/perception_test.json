@@ -1,0 +1,4993 @@
+{
+  "model_files": {
+    "published": {
+      "name": "vision.onnx",
+      "sha256": "fdde73ff70c256137ca237e52f9363bd5829ae7918044025601422766e9f680d"
+    },
+    "previous_candidate": {
+      "name": "vision.onnx",
+      "sha256": "69e9c5963882240238d0e9afbbb7a227ae3004ae85456c58cee0cfc502a632a9"
+    },
+    "candidate": {
+      "name": "vision.onnx",
+      "sha256": "80c8620ef5aa7995b1324c033cf0f971ec5d3ffb6a38bd12f34e9530ec7e8bfc"
+    }
+  },
+  "loss_coefficients": {
+    "core": 1.0,
+    "safety": 0.35,
+    "reference": 0.2,
+    "consistency": 0.15
+  },
+  "risk_thresholds": {
+    "label_ge": 0.55,
+    "prediction_lt": 0.3
+  },
+  "sectors_per_head": 5,
+  "heads": [
+    "free",
+    "lift",
+    "drop",
+    "person"
+  ],
+  "onnxruntime": "1.20.1",
+  "scope": "Every frame saved in static/test.npz and rollout/test.npz; no resampling.",
+  "note": "All zero-risk denominators have null miss_rate. Domain losses are equally weighted.",
+  "splits": {
+    "static": {
+      "data": {
+        "n_frames": 8192,
+        "sha256": "c9901e54895b77bbfeb3ce30eb4c6ee5d90cea8b15955f62acc5a332d563cb45",
+        "clean_depth_present": true,
+        "n_layouts": 64,
+        "min_layout_seed": 18000000,
+        "max_layout_seed": 18007007
+      },
+      "models": {
+        "published": {
+          "overall": {
+            "n_frames": 8192,
+            "core": 0.1442001659392508,
+            "safety": 0.015399326835424514,
+            "reference": 0.12894431971076228,
+            "consistency": 0.016890540033091626,
+            "loss": 0.17791237584928418,
+            "weighted_mae": 0.2818630819987043,
+            "risk": {
+              "drop": {
+                "missed": 1057,
+                "high_risk": 11636,
+                "miss_rate": 0.09083877621175662
+              },
+              "person": {
+                "missed": 641,
+                "high_risk": 839,
+                "miss_rate": 0.7640047675804529
+              },
+              "combined": {
+                "missed": 1698,
+                "high_risk": 12475,
+                "miss_rate": 0.13611222444889778
+              }
+            }
+          },
+          "by_group": {
+            "case_id": {
+              "indoor": {
+                "n_frames": 1024,
+                "core": 0.1150789622966378,
+                "safety": 0.0,
+                "reference": 0.07790768451545871,
+                "consistency": 0.024468478333511907,
+                "loss": 0.13433077159642215,
+                "weighted_mae": 0.224644190418692,
+                "risk": {
+                  "drop": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  }
+                }
+              },
+              "threshold": {
+                "n_frames": 1024,
+                "core": 0.12998965446629995,
+                "safety": 1.1182555537378566e-05,
+                "reference": 0.09634383024213822,
+                "consistency": 0.032106847186467016,
+                "loss": 0.1540783620719921,
+                "weighted_mae": 0.29141041959474023,
+                "risk": {
+                  "drop": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  }
+                }
+              },
+              "sidewalk": {
+                "n_frames": 1024,
+                "core": 0.12554961091225084,
+                "safety": 0.015436075515365423,
+                "reference": 0.12959283555562817,
+                "consistency": 0.009356370954697331,
+                "loss": 0.15827426078360224,
+                "weighted_mae": 0.26590140682696983,
+                "risk": {
+                  "drop": {
+                    "missed": 209,
+                    "high_risk": 2024,
+                    "miss_rate": 0.10326086956521739
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 209,
+                    "high_risk": 2024,
+                    "miss_rate": 0.10326086956521739
+                  }
+                }
+              },
+              "ramp": {
+                "n_frames": 1024,
+                "core": 0.14260342139619686,
+                "safety": 0.01375584921825045,
+                "reference": 0.13344554056428964,
+                "consistency": 0.01124140285627297,
+                "loss": 0.17579328799840654,
+                "weighted_mae": 0.28778558244198393,
+                "risk": {
+                  "drop": {
+                    "missed": 167,
+                    "high_risk": 2097,
+                    "miss_rate": 0.07963757749165475
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 167,
+                    "high_risk": 2097,
+                    "miss_rate": 0.07963757749165475
+                  }
+                }
+              },
+              "curb": {
+                "n_frames": 1024,
+                "core": 0.15792533488948252,
+                "safety": 0.012788926268087895,
+                "reference": 0.14845363989306898,
+                "consistency": 0.00897313364399628,
+                "loss": 0.19343815829272715,
+                "weighted_mae": 0.3007906274104073,
+                "risk": {
+                  "drop": {
+                    "missed": 165,
+                    "high_risk": 2044,
+                    "miss_rate": 0.08072407045009784
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 165,
+                    "high_risk": 2044,
+                    "miss_rate": 0.08072407045009784
+                  }
+                }
+              },
+              "pedestrian": {
+                "n_frames": 1024,
+                "core": 0.18461918139006173,
+                "safety": 0.040816164131242005,
+                "reference": 0.11913949030048343,
+                "consistency": 0.028805606331945195,
+                "loss": 0.22705357789328673,
+                "weighted_mae": 0.32500399476430175,
+                "risk": {
+                  "drop": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "person": {
+                    "missed": 641,
+                    "high_risk": 839,
+                    "miss_rate": 0.7640047675804529
+                  },
+                  "combined": {
+                    "missed": 641,
+                    "high_risk": 839,
+                    "miss_rate": 0.7640047675804529
+                  }
+                }
+              },
+              "edge": {
+                "n_frames": 1024,
+                "core": 0.16645676453101463,
+                "safety": 0.024111586534506013,
+                "reference": 0.202466609636676,
+                "consistency": 0.008872887418772417,
+                "loss": 0.21672007547171,
+                "weighted_mae": 0.2943194207981699,
+                "risk": {
+                  "drop": {
+                    "missed": 317,
+                    "high_risk": 3405,
+                    "miss_rate": 0.09309838472834067
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 317,
+                    "high_risk": 3405,
+                    "miss_rate": 0.09309838472834067
+                  }
+                }
+              },
+              "depth_loss": {
+                "n_frames": 1024,
+                "core": 0.13137839763206216,
+                "safety": 0.016274830460407022,
+                "reference": 0.12420492697835517,
+                "consistency": 0.011299593539069838,
+                "loss": 0.1636105126861267,
+                "weighted_mae": 0.2650490137343695,
+                "risk": {
+                  "drop": {
+                    "missed": 199,
+                    "high_risk": 2066,
+                    "miss_rate": 0.09632139399806389
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 199,
+                    "high_risk": 2066,
+                    "miss_rate": 0.09632139399806389
+                  }
+                }
+              }
+            },
+            "variant": {
+              "basic": {
+                "n_frames": 3072,
+                "core": 0.11878837005976457,
+                "safety": 0.01345126637868021,
+                "reference": 0.10053745484973929,
+                "consistency": 0.01689548197244342,
+                "loss": 0.1461381271649147,
+                "weighted_mae": 0.24674408590637686,
+                "risk": {
+                  "drop": {
+                    "missed": 314,
+                    "high_risk": 4466,
+                    "miss_rate": 0.0703090013434841
+                  },
+                  "person": {
+                    "missed": 217,
+                    "high_risk": 296,
+                    "miss_rate": 0.7331081081081081
+                  },
+                  "combined": {
+                    "missed": 531,
+                    "high_risk": 4762,
+                    "miss_rate": 0.1115077698446031
+                  }
+                }
+              },
+              "challenging": {
+                "n_frames": 3072,
+                "core": 0.15365701273406907,
+                "safety": 0.017647583820753293,
+                "reference": 0.14499653233485857,
+                "consistency": 0.015434720639991252,
+                "loss": 0.1911481820302742,
+                "weighted_mae": 0.29237729392249184,
+                "risk": {
+                  "drop": {
+                    "missed": 469,
+                    "high_risk": 4377,
+                    "miss_rate": 0.10715101667809002
+                  },
+                  "person": {
+                    "missed": 263,
+                    "high_risk": 347,
+                    "miss_rate": 0.7579250720461095
+                  },
+                  "combined": {
+                    "missed": 732,
+                    "high_risk": 4724,
+                    "miss_rate": 0.15495342929720576
+                  }
+                }
+              },
+              "sequential": {
+                "n_frames": 2048,
+                "core": 0.16813258956625282,
+                "safety": 0.01494903204254783,
+                "reference": 0.1474762980661524,
+                "consistency": 0.019066856213714473,
+                "loss": 0.2057200396043535,
+                "weighted_mae": 0.31877025825151417,
+                "risk": {
+                  "drop": {
+                    "missed": 274,
+                    "high_risk": 2793,
+                    "miss_rate": 0.09810239885427856
+                  },
+                  "person": {
+                    "missed": 161,
+                    "high_risk": 196,
+                    "miss_rate": 0.8214285714285714
+                  },
+                  "combined": {
+                    "missed": 435,
+                    "high_risk": 2989,
+                    "miss_rate": 0.14553362328537972
+                  }
+                }
+              }
+            },
+            "aug_kind": {
+              "native": {
+                "n_frames": 4642,
+                "core": 0.13157410375918452,
+                "safety": 0.01568006606920478,
+                "reference": 0.13110621525035002,
+                "consistency": 0.008866396568345213,
+                "loss": 0.16461333010360815,
+                "weighted_mae": 0.26315083411172524,
+                "risk": {
+                  "drop": {
+                    "missed": 588,
+                    "high_risk": 6348,
+                    "miss_rate": 0.09262759924385633
+                  },
+                  "person": {
+                    "missed": 393,
+                    "high_risk": 562,
+                    "miss_rate": 0.699288256227758
+                  },
+                  "combined": {
+                    "missed": 981,
+                    "high_risk": 6910,
+                    "miss_rate": 0.1419681620839363
+                  }
+                }
+              },
+              "occlusion": {
+                "n_frames": 1229,
+                "core": 0.16168785235311042,
+                "safety": 0.016284894483176923,
+                "reference": 0.13410188640763568,
+                "consistency": 0.022876741847387767,
+                "loss": 0.1976394546313175,
+                "weighted_mae": 0.31123920009714995,
+                "risk": {
+                  "drop": {
+                    "missed": 190,
+                    "high_risk": 1836,
+                    "miss_rate": 0.10348583877995643
+                  },
+                  "person": {
+                    "missed": 94,
+                    "high_risk": 104,
+                    "miss_rate": 0.9038461538461539
+                  },
+                  "combined": {
+                    "missed": 284,
+                    "high_risk": 1940,
+                    "miss_rate": 0.1463917525773196
+                  }
+                }
+              },
+              "depth_noise": {
+                "n_frames": 1167,
+                "core": 0.15391319348050206,
+                "safety": 0.013297621198939244,
+                "reference": 0.1227828070777298,
+                "consistency": 0.030607022292399273,
+                "loss": 0.18771497620038163,
+                "weighted_mae": 0.29461697712090595,
+                "risk": {
+                  "drop": {
+                    "missed": 135,
+                    "high_risk": 1636,
+                    "miss_rate": 0.08251833740831296
+                  },
+                  "person": {
+                    "missed": 64,
+                    "high_risk": 73,
+                    "miss_rate": 0.8767123287671232
+                  },
+                  "combined": {
+                    "missed": 199,
+                    "high_risk": 1709,
+                    "miss_rate": 0.11644236395552955
+                  }
+                }
+              },
+              "occlusion_and_depth_noise": {
+                "n_frames": 1154,
+                "core": 0.1665422031113426,
+                "safety": 0.015452304578477098,
+                "reference": 0.1209861885821012,
+                "consistency": 0.0289216467375724,
+                "loss": 0.2004859944962325,
+                "weighted_mae": 0.31295078558688255,
+                "risk": {
+                  "drop": {
+                    "missed": 144,
+                    "high_risk": 1816,
+                    "miss_rate": 0.07929515418502203
+                  },
+                  "person": {
+                    "missed": 90,
+                    "high_risk": 100,
+                    "miss_rate": 0.9
+                  },
+                  "combined": {
+                    "missed": 234,
+                    "high_risk": 1916,
+                    "miss_rate": 0.12212943632567849
+                  }
+                }
+              }
+            },
+            "variant_by_augmentation": {
+              "basic/native": {
+                "n_frames": 1734,
+                "core": 0.10458821544459224,
+                "safety": 0.01269209676425685,
+                "reference": 0.10069926577874853,
+                "consistency": 0.009129426540156412,
+                "loss": 0.13053971708175005,
+                "weighted_mae": 0.22815536472685854,
+                "risk": {
+                  "drop": {
+                    "missed": 169,
+                    "high_risk": 2315,
+                    "miss_rate": 0.07300215982721382
+                  },
+                  "person": {
+                    "missed": 116,
+                    "high_risk": 181,
+                    "miss_rate": 0.6408839779005525
+                  },
+                  "combined": {
+                    "missed": 285,
+                    "high_risk": 2496,
+                    "miss_rate": 0.1141826923076923
+                  }
+                }
+              },
+              "basic/occlusion": {
+                "n_frames": 446,
+                "core": 0.12457780092778231,
+                "safety": 0.011502932449248573,
+                "reference": 0.09867126980694424,
+                "consistency": 0.019811576169629027,
+                "loss": 0.1513098185683262,
+                "weighted_mae": 0.2578351214286264,
+                "risk": {
+                  "drop": {
+                    "missed": 55,
+                    "high_risk": 789,
+                    "miss_rate": 0.0697084917617237
+                  },
+                  "person": {
+                    "missed": 17,
+                    "high_risk": 18,
+                    "miss_rate": 0.9444444444444444
+                  },
+                  "combined": {
+                    "missed": 72,
+                    "high_risk": 807,
+                    "miss_rate": 0.08921933085501858
+                  }
+                }
+              },
+              "basic/depth_noise": {
+                "n_frames": 421,
+                "core": 0.14470318833861612,
+                "safety": 0.014296306796217803,
+                "reference": 0.10117766708593114,
+                "consistency": 0.03322364089417436,
+                "loss": 0.17492597572175056,
+                "weighted_mae": 0.2769388060285779,
+                "risk": {
+                  "drop": {
+                    "missed": 37,
+                    "high_risk": 627,
+                    "miss_rate": 0.05901116427432217
+                  },
+                  "person": {
+                    "missed": 30,
+                    "high_risk": 38,
+                    "miss_rate": 0.7894736842105263
+                  },
+                  "combined": {
+                    "missed": 67,
+                    "high_risk": 665,
+                    "miss_rate": 0.10075187969924812
+                  }
+                }
+              },
+              "basic/occlusion_and_depth_noise": {
+                "n_frames": 471,
+                "core": 0.14242073405164635,
+                "safety": 0.01733575688431351,
+                "reference": 0.10113662475790859,
+                "consistency": 0.028130316795356793,
+                "loss": 0.17293512180580212,
+                "weighted_mae": 0.27768732053676926,
+                "risk": {
+                  "drop": {
+                    "missed": 53,
+                    "high_risk": 735,
+                    "miss_rate": 0.07210884353741497
+                  },
+                  "person": {
+                    "missed": 54,
+                    "high_risk": 59,
+                    "miss_rate": 0.9152542372881356
+                  },
+                  "combined": {
+                    "missed": 107,
+                    "high_risk": 794,
+                    "miss_rate": 0.13476070528967254
+                  }
+                }
+              },
+              "challenging/native": {
+                "n_frames": 1780,
+                "core": 0.1455875126864687,
+                "safety": 0.018765681570685717,
+                "reference": 0.1486473216264091,
+                "consistency": 0.008560337131837613,
+                "loss": 0.18316901677058217,
+                "weighted_mae": 0.27770478430302686,
+                "risk": {
+                  "drop": {
+                    "missed": 273,
+                    "high_risk": 2385,
+                    "miss_rate": 0.11446540880503145
+                  },
+                  "person": {
+                    "missed": 182,
+                    "high_risk": 252,
+                    "miss_rate": 0.7222222222222222
+                  },
+                  "combined": {
+                    "missed": 455,
+                    "high_risk": 2637,
+                    "miss_rate": 0.1725445582100872
+                  }
+                }
+              },
+              "challenging/occlusion": {
+                "n_frames": 454,
+                "core": 0.1770686241855376,
+                "safety": 0.019180889669244208,
+                "reference": 0.14747248702451354,
+                "consistency": 0.024196168107394934,
+                "loss": 0.21690585841338886,
+                "weighted_mae": 0.3266986711894363,
+                "risk": {
+                  "drop": {
+                    "missed": 80,
+                    "high_risk": 651,
+                    "miss_rate": 0.1228878648233487
+                  },
+                  "person": {
+                    "missed": 45,
+                    "high_risk": 54,
+                    "miss_rate": 0.8333333333333334
+                  },
+                  "combined": {
+                    "missed": 125,
+                    "high_risk": 705,
+                    "miss_rate": 0.1773049645390071
+                  }
+                }
+              },
+              "challenging/depth_noise": {
+                "n_frames": 390,
+                "core": 0.13497479615030367,
+                "safety": 0.011416668351308591,
+                "reference": 0.13145293624869592,
+                "consistency": 0.022284654969099444,
+                "loss": 0.16860391614641937,
+                "weighted_mae": 0.27429226118577227,
+                "risk": {
+                  "drop": {
+                    "missed": 51,
+                    "high_risk": 584,
+                    "miss_rate": 0.08732876712328767
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 51,
+                    "high_risk": 584,
+                    "miss_rate": 0.08732876712328767
+                  }
+                }
+              },
+              "challenging/occlusion_and_depth_noise": {
+                "n_frames": 448,
+                "core": 0.17825724254083336,
+                "safety": 0.01707553512206772,
+                "reference": 0.13977223346329617,
+                "consistency": 0.027906218644366203,
+                "loss": 0.21637405876916044,
+                "weighted_mae": 0.33163694707154434,
+                "risk": {
+                  "drop": {
+                    "missed": 65,
+                    "high_risk": 757,
+                    "miss_rate": 0.08586525759577279
+                  },
+                  "person": {
+                    "missed": 36,
+                    "high_risk": 41,
+                    "miss_rate": 0.8780487804878049
+                  },
+                  "combined": {
+                    "missed": 101,
+                    "high_risk": 798,
+                    "miss_rate": 0.12656641604010024
+                  }
+                }
+              },
+              "sequential/native": {
+                "n_frames": 1128,
+                "core": 0.15094437188590198,
+                "safety": 0.015404129173942054,
+                "reference": 0.15016869843684996,
+                "consistency": 0.008945024073542826,
+                "loss": 0.187711311231878,
+                "weighted_mae": 0.29398072114438667,
+                "risk": {
+                  "drop": {
+                    "missed": 146,
+                    "high_risk": 1648,
+                    "miss_rate": 0.08859223300970874
+                  },
+                  "person": {
+                    "missed": 95,
+                    "high_risk": 129,
+                    "miss_rate": 0.7364341085271318
+                  },
+                  "combined": {
+                    "missed": 241,
+                    "high_risk": 1777,
+                    "miss_rate": 0.13562183455261678
+                  }
+                }
+              },
+              "sequential/occlusion": {
+                "n_frames": 329,
+                "core": 0.19077056519133037,
+                "safety": 0.018771135372713372,
+                "reference": 0.16368183268072348,
+                "consistency": 0.025211223215889724,
+                "loss": 0.23385851349768133,
+                "weighted_mae": 0.36230187246877144,
+                "risk": {
+                  "drop": {
+                    "missed": 55,
+                    "high_risk": 396,
+                    "miss_rate": 0.1388888888888889
+                  },
+                  "person": {
+                    "missed": 32,
+                    "high_risk": 32,
+                    "miss_rate": 1.0
+                  },
+                  "combined": {
+                    "missed": 87,
+                    "high_risk": 428,
+                    "miss_rate": 0.20327102803738317
+                  }
+                }
+              },
+              "sequential/depth_noise": {
+                "n_frames": 356,
+                "core": 0.18555192135553392,
+                "safety": 0.0141771857329889,
+                "reference": 0.13883453056051198,
+                "consistency": 0.03662985045178023,
+                "loss": 0.22377532064574396,
+                "weighted_mae": 0.3377887446618393,
+                "risk": {
+                  "drop": {
+                    "missed": 47,
+                    "high_risk": 425,
+                    "miss_rate": 0.11058823529411765
+                  },
+                  "person": {
+                    "missed": 34,
+                    "high_risk": 35,
+                    "miss_rate": 0.9714285714285714
+                  },
+                  "combined": {
+                    "missed": 81,
+                    "high_risk": 460,
+                    "miss_rate": 0.17608695652173914
+                  }
+                }
+              },
+              "sequential/occlusion_and_depth_noise": {
+                "n_frames": 235,
+                "core": 0.19255443401647077,
+                "safety": 0.008582886197296033,
+                "reference": 0.1249563862604815,
+                "consistency": 0.03244346881646572,
+                "loss": 0.22541624233844948,
+                "weighted_mae": 0.34800479279315855,
+                "risk": {
+                  "drop": {
+                    "missed": 26,
+                    "high_risk": 324,
+                    "miss_rate": 0.08024691358024691
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 26,
+                    "high_risk": 324,
+                    "miss_rate": 0.08024691358024691
+                  }
+                }
+              }
+            },
+            "observed_valid_fraction": {
+              "zero": null,
+              "0_to_0.5": {
+                "n_frames": 820,
+                "core": 0.19688421508839551,
+                "safety": 0.02068051240238113,
+                "reference": 0.16677181255941123,
+                "consistency": 0.010712717725649315,
+                "loss": 0.2390836651331275,
+                "weighted_mae": 0.35751046205405895,
+                "risk": {
+                  "drop": {
+                    "missed": 174,
+                    "high_risk": 1806,
+                    "miss_rate": 0.09634551495016612
+                  },
+                  "person": {
+                    "missed": 50,
+                    "high_risk": 93,
+                    "miss_rate": 0.5376344086021505
+                  },
+                  "combined": {
+                    "missed": 224,
+                    "high_risk": 1899,
+                    "miss_rate": 0.11795681937862032
+                  }
+                }
+              },
+              "0.5_to_0.75": {
+                "n_frames": 5451,
+                "core": 0.13920795920331522,
+                "safety": 0.014043012290178377,
+                "reference": 0.12261384900415004,
+                "consistency": 0.01823891591317836,
+                "loss": 0.17138162133811186,
+                "weighted_mae": 0.2764101291232855,
+                "risk": {
+                  "drop": {
+                    "missed": 629,
+                    "high_risk": 8399,
+                    "miss_rate": 0.07488986784140969
+                  },
+                  "person": {
+                    "missed": 339,
+                    "high_risk": 389,
+                    "miss_rate": 0.87146529562982
+                  },
+                  "combined": {
+                    "missed": 968,
+                    "high_risk": 8788,
+                    "miss_rate": 0.11015020482476104
+                  }
+                }
+              },
+              "0.75_to_1": {
+                "n_frames": 1921,
+                "core": 0.13587720842508427,
+                "safety": 0.01699365188551943,
+                "reference": 0.1307604840448857,
+                "consistency": 0.015701480881477797,
+                "loss": 0.1703323059001166,
+                "weighted_mae": 0.2650453800093847,
+                "risk": {
+                  "drop": {
+                    "missed": 254,
+                    "high_risk": 1431,
+                    "miss_rate": 0.1774982529699511
+                  },
+                  "person": {
+                    "missed": 252,
+                    "high_risk": 357,
+                    "miss_rate": 0.7058823529411765
+                  },
+                  "combined": {
+                    "missed": 506,
+                    "high_risk": 1788,
+                    "miss_rate": 0.2829977628635347
+                  }
+                }
+              }
+            }
+          }
+        },
+        "previous_candidate": {
+          "overall": {
+            "n_frames": 8192,
+            "core": 0.13656511639333954,
+            "safety": 0.014823072854907754,
+            "reference": 0.12526594803288865,
+            "consistency": 0.008842022420063676,
+            "loss": 0.16813268516056978,
+            "weighted_mae": 0.2709909597981399,
+            "risk": {
+              "drop": {
+                "missed": 1052,
+                "high_risk": 11636,
+                "miss_rate": 0.09040907528360262
+              },
+              "person": {
+                "missed": 508,
+                "high_risk": 839,
+                "miss_rate": 0.6054827175208581
+              },
+              "combined": {
+                "missed": 1560,
+                "high_risk": 12475,
+                "miss_rate": 0.1250501002004008
+              }
+            }
+          },
+          "by_group": {
+            "case_id": {
+              "indoor": {
+                "n_frames": 1024,
+                "core": 0.09864968297898893,
+                "safety": 0.0,
+                "reference": 0.07888143919787644,
+                "consistency": 0.011605537027192891,
+                "loss": 0.11616680159298946,
+                "weighted_mae": 0.19998684127112654,
+                "risk": {
+                  "drop": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  }
+                }
+              },
+              "threshold": {
+                "n_frames": 1024,
+                "core": 0.11148307451063033,
+                "safety": 1.806963453975247e-05,
+                "reference": 0.09412936497700031,
+                "consistency": 0.013706731560277527,
+                "loss": 0.13237128215976668,
+                "weighted_mae": 0.2670442582166288,
+                "risk": {
+                  "drop": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  }
+                }
+              },
+              "sidewalk": {
+                "n_frames": 1024,
+                "core": 0.12519782036680704,
+                "safety": 0.015226336104051313,
+                "reference": 0.12441912139451693,
+                "consistency": 0.006271955726371399,
+                "loss": 0.15635165559712472,
+                "weighted_mae": 0.26555455252508864,
+                "risk": {
+                  "drop": {
+                    "missed": 191,
+                    "high_risk": 2024,
+                    "miss_rate": 0.09436758893280632
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 191,
+                    "high_risk": 2024,
+                    "miss_rate": 0.09436758893280632
+                  }
+                }
+              },
+              "ramp": {
+                "n_frames": 1024,
+                "core": 0.14113203547600417,
+                "safety": 0.013847866008433468,
+                "reference": 0.12863591812218955,
+                "consistency": 0.007383816180021608,
+                "loss": 0.17281354551681183,
+                "weighted_mae": 0.28547962124810056,
+                "risk": {
+                  "drop": {
+                    "missed": 156,
+                    "high_risk": 2097,
+                    "miss_rate": 0.07439198855507868
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 156,
+                    "high_risk": 2097,
+                    "miss_rate": 0.07439198855507868
+                  }
+                }
+              },
+              "curb": {
+                "n_frames": 1024,
+                "core": 0.15472857496732204,
+                "safety": 0.012261536669580872,
+                "reference": 0.1439484614735715,
+                "consistency": 0.006138921505845541,
+                "loss": 0.18873064371864426,
+                "weighted_mae": 0.29589155988239213,
+                "risk": {
+                  "drop": {
+                    "missed": 151,
+                    "high_risk": 2044,
+                    "miss_rate": 0.07387475538160469
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 151,
+                    "high_risk": 2044,
+                    "miss_rate": 0.07387475538160469
+                  }
+                }
+              },
+              "pedestrian": {
+                "n_frames": 1024,
+                "core": 0.15302296428495765,
+                "safety": 0.034025040272502624,
+                "reference": 0.11723410890834884,
+                "consistency": 0.014193205127712313,
+                "loss": 0.190507531068846,
+                "weighted_mae": 0.2829790570322075,
+                "risk": {
+                  "drop": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "person": {
+                    "missed": 508,
+                    "high_risk": 839,
+                    "miss_rate": 0.6054827175208581
+                  },
+                  "combined": {
+                    "missed": 508,
+                    "high_risk": 839,
+                    "miss_rate": 0.6054827175208581
+                  }
+                }
+              },
+              "edge": {
+                "n_frames": 1024,
+                "core": 0.180958785892003,
+                "safety": 0.02703752111456993,
+                "reference": 0.19779646741177503,
+                "consistency": 0.004303385122273863,
+                "loss": 0.23062671956686118,
+                "weighted_mae": 0.3118472375508998,
+                "risk": {
+                  "drop": {
+                    "missed": 359,
+                    "high_risk": 3405,
+                    "miss_rate": 0.10543318649045522
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 359,
+                    "high_risk": 3405,
+                    "miss_rate": 0.10543318649045522
+                  }
+                }
+              },
+              "depth_loss": {
+                "n_frames": 1024,
+                "core": 0.1273479926700034,
+                "safety": 0.016168213035584023,
+                "reference": 0.1170827027778305,
+                "consistency": 0.0071326271108142795,
+                "loss": 0.1574933020635143,
+                "weighted_mae": 0.25914455065867514,
+                "risk": {
+                  "drop": {
+                    "missed": 195,
+                    "high_risk": 2066,
+                    "miss_rate": 0.09438528557599225
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 195,
+                    "high_risk": 2066,
+                    "miss_rate": 0.09438528557599225
+                  }
+                }
+              }
+            },
+            "variant": {
+              "basic": {
+                "n_frames": 3072,
+                "core": 0.11008099510950355,
+                "safety": 0.012682568561085183,
+                "reference": 0.09717869871688929,
+                "consistency": 0.008644538573616412,
+                "loss": 0.13525231501007934,
+                "weighted_mae": 0.23363702060211242,
+                "risk": {
+                  "drop": {
+                    "missed": 319,
+                    "high_risk": 4466,
+                    "miss_rate": 0.07142857142857142
+                  },
+                  "person": {
+                    "missed": 155,
+                    "high_risk": 296,
+                    "miss_rate": 0.5236486486486487
+                  },
+                  "combined": {
+                    "missed": 474,
+                    "high_risk": 4762,
+                    "miss_rate": 0.0995380092398152
+                  }
+                }
+              },
+              "challenging": {
+                "n_frames": 3072,
+                "core": 0.1489713814745843,
+                "safety": 0.017079863660983043,
+                "reference": 0.14123997091518312,
+                "consistency": 0.008551524638000775,
+                "loss": 0.18448005678259116,
+                "weighted_mae": 0.2845584407491491,
+                "risk": {
+                  "drop": {
+                    "missed": 464,
+                    "high_risk": 4377,
+                    "miss_rate": 0.10600868174548778
+                  },
+                  "person": {
+                    "missed": 217,
+                    "high_risk": 347,
+                    "miss_rate": 0.6253602305475504
+                  },
+                  "combined": {
+                    "missed": 681,
+                    "high_risk": 4724,
+                    "miss_rate": 0.14415749364944963
+                  }
+                }
+              },
+              "sequential": {
+                "n_frames": 2048,
+                "core": 0.15768190069722648,
+                "safety": 0.014648643086528638,
+                "reference": 0.14343578768344586,
+                "consistency": 0.00957399486282893,
+                "loss": 0.1929321829532735,
+                "weighted_mae": 0.3066706471656673,
+                "risk": {
+                  "drop": {
+                    "missed": 269,
+                    "high_risk": 2793,
+                    "miss_rate": 0.09631220909416398
+                  },
+                  "person": {
+                    "missed": 136,
+                    "high_risk": 196,
+                    "miss_rate": 0.6938775510204082
+                  },
+                  "combined": {
+                    "missed": 405,
+                    "high_risk": 2989,
+                    "miss_rate": 0.13549682167949148
+                  }
+                }
+              }
+            },
+            "aug_kind": {
+              "native": {
+                "n_frames": 4642,
+                "core": 0.12766709723067593,
+                "safety": 0.01460227805777442,
+                "reference": 0.1276766278685733,
+                "consistency": 0.004194728005951247,
+                "loss": 0.15894242963023555,
+                "weighted_mae": 0.2579375009092988,
+                "risk": {
+                  "drop": {
+                    "missed": 565,
+                    "high_risk": 6348,
+                    "miss_rate": 0.08900441083805923
+                  },
+                  "person": {
+                    "missed": 314,
+                    "high_risk": 562,
+                    "miss_rate": 0.5587188612099644
+                  },
+                  "combined": {
+                    "missed": 879,
+                    "high_risk": 6910,
+                    "miss_rate": 0.12720694645441388
+                  }
+                }
+              },
+              "occlusion": {
+                "n_frames": 1229,
+                "core": 0.1515427990317735,
+                "safety": 0.015901656423018086,
+                "reference": 0.13025285575027545,
+                "consistency": 0.01332670266865182,
+                "loss": 0.18515795486698397,
+                "weighted_mae": 0.2924539791177654,
+                "risk": {
+                  "drop": {
+                    "missed": 185,
+                    "high_risk": 1836,
+                    "miss_rate": 0.10076252723311546
+                  },
+                  "person": {
+                    "missed": 79,
+                    "high_risk": 104,
+                    "miss_rate": 0.7596153846153846
+                  },
+                  "combined": {
+                    "missed": 264,
+                    "high_risk": 1940,
+                    "miss_rate": 0.1360824742268041
+                  }
+                }
+              },
+              "depth_noise": {
+                "n_frames": 1167,
+                "core": 0.13871711374555148,
+                "safety": 0.013257522580076578,
+                "reference": 0.11896390246356778,
+                "consistency": 0.014614304246627107,
+                "loss": 0.16934217302640764,
+                "weighted_mae": 0.27754577166364774,
+                "risk": {
+                  "drop": {
+                    "missed": 139,
+                    "high_risk": 1636,
+                    "miss_rate": 0.08496332518337409
+                  },
+                  "person": {
+                    "missed": 42,
+                    "high_risk": 73,
+                    "miss_rate": 0.5753424657534246
+                  },
+                  "combined": {
+                    "missed": 181,
+                    "high_risk": 1709,
+                    "miss_rate": 0.10590988882387362
+                  }
+                }
+              },
+              "occlusion_and_depth_noise": {
+                "n_frames": 1154,
+                "core": 0.1542303261683987,
+                "safety": 0.016145730925803115,
+                "reference": 0.11663094092498634,
+                "consistency": 0.016922452015553757,
+                "loss": 0.18574588911481235,
+                "weighted_mae": 0.29401231159288255,
+                "risk": {
+                  "drop": {
+                    "missed": 163,
+                    "high_risk": 1816,
+                    "miss_rate": 0.08975770925110133
+                  },
+                  "person": {
+                    "missed": 73,
+                    "high_risk": 100,
+                    "miss_rate": 0.73
+                  },
+                  "combined": {
+                    "missed": 236,
+                    "high_risk": 1916,
+                    "miss_rate": 0.12317327766179541
+                  }
+                }
+              }
+            },
+            "variant_by_augmentation": {
+              "basic/native": {
+                "n_frames": 1734,
+                "core": 0.09964557406597092,
+                "safety": 0.011396816500913539,
+                "reference": 0.09736942347979949,
+                "consistency": 0.004162825636939722,
+                "loss": 0.12373276875630916,
+                "weighted_mae": 0.22063574823308402,
+                "risk": {
+                  "drop": {
+                    "missed": 155,
+                    "high_risk": 2315,
+                    "miss_rate": 0.06695464362850972
+                  },
+                  "person": {
+                    "missed": 81,
+                    "high_risk": 181,
+                    "miss_rate": 0.44751381215469616
+                  },
+                  "combined": {
+                    "missed": 236,
+                    "high_risk": 2496,
+                    "miss_rate": 0.09455128205128205
+                  }
+                }
+              },
+              "basic/occlusion": {
+                "n_frames": 446,
+                "core": 0.11394629982413415,
+                "safety": 0.010987108284065529,
+                "reference": 0.09539221658105378,
+                "consistency": 0.010719897726322687,
+                "loss": 0.13847821552097592,
+                "weighted_mae": 0.23850666982797206,
+                "risk": {
+                  "drop": {
+                    "missed": 58,
+                    "high_risk": 789,
+                    "miss_rate": 0.07351077313054499
+                  },
+                  "person": {
+                    "missed": 9,
+                    "high_risk": 18,
+                    "miss_rate": 0.5
+                  },
+                  "combined": {
+                    "missed": 67,
+                    "high_risk": 807,
+                    "miss_rate": 0.08302354399008674
+                  }
+                }
+              },
+              "basic/depth_noise": {
+                "n_frames": 421,
+                "core": 0.12360683807090007,
+                "safety": 0.013670972606989283,
+                "reference": 0.09794595100753341,
+                "consistency": 0.01570452961369461,
+                "loss": 0.1503365479698442,
+                "weighted_mae": 0.2552963315873559,
+                "risk": {
+                  "drop": {
+                    "missed": 41,
+                    "high_risk": 627,
+                    "miss_rate": 0.06539074960127592
+                  },
+                  "person": {
+                    "missed": 23,
+                    "high_risk": 38,
+                    "miss_rate": 0.6052631578947368
+                  },
+                  "combined": {
+                    "missed": 64,
+                    "high_risk": 665,
+                    "miss_rate": 0.0962406015037594
+                  }
+                }
+              },
+              "basic/occlusion_and_depth_noise": {
+                "n_frames": 471,
+                "core": 0.13274917833670621,
+                "safety": 0.018138091390305495,
+                "reference": 0.09748239527598752,
+                "consistency": 0.01686836834477876,
+                "loss": 0.16112424600820366,
+                "weighted_mae": 0.2575303811294465,
+                "risk": {
+                  "drop": {
+                    "missed": 65,
+                    "high_risk": 735,
+                    "miss_rate": 0.08843537414965986
+                  },
+                  "person": {
+                    "missed": 42,
+                    "high_risk": 59,
+                    "miss_rate": 0.711864406779661
+                  },
+                  "combined": {
+                    "missed": 107,
+                    "high_risk": 794,
+                    "miss_rate": 0.13476070528967254
+                  }
+                }
+              },
+              "challenging/native": {
+                "n_frames": 1780,
+                "core": 0.1425948723021756,
+                "safety": 0.01768749584694058,
+                "reference": 0.14506494816807966,
+                "consistency": 0.004156307218397098,
+                "loss": 0.17842193163996364,
+                "weighted_mae": 0.2736585477234891,
+                "risk": {
+                  "drop": {
+                    "missed": 271,
+                    "high_risk": 2385,
+                    "miss_rate": 0.11362683438155136
+                  },
+                  "person": {
+                    "missed": 148,
+                    "high_risk": 252,
+                    "miss_rate": 0.5873015873015873
+                  },
+                  "combined": {
+                    "missed": 419,
+                    "high_risk": 2637,
+                    "miss_rate": 0.15889268107698143
+                  }
+                }
+              },
+              "challenging/occlusion": {
+                "n_frames": 454,
+                "core": 0.1663463781404145,
+                "safety": 0.01794431456305753,
+                "reference": 0.14554907270446174,
+                "consistency": 0.015602565702846691,
+                "loss": 0.20407708733888616,
+                "weighted_mae": 0.30723352923189645,
+                "risk": {
+                  "drop": {
+                    "missed": 72,
+                    "high_risk": 651,
+                    "miss_rate": 0.11059907834101383
+                  },
+                  "person": {
+                    "missed": 38,
+                    "high_risk": 54,
+                    "miss_rate": 0.7037037037037037
+                  },
+                  "combined": {
+                    "missed": 110,
+                    "high_risk": 705,
+                    "miss_rate": 0.15602836879432624
+                  }
+                }
+              },
+              "challenging/depth_noise": {
+                "n_frames": 390,
+                "core": 0.13356898007292614,
+                "safety": 0.012796639846605474,
+                "reference": 0.1267514066679889,
+                "consistency": 0.010046007744177224,
+                "loss": 0.16490498670264986,
+                "weighted_mae": 0.268621253178646,
+                "risk": {
+                  "drop": {
+                    "missed": 53,
+                    "high_risk": 584,
+                    "miss_rate": 0.09075342465753425
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 53,
+                    "high_risk": 584,
+                    "miss_rate": 0.09075342465753425
+                  }
+                }
+              },
+              "challenging/occlusion_and_depth_noise": {
+                "n_frames": 448,
+                "core": 0.17010726180326116,
+                "safety": 0.01751828171245858,
+                "reference": 0.13428851630339164,
+                "consistency": 0.017568189709531317,
+                "loss": 0.2057315929711986,
+                "weighted_mae": 0.318761169693354,
+                "risk": {
+                  "drop": {
+                    "missed": 68,
+                    "high_risk": 757,
+                    "miss_rate": 0.08982826948480846
+                  },
+                  "person": {
+                    "missed": 31,
+                    "high_risk": 41,
+                    "miss_rate": 0.7560975609756098
+                  },
+                  "combined": {
+                    "missed": 99,
+                    "high_risk": 798,
+                    "miss_rate": 0.12406015037593984
+                  }
+                }
+              },
+              "sequential/native": {
+                "n_frames": 1128,
+                "core": 0.14718649575933626,
+                "safety": 0.014661305251817877,
+                "reference": 0.1468268781141518,
+                "consistency": 0.004304397961370024,
+                "loss": 0.18232898847604428,
+                "weighted_mae": 0.2904709901037116,
+                "risk": {
+                  "drop": {
+                    "missed": 139,
+                    "high_risk": 1648,
+                    "miss_rate": 0.08434466019417476
+                  },
+                  "person": {
+                    "missed": 85,
+                    "high_risk": 129,
+                    "miss_rate": 0.6589147286821705
+                  },
+                  "combined": {
+                    "missed": 224,
+                    "high_risk": 1777,
+                    "miss_rate": 0.12605514912774338
+                  }
+                }
+              },
+              "sequential/occlusion": {
+                "n_frames": 329,
+                "core": 0.18208144259190776,
+                "safety": 0.019745187348230643,
+                "reference": 0.15640289396386894,
+                "consistency": 0.013719995029607206,
+                "loss": 0.2223308351286133,
+                "weighted_mae": 0.3451913170856448,
+                "risk": {
+                  "drop": {
+                    "missed": 55,
+                    "high_risk": 396,
+                    "miss_rate": 0.1388888888888889
+                  },
+                  "person": {
+                    "missed": 32,
+                    "high_risk": 32,
+                    "miss_rate": 1.0
+                  },
+                  "combined": {
+                    "missed": 87,
+                    "high_risk": 428,
+                    "miss_rate": 0.20327102803738317
+                  }
+                }
+              },
+              "sequential/depth_noise": {
+                "n_frames": 356,
+                "core": 0.16222609742912478,
+                "safety": 0.013273482705704335,
+                "reference": 0.13528814663004596,
+                "consistency": 0.018329615360166533,
+                "loss": 0.19667888879910075,
+                "weighted_mae": 0.31363446964474206,
+                "risk": {
+                  "drop": {
+                    "missed": 45,
+                    "high_risk": 425,
+                    "miss_rate": 0.10588235294117647
+                  },
+                  "person": {
+                    "missed": 19,
+                    "high_risk": 35,
+                    "miss_rate": 0.5428571428571428
+                  },
+                  "combined": {
+                    "missed": 64,
+                    "high_risk": 460,
+                    "miss_rate": 0.1391304347826087
+                  }
+                }
+              },
+              "sequential/occlusion_and_depth_noise": {
+                "n_frames": 235,
+                "core": 0.16701651112290417,
+                "safety": 0.009535924410048777,
+                "reference": 0.12134741424904115,
+                "consistency": 0.0157998261518647,
+                "loss": 0.19699354262779803,
+                "weighted_mae": 0.3199506129514664,
+                "risk": {
+                  "drop": {
+                    "missed": 30,
+                    "high_risk": 324,
+                    "miss_rate": 0.09259259259259259
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 30,
+                    "high_risk": 324,
+                    "miss_rate": 0.09259259259259259
+                  }
+                }
+              }
+            },
+            "observed_valid_fraction": {
+              "zero": null,
+              "0_to_0.5": {
+                "n_frames": 820,
+                "core": 0.19771530152551964,
+                "safety": 0.01979013880515548,
+                "reference": 0.164623239237732,
+                "consistency": 0.009597010969844624,
+                "loss": 0.23900604880712256,
+                "weighted_mae": 0.36041740080861306,
+                "risk": {
+                  "drop": {
+                    "missed": 152,
+                    "high_risk": 1806,
+                    "miss_rate": 0.08416389811738649
+                  },
+                  "person": {
+                    "missed": 35,
+                    "high_risk": 93,
+                    "miss_rate": 0.3763440860215054
+                  },
+                  "combined": {
+                    "missed": 187,
+                    "high_risk": 1899,
+                    "miss_rate": 0.09847288046340179
+                  }
+                }
+              },
+              "0.5_to_0.75": {
+                "n_frames": 5451,
+                "core": 0.13001411846365102,
+                "safety": 0.013766955736795644,
+                "reference": 0.11895249442132345,
+                "consistency": 0.008496802080429853,
+                "loss": 0.15989757276643984,
+                "weighted_mae": 0.2628360187128008,
+                "risk": {
+                  "drop": {
+                    "missed": 652,
+                    "high_risk": 8399,
+                    "miss_rate": 0.07762828908203358
+                  },
+                  "person": {
+                    "missed": 280,
+                    "high_risk": 389,
+                    "miss_rate": 0.7197943444730077
+                  },
+                  "combined": {
+                    "missed": 932,
+                    "high_risk": 8788,
+                    "miss_rate": 0.10605370960400547
+                  }
+                }
+              },
+              "0.75_to_1": {
+                "n_frames": 1921,
+                "core": 0.12905149739612184,
+                "safety": 0.015699647728216404,
+                "reference": 0.12638081364906262,
+                "consistency": 0.00949933916161683,
+                "loss": 0.16124743761774266,
+                "weighted_mae": 0.2559586340446757,
+                "risk": {
+                  "drop": {
+                    "missed": 248,
+                    "high_risk": 1431,
+                    "miss_rate": 0.17330538085255065
+                  },
+                  "person": {
+                    "missed": 193,
+                    "high_risk": 357,
+                    "miss_rate": 0.5406162464985994
+                  },
+                  "combined": {
+                    "missed": 441,
+                    "high_risk": 1788,
+                    "miss_rate": 0.24664429530201343
+                  }
+                }
+              }
+            }
+          }
+        },
+        "candidate": {
+          "overall": {
+            "n_frames": 8192,
+            "core": 0.09854620293960137,
+            "safety": 0.011837214184467919,
+            "reference": 0.09104741386279525,
+            "consistency": 0.002443489420336117,
+            "loss": 0.12126523432761749,
+            "weighted_mae": 0.2331752545549648,
+            "risk": {
+              "drop": {
+                "missed": 842,
+                "high_risk": 11636,
+                "miss_rate": 0.07236163630113442
+              },
+              "person": {
+                "missed": 268,
+                "high_risk": 839,
+                "miss_rate": 0.31942789034564956
+              },
+              "combined": {
+                "missed": 1110,
+                "high_risk": 12475,
+                "miss_rate": 0.08897795591182364
+              }
+            }
+          },
+          "by_group": {
+            "case_id": {
+              "indoor": {
+                "n_frames": 1024,
+                "core": 0.07682068618325388,
+                "safety": 0.0,
+                "reference": 0.07288029692267628,
+                "consistency": 0.0018694951244079424,
+                "loss": 0.09167716992152464,
+                "weighted_mae": 0.18179475803117384,
+                "risk": {
+                  "drop": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  }
+                }
+              },
+              "threshold": {
+                "n_frames": 1024,
+                "core": 0.063668741334169,
+                "safety": 1.2769080781253796e-05,
+                "reference": 0.05761473594634481,
+                "consistency": 0.0023306996046985606,
+                "loss": 0.07554576263595436,
+                "weighted_mae": 0.20355012704112596,
+                "risk": {
+                  "drop": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  }
+                }
+              },
+              "sidewalk": {
+                "n_frames": 1024,
+                "core": 0.1067402120438885,
+                "safety": 0.013773025552805353,
+                "reference": 0.09524328973219554,
+                "consistency": 0.00304290420874745,
+                "loss": 0.1310658641045137,
+                "weighted_mae": 0.2523123579339881,
+                "risk": {
+                  "drop": {
+                    "missed": 138,
+                    "high_risk": 2024,
+                    "miss_rate": 0.06818181818181818
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 138,
+                    "high_risk": 2024,
+                    "miss_rate": 0.06818181818181818
+                  }
+                }
+              },
+              "ramp": {
+                "n_frames": 1024,
+                "core": 0.08953881282826615,
+                "safety": 0.010041028935153386,
+                "reference": 0.07670717120549853,
+                "consistency": 0.0032830053112202703,
+                "loss": 0.1088870584217716,
+                "weighted_mae": 0.23267022285926942,
+                "risk": {
+                  "drop": {
+                    "missed": 97,
+                    "high_risk": 2097,
+                    "miss_rate": 0.04625655698617072
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 97,
+                    "high_risk": 2097,
+                    "miss_rate": 0.04625655698617072
+                  }
+                }
+              },
+              "curb": {
+                "n_frames": 1024,
+                "core": 0.09302021759046397,
+                "safety": 0.008309628290789753,
+                "reference": 0.08581912987975215,
+                "consistency": 0.0025217495181752425,
+                "loss": 0.11347067647474773,
+                "weighted_mae": 0.23634179508371744,
+                "risk": {
+                  "drop": {
+                    "missed": 87,
+                    "high_risk": 2044,
+                    "miss_rate": 0.04256360078277886
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 87,
+                    "high_risk": 2044,
+                    "miss_rate": 0.04256360078277886
+                  }
+                }
+              },
+              "pedestrian": {
+                "n_frames": 1024,
+                "core": 0.10162764887982689,
+                "safety": 0.020444141539724278,
+                "reference": 0.09548041248763184,
+                "consistency": 0.0019136471814927747,
+                "loss": 0.12816622895113028,
+                "weighted_mae": 0.22854076572821214,
+                "risk": {
+                  "drop": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "person": {
+                    "missed": 268,
+                    "high_risk": 839,
+                    "miss_rate": 0.31942789034564956
+                  },
+                  "combined": {
+                    "missed": 268,
+                    "high_risk": 839,
+                    "miss_rate": 0.31942789034564956
+                  }
+                }
+              },
+              "edge": {
+                "n_frames": 1024,
+                "core": 0.16335531751257903,
+                "safety": 0.02875131650901609,
+                "reference": 0.16200507514266604,
+                "consistency": 0.0015474308756761382,
+                "loss": 0.2060514088055605,
+                "weighted_mae": 0.30375161075380674,
+                "risk": {
+                  "drop": {
+                    "missed": 379,
+                    "high_risk": 3405,
+                    "miss_rate": 0.11130690161527165
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 379,
+                    "high_risk": 3405,
+                    "miss_rate": 0.11130690161527165
+                  }
+                }
+              },
+              "depth_loss": {
+                "n_frames": 1024,
+                "core": 0.09359798714436351,
+                "safety": 0.013365803567473257,
+                "reference": 0.08262919958559678,
+                "consistency": 0.003038983538270562,
+                "loss": 0.11525770530573709,
+                "weighted_mae": 0.22644039900842472,
+                "risk": {
+                  "drop": {
+                    "missed": 141,
+                    "high_risk": 2066,
+                    "miss_rate": 0.06824782187802517
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 141,
+                    "high_risk": 2066,
+                    "miss_rate": 0.06824782187802517
+                  }
+                }
+              }
+            },
+            "variant": {
+              "basic": {
+                "n_frames": 3072,
+                "core": 0.08645318389462393,
+                "safety": 0.010669020040776115,
+                "reference": 0.07888506396042771,
+                "consistency": 0.002210560968064996,
+                "loss": 0.10629593797189685,
+                "weighted_mae": 0.21415163930184158,
+                "risk": {
+                  "drop": {
+                    "missed": 275,
+                    "high_risk": 4466,
+                    "miss_rate": 0.06157635467980296
+                  },
+                  "person": {
+                    "missed": 93,
+                    "high_risk": 296,
+                    "miss_rate": 0.3141891891891892
+                  },
+                  "combined": {
+                    "missed": 368,
+                    "high_risk": 4762,
+                    "miss_rate": 0.07727845443091139
+                  }
+                }
+              },
+              "challenging": {
+                "n_frames": 3072,
+                "core": 0.10938779720003566,
+                "safety": 0.013722422581726504,
+                "reference": 0.10106608839639719,
+                "consistency": 0.0026769094736354467,
+                "loss": 0.1348053996675335,
+                "weighted_mae": 0.24643118241298603,
+                "risk": {
+                  "drop": {
+                    "missed": 368,
+                    "high_risk": 4377,
+                    "miss_rate": 0.0840758510395248
+                  },
+                  "person": {
+                    "missed": 109,
+                    "high_risk": 347,
+                    "miss_rate": 0.31412103746397696
+                  },
+                  "combined": {
+                    "missed": 477,
+                    "high_risk": 4724,
+                    "miss_rate": 0.10097375105842506
+                  }
+                }
+              },
+              "sequential": {
+                "n_frames": 2048,
+                "core": 0.10042334011641607,
+                "safety": 0.010761692804117755,
+                "reference": 0.09426292691594362,
+                "consistency": 0.002442752018793806,
+                "loss": 0.12340893085132443,
+                "weighted_mae": 0.24182678564761773,
+                "risk": {
+                  "drop": {
+                    "missed": 199,
+                    "high_risk": 2793,
+                    "miss_rate": 0.07124955245255997
+                  },
+                  "person": {
+                    "missed": 66,
+                    "high_risk": 196,
+                    "miss_rate": 0.336734693877551
+                  },
+                  "combined": {
+                    "missed": 265,
+                    "high_risk": 2989,
+                    "miss_rate": 0.08865841418534627
+                  }
+                }
+              }
+            },
+            "aug_kind": {
+              "native": {
+                "n_frames": 4642,
+                "core": 0.09439569496983262,
+                "safety": 0.011712939723814784,
+                "reference": 0.09377213027103218,
+                "consistency": 0.0004094447071521638,
+                "loss": 0.11731106696983146,
+                "weighted_mae": 0.22276938933528437,
+                "risk": {
+                  "drop": {
+                    "missed": 454,
+                    "high_risk": 6348,
+                    "miss_rate": 0.07151858853182104
+                  },
+                  "person": {
+                    "missed": 177,
+                    "high_risk": 562,
+                    "miss_rate": 0.31494661921708184
+                  },
+                  "combined": {
+                    "missed": 631,
+                    "high_risk": 6910,
+                    "miss_rate": 0.09131693198263387
+                  }
+                }
+              },
+              "occlusion": {
+                "n_frames": 1229,
+                "core": 0.10908640553532899,
+                "safety": 0.012968559963439354,
+                "reference": 0.0919492614754676,
+                "consistency": 0.005620096063892051,
+                "loss": 0.13285826819651206,
+                "weighted_mae": 0.25239543590362756,
+                "risk": {
+                  "drop": {
+                    "missed": 149,
+                    "high_risk": 1836,
+                    "miss_rate": 0.08115468409586056
+                  },
+                  "person": {
+                    "missed": 37,
+                    "high_risk": 104,
+                    "miss_rate": 0.3557692307692308
+                  },
+                  "combined": {
+                    "missed": 186,
+                    "high_risk": 1940,
+                    "miss_rate": 0.09587628865979382
+                  }
+                }
+              },
+              "depth_noise": {
+                "n_frames": 1167,
+                "core": 0.09321683039678628,
+                "safety": 0.010493333172149477,
+                "reference": 0.0850362611240041,
+                "consistency": 0.003053153434196823,
+                "loss": 0.11435472230447317,
+                "weighted_mae": 0.2293431262997232,
+                "risk": {
+                  "drop": {
+                    "missed": 118,
+                    "high_risk": 1636,
+                    "miss_rate": 0.07212713936430318
+                  },
+                  "person": {
+                    "missed": 24,
+                    "high_risk": 73,
+                    "miss_rate": 0.3287671232876712
+                  },
+                  "combined": {
+                    "missed": 142,
+                    "high_risk": 1709,
+                    "miss_rate": 0.08308952603861908
+                  }
+                }
+              },
+              "occlusion_and_depth_noise": {
+                "n_frames": 1154,
+                "core": 0.10940593150371096,
+                "safety": 0.01249125857387138,
+                "reference": 0.08520556894352234,
+                "consistency": 0.006625905442428169,
+                "loss": 0.1318128719194552,
+                "weighted_mae": 0.25843913423097603,
+                "risk": {
+                  "drop": {
+                    "missed": 121,
+                    "high_risk": 1816,
+                    "miss_rate": 0.06662995594713657
+                  },
+                  "person": {
+                    "missed": 30,
+                    "high_risk": 100,
+                    "miss_rate": 0.3
+                  },
+                  "combined": {
+                    "missed": 151,
+                    "high_risk": 1916,
+                    "miss_rate": 0.07881002087682672
+                  }
+                }
+              }
+            },
+            "variant_by_augmentation": {
+              "basic/native": {
+                "n_frames": 1734,
+                "core": 0.07976471507100932,
+                "safety": 0.009349688093341052,
+                "reference": 0.07879806041646935,
+                "consistency": 0.00037798019540684276,
+                "loss": 0.09885341520825203,
+                "weighted_mae": 0.20318553203098141,
+                "risk": {
+                  "drop": {
+                    "missed": 126,
+                    "high_risk": 2315,
+                    "miss_rate": 0.054427645788336934
+                  },
+                  "person": {
+                    "missed": 52,
+                    "high_risk": 181,
+                    "miss_rate": 0.287292817679558
+                  },
+                  "combined": {
+                    "missed": 178,
+                    "high_risk": 2496,
+                    "miss_rate": 0.07131410256410256
+                  }
+                }
+              },
+              "basic/occlusion": {
+                "n_frames": 446,
+                "core": 0.09207852478943047,
+                "safety": 0.011556543183911203,
+                "reference": 0.07764000778950854,
+                "consistency": 0.004501691680725974,
+                "loss": 0.11232657014875563,
+                "weighted_mae": 0.22658473214201394,
+                "risk": {
+                  "drop": {
+                    "missed": 53,
+                    "high_risk": 789,
+                    "miss_rate": 0.06717363751584284
+                  },
+                  "person": {
+                    "missed": 4,
+                    "high_risk": 18,
+                    "miss_rate": 0.2222222222222222
+                  },
+                  "combined": {
+                    "missed": 57,
+                    "high_risk": 807,
+                    "miss_rate": 0.07063197026022305
+                  }
+                }
+              },
+              "basic/depth_noise": {
+                "n_frames": 421,
+                "core": 0.09228584577800303,
+                "safety": 0.011790905326627596,
+                "reference": 0.07978825370476673,
+                "consistency": 0.003604098690176386,
+                "loss": 0.11291092828104456,
+                "weighted_mae": 0.22220282456361978,
+                "risk": {
+                  "drop": {
+                    "missed": 40,
+                    "high_risk": 627,
+                    "miss_rate": 0.06379585326953748
+                  },
+                  "person": {
+                    "missed": 16,
+                    "high_risk": 38,
+                    "miss_rate": 0.42105263157894735
+                  },
+                  "combined": {
+                    "missed": 56,
+                    "high_risk": 665,
+                    "miss_rate": 0.08421052631578947
+                  }
+                }
+              },
+              "basic/occlusion_and_depth_noise": {
+                "n_frames": 471,
+                "core": 0.10053673431534885,
+                "safety": 0.01368297454113848,
+                "reference": 0.07957703065912629,
+                "consistency": 0.005542135025248746,
+                "loss": 0.12207250188087754,
+                "weighted_mae": 0.23555402063038952,
+                "risk": {
+                  "drop": {
+                    "missed": 56,
+                    "high_risk": 735,
+                    "miss_rate": 0.0761904761904762
+                  },
+                  "person": {
+                    "missed": 21,
+                    "high_risk": 59,
+                    "miss_rate": 0.3559322033898305
+                  },
+                  "combined": {
+                    "missed": 77,
+                    "high_risk": 794,
+                    "miss_rate": 0.09697732997481108
+                  }
+                }
+              },
+              "challenging/native": {
+                "n_frames": 1780,
+                "core": 0.10639256991507148,
+                "safety": 0.014091452364800377,
+                "reference": 0.10623012109547571,
+                "consistency": 0.00041725346478277924,
+                "loss": 0.13263319111136687,
+                "weighted_mae": 0.23455573697103543,
+                "risk": {
+                  "drop": {
+                    "missed": 215,
+                    "high_risk": 2385,
+                    "miss_rate": 0.09014675052410902
+                  },
+                  "person": {
+                    "missed": 76,
+                    "high_risk": 252,
+                    "miss_rate": 0.30158730158730157
+                  },
+                  "combined": {
+                    "missed": 291,
+                    "high_risk": 2637,
+                    "miss_rate": 0.11035267349260523
+                  }
+                }
+              },
+              "challenging/occlusion": {
+                "n_frames": 454,
+                "core": 0.12220175000730918,
+                "safety": 0.014182791433529619,
+                "reference": 0.10010540902195088,
+                "consistency": 0.007215155574328195,
+                "loss": 0.14826908215324858,
+                "weighted_mae": 0.2697145910728477,
+                "risk": {
+                  "drop": {
+                    "missed": 51,
+                    "high_risk": 651,
+                    "miss_rate": 0.07834101382488479
+                  },
+                  "person": {
+                    "missed": 24,
+                    "high_risk": 54,
+                    "miss_rate": 0.4444444444444444
+                  },
+                  "combined": {
+                    "missed": 75,
+                    "high_risk": 705,
+                    "miss_rate": 0.10638297872340426
+                  }
+                }
+              },
+              "challenging/depth_noise": {
+                "n_frames": 390,
+                "core": 0.09160655949664756,
+                "safety": 0.010563514317272284,
+                "reference": 0.08828654124428374,
+                "consistency": 0.002084266280605964,
+                "loss": 0.11327373800748505,
+                "weighted_mae": 0.2289126940549184,
+                "risk": {
+                  "drop": {
+                    "missed": 47,
+                    "high_risk": 584,
+                    "miss_rate": 0.08047945205479452
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 47,
+                    "high_risk": 584,
+                    "miss_rate": 0.08047945205479452
+                  }
+                }
+              },
+              "challenging/occlusion_and_depth_noise": {
+                "n_frames": 448,
+                "core": 0.12378211125596295,
+                "safety": 0.014539596132054708,
+                "reference": 0.09264687772890413,
+                "consistency": 0.007571897891771024,
+                "loss": 0.1485361305355712,
+                "weighted_mae": 0.28527010164231925,
+                "risk": {
+                  "drop": {
+                    "missed": 55,
+                    "high_risk": 757,
+                    "miss_rate": 0.0726552179656539
+                  },
+                  "person": {
+                    "missed": 9,
+                    "high_risk": 41,
+                    "miss_rate": 0.21951219512195122
+                  },
+                  "combined": {
+                    "missed": 64,
+                    "high_risk": 798,
+                    "miss_rate": 0.08020050125313283
+                  }
+                }
+              },
+              "sequential/native": {
+                "n_frames": 1128,
+                "core": 0.0979556965141894,
+                "safety": 0.011592483896055118,
+                "reference": 0.09713189397697411,
+                "consistency": 0.0004454906954357551,
+                "loss": 0.12150626837288617,
+                "weighted_mae": 0.23427533771651168,
+                "risk": {
+                  "drop": {
+                    "missed": 113,
+                    "high_risk": 1648,
+                    "miss_rate": 0.06856796116504854
+                  },
+                  "person": {
+                    "missed": 49,
+                    "high_risk": 129,
+                    "miss_rate": 0.3798449612403101
+                  },
+                  "combined": {
+                    "missed": 162,
+                    "high_risk": 1777,
+                    "miss_rate": 0.0911648846370287
+                  }
+                }
+              },
+              "sequential/occlusion": {
+                "n_frames": 329,
+                "core": 0.11404430347572937,
+                "safety": 0.013207156912523164,
+                "reference": 0.10009222852055677,
+                "consistency": 0.004935145720895276,
+                "loss": 0.139425525925816,
+                "weighted_mae": 0.26348564086062976,
+                "risk": {
+                  "drop": {
+                    "missed": 45,
+                    "high_risk": 396,
+                    "miss_rate": 0.11363636363636363
+                  },
+                  "person": {
+                    "missed": 9,
+                    "high_risk": 32,
+                    "miss_rate": 0.28125
+                  },
+                  "combined": {
+                    "missed": 54,
+                    "high_risk": 428,
+                    "miss_rate": 0.1261682242990654
+                  }
+                }
+              },
+              "sequential/depth_noise": {
+                "n_frames": 356,
+                "core": 0.0960818589798252,
+                "safety": 0.008881960914752896,
+                "reference": 0.08768177201330146,
+                "consistency": 0.0034630355609750222,
+                "loss": 0.11724635477550917,
+                "weighted_mae": 0.2382586757558283,
+                "risk": {
+                  "drop": {
+                    "missed": 31,
+                    "high_risk": 425,
+                    "miss_rate": 0.07294117647058823
+                  },
+                  "person": {
+                    "missed": 8,
+                    "high_risk": 35,
+                    "miss_rate": 0.22857142857142856
+                  },
+                  "combined": {
+                    "missed": 39,
+                    "high_risk": 460,
+                    "miss_rate": 0.08478260869565217
+                  }
+                }
+              },
+              "sequential/occlusion_and_depth_noise": {
+                "n_frames": 235,
+                "core": 0.09977556276630531,
+                "safety": 0.00619783965196102,
+                "reference": 0.08230061233117979,
+                "consistency": 0.006994634162368211,
+                "loss": 0.11945412480520044,
+                "weighted_mae": 0.25315664531861215,
+                "risk": {
+                  "drop": {
+                    "missed": 10,
+                    "high_risk": 324,
+                    "miss_rate": 0.030864197530864196
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 10,
+                    "high_risk": 324,
+                    "miss_rate": 0.030864197530864196
+                  }
+                }
+              }
+            },
+            "observed_valid_fraction": {
+              "zero": null,
+              "0_to_0.5": {
+                "n_frames": 820,
+                "core": 0.13307006398248544,
+                "safety": 0.016094871226344683,
+                "reference": 0.10808985741324893,
+                "consistency": 0.005074476000043455,
+                "loss": 0.16108241169152657,
+                "weighted_mae": 0.3147329722996801,
+                "risk": {
+                  "drop": {
+                    "missed": 103,
+                    "high_risk": 1806,
+                    "miss_rate": 0.05703211517165006
+                  },
+                  "person": {
+                    "missed": 20,
+                    "high_risk": 93,
+                    "miss_rate": 0.21505376344086022
+                  },
+                  "combined": {
+                    "missed": 123,
+                    "high_risk": 1899,
+                    "miss_rate": 0.06477093206951026
+                  }
+                }
+              },
+              "0.5_to_0.75": {
+                "n_frames": 5451,
+                "core": 0.09567517289777884,
+                "safety": 0.011429778284351612,
+                "reference": 0.08881194519740122,
+                "consistency": 0.0024395140547751382,
+                "loss": 0.11780391175710833,
+                "weighted_mae": 0.22590799963732536,
+                "risk": {
+                  "drop": {
+                    "missed": 558,
+                    "high_risk": 8399,
+                    "miss_rate": 0.06643648053339683
+                  },
+                  "person": {
+                    "missed": 152,
+                    "high_risk": 389,
+                    "miss_rate": 0.390745501285347
+                  },
+                  "combined": {
+                    "missed": 710,
+                    "high_risk": 8788,
+                    "miss_rate": 0.08079198907601275
+                  }
+                }
+              },
+              "0.75_to_1": {
+                "n_frames": 1921,
+                "core": 0.09195610335751375,
+                "safety": 0.011175920231940622,
+                "reference": 0.09011599063723083,
+                "consistency": 0.0013317042679742651,
+                "loss": 0.11409062937886161,
+                "weighted_mae": 0.21898289536984558,
+                "risk": {
+                  "drop": {
+                    "missed": 181,
+                    "high_risk": 1431,
+                    "miss_rate": 0.1264849755415793
+                  },
+                  "person": {
+                    "missed": 96,
+                    "high_risk": 357,
+                    "miss_rate": 0.2689075630252101
+                  },
+                  "combined": {
+                    "missed": 277,
+                    "high_risk": 1788,
+                    "miss_rate": 0.15492170022371365
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "rollout": {
+      "data": {
+        "n_frames": 4617,
+        "sha256": "5633003ec3c63d10fc0a9cd2cf04df9836e8d4ca44b9936b504350cd46a132f7",
+        "clean_depth_present": true,
+        "n_layouts": 40,
+        "min_layout_seed": 28000000,
+        "max_layout_seed": 28007004
+      },
+      "models": {
+        "published": {
+          "overall": {
+            "n_frames": 4617,
+            "core": 0.07915841074581335,
+            "safety": 0.006795773472912591,
+            "reference": 0.0622707574773384,
+            "consistency": 0.012265538800823234,
+            "loss": 0.09583091388713787,
+            "weighted_mae": 0.21901961782160895,
+            "risk": {
+              "drop": {
+                "missed": 801,
+                "high_risk": 4628,
+                "miss_rate": 0.17307692307692307
+              },
+              "person": {
+                "missed": 50,
+                "high_risk": 148,
+                "miss_rate": 0.33783783783783783
+              },
+              "combined": {
+                "missed": 851,
+                "high_risk": 4776,
+                "miss_rate": 0.1781825795644891
+              }
+            }
+          },
+          "by_group": {
+            "case_id": {
+              "indoor": {
+                "n_frames": 640,
+                "core": 0.05808399660472787,
+                "safety": 0.0,
+                "reference": 0.012968020421749316,
+                "consistency": 0.021890162299430038,
+                "loss": 0.0639611249466725,
+                "weighted_mae": 0.15029075855563861,
+                "risk": {
+                  "drop": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  }
+                }
+              },
+              "threshold": {
+                "n_frames": 592,
+                "core": 0.14946627677213778,
+                "safety": 0.0001384460070924869,
+                "reference": 0.13452355162469856,
+                "consistency": 0.03071782478380555,
+                "loss": 0.18102711772528868,
+                "weighted_mae": 0.3336335384299526,
+                "risk": {
+                  "drop": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  }
+                }
+              },
+              "sidewalk": {
+                "n_frames": 631,
+                "core": 0.06677047925814543,
+                "safety": 0.01019745008005996,
+                "reference": 0.0766163210333074,
+                "consistency": 0.006865340647733383,
+                "loss": 0.08669265221583726,
+                "weighted_mae": 0.18824492492336667,
+                "risk": {
+                  "drop": {
+                    "missed": 92,
+                    "high_risk": 957,
+                    "miss_rate": 0.0961337513061651
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 92,
+                    "high_risk": 957,
+                    "miss_rate": 0.0961337513061651
+                  }
+                }
+              },
+              "ramp": {
+                "n_frames": 563,
+                "core": 0.10762279435577034,
+                "safety": 0.009639596326341433,
+                "reference": 0.09448352441122196,
+                "consistency": 0.007579151370974616,
+                "loss": 0.13103023023951674,
+                "weighted_mae": 0.2891912276378533,
+                "risk": {
+                  "drop": {
+                    "missed": 218,
+                    "high_risk": 751,
+                    "miss_rate": 0.29027962716378164
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 218,
+                    "high_risk": 751,
+                    "miss_rate": 0.29027962716378164
+                  }
+                }
+              },
+              "curb": {
+                "n_frames": 571,
+                "core": 0.09564604710676625,
+                "safety": 0.013164323995995453,
+                "reference": 0.0812184356785854,
+                "consistency": 0.004087790356284905,
+                "loss": 0.11711041643178244,
+                "weighted_mae": 0.2557143469760276,
+                "risk": {
+                  "drop": {
+                    "missed": 232,
+                    "high_risk": 708,
+                    "miss_rate": 0.327683615819209
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 232,
+                    "high_risk": 708,
+                    "miss_rate": 0.327683615819209
+                  }
+                }
+              },
+              "pedestrian": {
+                "n_frames": 640,
+                "core": 0.04714765439509847,
+                "safety": 0.004029208807211448,
+                "reference": 0.018236839649739524,
+                "consistency": 0.014542807268310134,
+                "loss": 0.0543866664788311,
+                "weighted_mae": 0.14773608834657354,
+                "risk": {
+                  "drop": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "person": {
+                    "missed": 50,
+                    "high_risk": 148,
+                    "miss_rate": 0.33783783783783783
+                  },
+                  "combined": {
+                    "missed": 50,
+                    "high_risk": 148,
+                    "miss_rate": 0.33783783783783783
+                  }
+                }
+              },
+              "edge": {
+                "n_frames": 425,
+                "core": 0.05950268881285892,
+                "safety": 0.010790681894719349,
+                "reference": 0.03235273043022436,
+                "consistency": 0.0043758782722365785,
+                "loss": 0.07040635533302146,
+                "weighted_mae": 0.22397612477050108,
+                "risk": {
+                  "drop": {
+                    "missed": 90,
+                    "high_risk": 1638,
+                    "miss_rate": 0.054945054945054944
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 90,
+                    "high_risk": 1638,
+                    "miss_rate": 0.054945054945054944
+                  }
+                }
+              },
+              "depth_loss": {
+                "n_frames": 555,
+                "core": 0.04867702458884467,
+                "safety": 0.00856014398631741,
+                "reference": 0.04726175539539539,
+                "consistency": 0.004207155168137945,
+                "loss": 0.061756499529908505,
+                "weighted_mae": 0.18047817076917166,
+                "risk": {
+                  "drop": {
+                    "missed": 169,
+                    "high_risk": 574,
+                    "miss_rate": 0.29442508710801396
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 169,
+                    "high_risk": 574,
+                    "miss_rate": 0.29442508710801396
+                  }
+                }
+              }
+            },
+            "variant": {
+              "basic": {
+                "n_frames": 1686,
+                "core": 0.05450960374107222,
+                "safety": 0.003415112252314174,
+                "reference": 0.027152953812004797,
+                "consistency": 0.017184962755086696,
+                "loss": 0.06371322826000123,
+                "weighted_mae": 0.17256049624139339,
+                "risk": {
+                  "drop": {
+                    "missed": 123,
+                    "high_risk": 1238,
+                    "miss_rate": 0.09935379644588045
+                  },
+                  "person": {
+                    "missed": 22,
+                    "high_risk": 110,
+                    "miss_rate": 0.2
+                  },
+                  "combined": {
+                    "missed": 145,
+                    "high_risk": 1348,
+                    "miss_rate": 0.10756676557863501
+                  }
+                }
+              },
+              "challenging": {
+                "n_frames": 1950,
+                "core": 0.08225380069974703,
+                "safety": 0.009361121195104476,
+                "reference": 0.07221249232751478,
+                "consistency": 0.010662929391964254,
+                "loss": 0.1015721312236602,
+                "weighted_mae": 0.23036953607096505,
+                "risk": {
+                  "drop": {
+                    "missed": 495,
+                    "high_risk": 2290,
+                    "miss_rate": 0.21615720524017468
+                  },
+                  "person": {
+                    "missed": 28,
+                    "high_risk": 38,
+                    "miss_rate": 0.7368421052631579
+                  },
+                  "combined": {
+                    "missed": 523,
+                    "high_risk": 2328,
+                    "miss_rate": 0.22465635738831616
+                  }
+                }
+              },
+              "sequential": {
+                "n_frames": 981,
+                "core": 0.11536827639293148,
+                "safety": 0.007506646826281352,
+                "reference": 0.10286426820303515,
+                "consistency": 0.006996364040769,
+                "loss": 0.13961791099328857,
+                "weighted_mae": 0.276305793558611,
+                "risk": {
+                  "drop": {
+                    "missed": 183,
+                    "high_risk": 1100,
+                    "miss_rate": 0.16636363636363635
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 183,
+                    "high_risk": 1100,
+                    "miss_rate": 0.16636363636363635
+                  }
+                }
+              }
+            },
+            "aug_kind": {
+              "native": {
+                "n_frames": 2330,
+                "core": 0.063376106433418,
+                "safety": 0.005283324745933161,
+                "reference": 0.06411668936947566,
+                "consistency": 0.002349275022293318,
+                "loss": 0.07840099932187208,
+                "weighted_mae": 0.18828694807093735,
+                "risk": {
+                  "drop": {
+                    "missed": 283,
+                    "high_risk": 2153,
+                    "miss_rate": 0.13144449605202044
+                  },
+                  "person": {
+                    "missed": 30,
+                    "high_risk": 113,
+                    "miss_rate": 0.26548672566371684
+                  },
+                  "combined": {
+                    "missed": 313,
+                    "high_risk": 2266,
+                    "miss_rate": 0.1381288614298323
+                  }
+                }
+              },
+              "occlusion": {
+                "n_frames": 687,
+                "core": 0.07607371960763225,
+                "safety": 0.007512560386006149,
+                "reference": 0.050030699700478555,
+                "consistency": 0.015715662277108966,
+                "loss": 0.09106660513186982,
+                "weighted_mae": 0.22361763586795833,
+                "risk": {
+                  "drop": {
+                    "missed": 162,
+                    "high_risk": 814,
+                    "miss_rate": 0.19901719901719903
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 162,
+                    "high_risk": 814,
+                    "miss_rate": 0.19901719901719903
+                  }
+                }
+              },
+              "depth_noise": {
+                "n_frames": 828,
+                "core": 0.10374627274756418,
+                "safety": 0.007999899154103533,
+                "reference": 0.0725602229940002,
+                "consistency": 0.02584012036843949,
+                "loss": 0.12493430026792128,
+                "weighted_mae": 0.25032642304757835,
+                "risk": {
+                  "drop": {
+                    "missed": 201,
+                    "high_risk": 855,
+                    "miss_rate": 0.23508771929824562
+                  },
+                  "person": {
+                    "missed": 15,
+                    "high_risk": 30,
+                    "miss_rate": 0.5
+                  },
+                  "combined": {
+                    "missed": 216,
+                    "high_risk": 885,
+                    "miss_rate": 0.2440677966101695
+                  }
+                }
+              },
+              "occlusion_and_depth_noise": {
+                "n_frames": 772,
+                "core": 0.10316514924628216,
+                "safety": 0.009431209820763231,
+                "reference": 0.05655601775742509,
+                "consistency": 0.024564640145098012,
+                "loss": 0.12146197234393807,
+                "weighted_mae": 0.274105430508293,
+                "risk": {
+                  "drop": {
+                    "missed": 155,
+                    "high_risk": 806,
+                    "miss_rate": 0.19230769230769232
+                  },
+                  "person": {
+                    "missed": 5,
+                    "high_risk": 5,
+                    "miss_rate": 1.0
+                  },
+                  "combined": {
+                    "missed": 160,
+                    "high_risk": 811,
+                    "miss_rate": 0.19728729963008632
+                  }
+                }
+              }
+            },
+            "variant_by_augmentation": {
+              "basic/native": {
+                "n_frames": 787,
+                "core": 0.030741653541071053,
+                "safety": 0.0028765131213244334,
+                "reference": 0.028504431325888435,
+                "consistency": 0.002330953668900319,
+                "loss": 0.03779896251322391,
+                "weighted_mae": 0.13548084053304402,
+                "risk": {
+                  "drop": {
+                    "missed": 52,
+                    "high_risk": 613,
+                    "miss_rate": 0.08482871125611746
+                  },
+                  "person": {
+                    "missed": 7,
+                    "high_risk": 80,
+                    "miss_rate": 0.0875
+                  },
+                  "combined": {
+                    "missed": 59,
+                    "high_risk": 693,
+                    "miss_rate": 0.08513708513708514
+                  }
+                }
+              },
+              "basic/occlusion": {
+                "n_frames": 252,
+                "core": 0.04314262562594007,
+                "safety": 0.002451425065951226,
+                "reference": 0.021447173550739766,
+                "consistency": 0.01443660254234466,
+                "loss": 0.05045554953412936,
+                "weighted_mae": 0.15578577454601014,
+                "risk": {
+                  "drop": {
+                    "missed": 25,
+                    "high_risk": 214,
+                    "miss_rate": 0.11682242990654206
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 25,
+                    "high_risk": 214,
+                    "miss_rate": 0.11682242990654206
+                  }
+                }
+              },
+              "basic/depth_noise": {
+                "n_frames": 340,
+                "core": 0.09196178819984198,
+                "safety": 0.0036914976162252594,
+                "reference": 0.020786170944398583,
+                "consistency": 0.04375056088884936,
+                "loss": 0.10397363082190757,
+                "weighted_mae": 0.21275021708844338,
+                "risk": {
+                  "drop": {
+                    "missed": 15,
+                    "high_risk": 281,
+                    "miss_rate": 0.05338078291814947
+                  },
+                  "person": {
+                    "missed": 15,
+                    "high_risk": 30,
+                    "miss_rate": 0.5
+                  },
+                  "combined": {
+                    "missed": 30,
+                    "high_risk": 311,
+                    "miss_rate": 0.09646302250803858
+                  }
+                }
+              },
+              "basic/occlusion_and_depth_noise": {
+                "n_frames": 307,
+                "core": 0.08329172939720415,
+                "safety": 0.005280765878772219,
+                "reference": 0.0354231492432702,
+                "consistency": 0.02809828053671656,
+                "loss": 0.09643936933682631,
+                "weighted_mae": 0.2368745477779098,
+                "risk": {
+                  "drop": {
+                    "missed": 31,
+                    "high_risk": 130,
+                    "miss_rate": 0.23846153846153847
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 31,
+                    "high_risk": 130,
+                    "miss_rate": 0.23846153846153847
+                  }
+                }
+              },
+              "challenging/native": {
+                "n_frames": 1026,
+                "core": 0.06543608983741146,
+                "safety": 0.006563356532140512,
+                "reference": 0.06963865347145322,
+                "consistency": 0.002580838133032363,
+                "loss": 0.08204812128832073,
+                "weighted_mae": 0.19689242867934453,
+                "risk": {
+                  "drop": {
+                    "missed": 155,
+                    "high_risk": 1067,
+                    "miss_rate": 0.14526710402999063
+                  },
+                  "person": {
+                    "missed": 23,
+                    "high_risk": 33,
+                    "miss_rate": 0.696969696969697
+                  },
+                  "combined": {
+                    "missed": 178,
+                    "high_risk": 1100,
+                    "miss_rate": 0.1618181818181818
+                  }
+                }
+              },
+              "challenging/occlusion": {
+                "n_frames": 273,
+                "core": 0.08756881757833801,
+                "safety": 0.010288142252104927,
+                "reference": 0.060632202371576675,
+                "consistency": 0.017941873217740986,
+                "loss": 0.10598738887603139,
+                "weighted_mae": 0.24788083200899017,
+                "risk": {
+                  "drop": {
+                    "missed": 95,
+                    "high_risk": 292,
+                    "miss_rate": 0.3253424657534247
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 95,
+                    "high_risk": 292,
+                    "miss_rate": 0.3253424657534247
+                  }
+                }
+              },
+              "challenging/depth_noise": {
+                "n_frames": 334,
+                "core": 0.09756641152376186,
+                "safety": 0.01306111373671098,
+                "reference": 0.10134198946150196,
+                "consistency": 0.013842371595064342,
+                "loss": 0.12448255539977014,
+                "weighted_mae": 0.2503388786108462,
+                "risk": {
+                  "drop": {
+                    "missed": 153,
+                    "high_risk": 429,
+                    "miss_rate": 0.35664335664335667
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 153,
+                    "high_risk": 429,
+                    "miss_rate": 0.35664335664335667
+                  }
+                }
+              },
+              "challenging/occlusion_and_depth_noise": {
+                "n_frames": 317,
+                "core": 0.11597480928548833,
+                "safety": 0.013719582667480915,
+                "reference": 0.05982424558157965,
+                "consistency": 0.027202804065124007,
+                "loss": 0.13682193305249377,
+                "weighted_mae": 0.3026003499018845,
+                "risk": {
+                  "drop": {
+                    "missed": 92,
+                    "high_risk": 502,
+                    "miss_rate": 0.18326693227091634
+                  },
+                  "person": {
+                    "missed": 5,
+                    "high_risk": 5,
+                    "miss_rate": 1.0
+                  },
+                  "combined": {
+                    "missed": 97,
+                    "high_risk": 507,
+                    "miss_rate": 0.1913214990138067
+                  }
+                }
+              },
+              "sequential/native": {
+                "n_frames": 517,
+                "core": 0.10896560634401711,
+                "safety": 0.0064068221074773165,
+                "reference": 0.10736874335724005,
+                "consistency": 0.0019176215474423124,
+                "loss": 0.13296938584185236,
+                "weighted_mae": 0.2515929123419166,
+                "risk": {
+                  "drop": {
+                    "missed": 76,
+                    "high_risk": 473,
+                    "miss_rate": 0.160676532769556
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 76,
+                    "high_risk": 473,
+                    "miss_rate": 0.160676532769556
+                  }
+                }
+              },
+              "sequential/occlusion": {
+                "n_frames": 162,
+                "core": 0.10792849699889,
+                "safety": 0.010708068109517715,
+                "reference": 0.07662846735803652,
+                "consistency": 0.013953733057158748,
+                "loss": 0.1290950745668975,
+                "weighted_mae": 0.2882458859088796,
+                "risk": {
+                  "drop": {
+                    "missed": 42,
+                    "high_risk": 308,
+                    "miss_rate": 0.13636363636363635
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 42,
+                    "high_risk": 308,
+                    "miss_rate": 0.13636363636363635
+                  }
+                }
+              },
+              "sequential/depth_noise": {
+                "n_frames": 154,
+                "core": 0.1431670415461065,
+                "safety": 0.006535034558569291,
+                "reference": 0.12444377946620126,
+                "consistency": 0.012318680844854699,
+                "loss": 0.1721908612913443,
+                "weighted_mae": 0.333259863748711,
+                "risk": {
+                  "drop": {
+                    "missed": 33,
+                    "high_risk": 145,
+                    "miss_rate": 0.22758620689655173
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 33,
+                    "high_risk": 145,
+                    "miss_rate": 0.22758620689655173
+                  }
+                }
+              },
+              "sequential/occlusion_and_depth_noise": {
+                "n_frames": 148,
+                "core": 0.11695216047086728,
+                "safety": 0.008855345616585762,
+                "reference": 0.09339225028167208,
+                "consistency": 0.011584062017563328,
+                "loss": 0.1404675911180675,
+                "weighted_mae": 0.2903013193627467,
+                "risk": {
+                  "drop": {
+                    "missed": 32,
+                    "high_risk": 174,
+                    "miss_rate": 0.1839080459770115
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 32,
+                    "high_risk": 174,
+                    "miss_rate": 0.1839080459770115
+                  }
+                }
+              }
+            },
+            "observed_valid_fraction": {
+              "zero": null,
+              "0_to_0.5": {
+                "n_frames": 377,
+                "core": 0.1297265340942168,
+                "safety": 0.01002555036430203,
+                "reference": 0.09565946977478712,
+                "consistency": 0.007914823212030055,
+                "loss": 0.15355459378602412,
+                "weighted_mae": 0.3268616405026666,
+                "risk": {
+                  "drop": {
+                    "missed": 130,
+                    "high_risk": 638,
+                    "miss_rate": 0.20376175548589343
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 130,
+                    "high_risk": 638,
+                    "miss_rate": 0.20376175548589343
+                  }
+                }
+              },
+              "0.5_to_0.75": {
+                "n_frames": 3196,
+                "core": 0.07715301924230851,
+                "safety": 0.006320771808981271,
+                "reference": 0.05774496686116139,
+                "consistency": 0.014617280932390021,
+                "loss": 0.09310687510342416,
+                "weighted_mae": 0.2182159518146391,
+                "risk": {
+                  "drop": {
+                    "missed": 532,
+                    "high_risk": 3632,
+                    "miss_rate": 0.14647577092511013
+                  },
+                  "person": {
+                    "missed": 5,
+                    "high_risk": 5,
+                    "miss_rate": 1.0
+                  },
+                  "combined": {
+                    "missed": 537,
+                    "high_risk": 3637,
+                    "miss_rate": 0.14764916139675557
+                  }
+                }
+              },
+              "0.75_to_1": {
+                "n_frames": 1044,
+                "core": 0.06703680992479168,
+                "safety": 0.007083589018765731,
+                "reference": 0.06406853743247592,
+                "consistency": 0.006637236046500977,
+                "loss": 0.08332535893586286,
+                "weighted_mae": 0.18253693008934543,
+                "risk": {
+                  "drop": {
+                    "missed": 139,
+                    "high_risk": 358,
+                    "miss_rate": 0.388268156424581
+                  },
+                  "person": {
+                    "missed": 45,
+                    "high_risk": 143,
+                    "miss_rate": 0.3146853146853147
+                  },
+                  "combined": {
+                    "missed": 184,
+                    "high_risk": 501,
+                    "miss_rate": 0.36726546906187624
+                  }
+                }
+              }
+            }
+          }
+        },
+        "previous_candidate": {
+          "overall": {
+            "n_frames": 4617,
+            "core": 0.057407517931672064,
+            "safety": 0.004589092651135624,
+            "reference": 0.048691901738768466,
+            "consistency": 0.003930106424332134,
+            "loss": 0.06934159677450855,
+            "weighted_mae": 0.17512346883638258,
+            "risk": {
+              "drop": {
+                "missed": 478,
+                "high_risk": 4628,
+                "miss_rate": 0.10328435609334485
+              },
+              "person": {
+                "missed": 30,
+                "high_risk": 148,
+                "miss_rate": 0.20270270270270271
+              },
+              "combined": {
+                "missed": 508,
+                "high_risk": 4776,
+                "miss_rate": 0.10636515912897822
+              }
+            }
+          },
+          "by_group": {
+            "case_id": {
+              "indoor": {
+                "n_frames": 640,
+                "core": 0.023009123683823417,
+                "safety": 0.0,
+                "reference": 0.012842733670890994,
+                "consistency": 0.004056423722021196,
+                "loss": 0.026186134148201746,
+                "weighted_mae": 0.09026500703912461,
+                "risk": {
+                  "drop": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  }
+                }
+              },
+              "threshold": {
+                "n_frames": 592,
+                "core": 0.1211817206826094,
+                "safety": 0.0002209138403695961,
+                "reference": 0.11906336387575131,
+                "consistency": 0.006472172346956007,
+                "loss": 0.14604253965434683,
+                "weighted_mae": 0.28390996745391117,
+                "risk": {
+                  "drop": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  }
+                }
+              },
+              "sidewalk": {
+                "n_frames": 631,
+                "core": 0.05973959235856738,
+                "safety": 0.010194837846015612,
+                "reference": 0.05703211249354688,
+                "consistency": 0.004783182662191017,
+                "loss": 0.07543168540628149,
+                "weighted_mae": 0.17421713923052448,
+                "risk": {
+                  "drop": {
+                    "missed": 82,
+                    "high_risk": 957,
+                    "miss_rate": 0.08568443051201671
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 82,
+                    "high_risk": 957,
+                    "miss_rate": 0.08568443051201671
+                  }
+                }
+              },
+              "ramp": {
+                "n_frames": 563,
+                "core": 0.09913443531740752,
+                "safety": 0.007144533121352004,
+                "reference": 0.08629970891557495,
+                "consistency": 0.004408007730161357,
+                "loss": 0.11955616455363874,
+                "weighted_mae": 0.2641125251977418,
+                "risk": {
+                  "drop": {
+                    "missed": 140,
+                    "high_risk": 751,
+                    "miss_rate": 0.18641810918774968
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 140,
+                    "high_risk": 751,
+                    "miss_rate": 0.18641810918774968
+                  }
+                }
+              },
+              "curb": {
+                "n_frames": 571,
+                "core": 0.07216465560557898,
+                "safety": 0.007930800866250816,
+                "reference": 0.056213019349475285,
+                "consistency": 0.003094093578101939,
+                "loss": 0.0866471540420145,
+                "weighted_mae": 0.2135597088434546,
+                "risk": {
+                  "drop": {
+                    "missed": 154,
+                    "high_risk": 708,
+                    "miss_rate": 0.2175141242937853
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 154,
+                    "high_risk": 708,
+                    "miss_rate": 0.2175141242937853
+                  }
+                }
+              },
+              "pedestrian": {
+                "n_frames": 640,
+                "core": 0.02146663457347131,
+                "safety": 0.0025436605484683295,
+                "reference": 0.015323186014597923,
+                "consistency": 0.003067290208199591,
+                "loss": 0.02588164658113783,
+                "weighted_mae": 0.0930845302194939,
+                "risk": {
+                  "drop": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "person": {
+                    "missed": 30,
+                    "high_risk": 148,
+                    "miss_rate": 0.20270270270270271
+                  },
+                  "combined": {
+                    "missed": 30,
+                    "high_risk": 148,
+                    "miss_rate": 0.20270270270270271
+                  }
+                }
+              },
+              "edge": {
+                "n_frames": 425,
+                "core": 0.02928347593430183,
+                "safety": 0.004051854291534282,
+                "reference": 0.02066271801225786,
+                "consistency": 0.002491794338403612,
+                "loss": 0.03520793786388822,
+                "weighted_mae": 0.14970161309137064,
+                "risk": {
+                  "drop": {
+                    "missed": 21,
+                    "high_risk": 1638,
+                    "miss_rate": 0.01282051282051282
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 21,
+                    "high_risk": 1638,
+                    "miss_rate": 0.01282051282051282
+                  }
+                }
+              },
+              "depth_loss": {
+                "n_frames": 555,
+                "core": 0.03186771329177695,
+                "safety": 0.004906805097452848,
+                "reference": 0.019541481095638864,
+                "consistency": 0.0025747059055154686,
+                "loss": 0.037879597262252825,
+                "weighted_mae": 0.14222433366686912,
+                "risk": {
+                  "drop": {
+                    "missed": 81,
+                    "high_risk": 574,
+                    "miss_rate": 0.14111498257839722
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 81,
+                    "high_risk": 574,
+                    "miss_rate": 0.14111498257839722
+                  }
+                }
+              }
+            },
+            "variant": {
+              "basic": {
+                "n_frames": 1686,
+                "core": 0.021754934697155164,
+                "safety": 0.0014905870055510154,
+                "reference": 0.013477672738284312,
+                "consistency": 0.0033153158144410303,
+                "loss": 0.025469472121493864,
+                "weighted_mae": 0.10304098533994539,
+                "risk": {
+                  "drop": {
+                    "missed": 34,
+                    "high_risk": 1238,
+                    "miss_rate": 0.027463651050080775
+                  },
+                  "person": {
+                    "missed": 2,
+                    "high_risk": 110,
+                    "miss_rate": 0.01818181818181818
+                  },
+                  "combined": {
+                    "missed": 36,
+                    "high_risk": 1348,
+                    "miss_rate": 0.026706231454005934
+                  }
+                }
+              },
+              "challenging": {
+                "n_frames": 1950,
+                "core": 0.0632838223685618,
+                "safety": 0.00682515628413478,
+                "reference": 0.053663868628825113,
+                "consistency": 0.004581332412195375,
+                "loss": 0.07709260075741137,
+                "weighted_mae": 0.19502098057323541,
+                "risk": {
+                  "drop": {
+                    "missed": 349,
+                    "high_risk": 2290,
+                    "miss_rate": 0.15240174672489082
+                  },
+                  "person": {
+                    "missed": 28,
+                    "high_risk": 38,
+                    "miss_rate": 0.7368421052631579
+                  },
+                  "combined": {
+                    "missed": 377,
+                    "high_risk": 2328,
+                    "miss_rate": 0.16194158075601375
+                  }
+                }
+              },
+              "sequential": {
+                "n_frames": 981,
+                "core": 0.10700126072622919,
+                "safety": 0.0054695783128148245,
+                "reference": 0.09932987794590997,
+                "consistency": 0.003692233123560555,
+                "loss": 0.12933542388798688,
+                "weighted_mae": 0.2594567198946191,
+                "risk": {
+                  "drop": {
+                    "missed": 95,
+                    "high_risk": 1100,
+                    "miss_rate": 0.08636363636363636
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 95,
+                    "high_risk": 1100,
+                    "miss_rate": 0.08636363636363636
+                  }
+                }
+              }
+            },
+            "aug_kind": {
+              "native": {
+                "n_frames": 2330,
+                "core": 0.052272658724450985,
+                "safety": 0.003485911420488727,
+                "reference": 0.05114586729884334,
+                "consistency": 0.0011184921884104298,
+                "loss": 0.06388967511382268,
+                "weighted_mae": 0.15900751075471548,
+                "risk": {
+                  "drop": {
+                    "missed": 165,
+                    "high_risk": 2153,
+                    "miss_rate": 0.07663725034835114
+                  },
+                  "person": {
+                    "missed": 25,
+                    "high_risk": 113,
+                    "miss_rate": 0.22123893805309736
+                  },
+                  "combined": {
+                    "missed": 190,
+                    "high_risk": 2266,
+                    "miss_rate": 0.08384819064430715
+                  }
+                }
+              },
+              "occlusion": {
+                "n_frames": 687,
+                "core": 0.05752191217622132,
+                "safety": 0.00645670341341869,
+                "reference": 0.036571014504768296,
+                "consistency": 0.0060942519791516376,
+                "loss": 0.06801009906358946,
+                "weighted_mae": 0.1835999893799988,
+                "risk": {
+                  "drop": {
+                    "missed": 119,
+                    "high_risk": 814,
+                    "miss_rate": 0.14619164619164618
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 119,
+                    "high_risk": 814,
+                    "miss_rate": 0.14619164619164618
+                  }
+                }
+              },
+              "depth_noise": {
+                "n_frames": 828,
+                "core": 0.0704096714947159,
+                "safety": 0.005971729682801568,
+                "reference": 0.05878391382731389,
+                "consistency": 0.0066458987864181475,
+                "loss": 0.08525344445886134,
+                "weighted_mae": 0.19681987093631087,
+                "risk": {
+                  "drop": {
+                    "missed": 129,
+                    "high_risk": 855,
+                    "miss_rate": 0.15087719298245614
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 30,
+                    "miss_rate": 0.0
+                  },
+                  "combined": {
+                    "missed": 129,
+                    "high_risk": 885,
+                    "miss_rate": 0.14576271186440679
+                  }
+                }
+              },
+              "occlusion_and_depth_noise": {
+                "n_frames": 772,
+                "core": 0.05885810077703411,
+                "safety": 0.004773730230798063,
+                "reference": 0.041247761538597556,
+                "consistency": 0.007577278830717306,
+                "loss": 0.06991505080838857,
+                "weighted_mae": 0.1929501421240501,
+                "risk": {
+                  "drop": {
+                    "missed": 65,
+                    "high_risk": 806,
+                    "miss_rate": 0.08064516129032258
+                  },
+                  "person": {
+                    "missed": 5,
+                    "high_risk": 5,
+                    "miss_rate": 1.0
+                  },
+                  "combined": {
+                    "missed": 70,
+                    "high_risk": 811,
+                    "miss_rate": 0.08631319358816276
+                  }
+                }
+              }
+            },
+            "variant_by_augmentation": {
+              "basic/native": {
+                "n_frames": 787,
+                "core": 0.016044100328574753,
+                "safety": 0.0010654688524630836,
+                "reference": 0.014567640436155866,
+                "consistency": 0.0005715074804732648,
+                "loss": 0.019416268611880932,
+                "weighted_mae": 0.0844813553247189,
+                "risk": {
+                  "drop": {
+                    "missed": 15,
+                    "high_risk": 613,
+                    "miss_rate": 0.024469820554649267
+                  },
+                  "person": {
+                    "missed": 2,
+                    "high_risk": 80,
+                    "miss_rate": 0.025
+                  },
+                  "combined": {
+                    "missed": 17,
+                    "high_risk": 693,
+                    "miss_rate": 0.024531024531024532
+                  }
+                }
+              },
+              "basic/occlusion": {
+                "n_frames": 252,
+                "core": 0.013796674241362664,
+                "safety": 0.0009697701112917644,
+                "reference": 0.007792513376718113,
+                "consistency": 0.0027783625352678803,
+                "loss": 0.01611135075596856,
+                "weighted_mae": 0.09040839296011698,
+                "risk": {
+                  "drop": {
+                    "missed": 6,
+                    "high_risk": 214,
+                    "miss_rate": 0.028037383177570093
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 6,
+                    "high_risk": 214,
+                    "miss_rate": 0.028037383177570093
+                  }
+                }
+              },
+              "basic/depth_noise": {
+                "n_frames": 340,
+                "core": 0.026279031494135886,
+                "safety": 0.0019124569759349148,
+                "reference": 0.009562981963244965,
+                "consistency": 0.008576272932516397,
+                "loss": 0.030147428945158882,
+                "weighted_mae": 0.11375338943017756,
+                "risk": {
+                  "drop": {
+                    "missed": 3,
+                    "high_risk": 281,
+                    "miss_rate": 0.010676156583629894
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 30,
+                    "miss_rate": 0.0
+                  },
+                  "combined": {
+                    "missed": 3,
+                    "high_risk": 311,
+                    "miss_rate": 0.00964630225080386
+                  }
+                }
+              },
+              "basic/occlusion_and_depth_noise": {
+                "n_frames": 307,
+                "core": 0.037916874019497344,
+                "safety": 0.0025406783863425714,
+                "reference": 0.019685654641877624,
+                "consistency": 0.004963406905772108,
+                "loss": 0.043487753639837985,
+                "weighted_mae": 0.14912445345402056,
+                "risk": {
+                  "drop": {
+                    "missed": 10,
+                    "high_risk": 130,
+                    "miss_rate": 0.07692307692307693
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 10,
+                    "high_risk": 130,
+                    "miss_rate": 0.07692307692307693
+                  }
+                }
+              },
+              "challenging/native": {
+                "n_frames": 1026,
+                "core": 0.05391112210658618,
+                "safety": 0.004752636300021969,
+                "reference": 0.05281504142648095,
+                "consistency": 0.001489764634216161,
+                "loss": 0.06636101787466897,
+                "weighted_mae": 0.1736978085677105,
+                "risk": {
+                  "drop": {
+                    "missed": 116,
+                    "high_risk": 1067,
+                    "miss_rate": 0.10871602624179943
+                  },
+                  "person": {
+                    "missed": 23,
+                    "high_risk": 33,
+                    "miss_rate": 0.696969696969697
+                  },
+                  "combined": {
+                    "missed": 139,
+                    "high_risk": 1100,
+                    "miss_rate": 0.12636363636363637
+                  }
+                }
+              },
+              "challenging/occlusion": {
+                "n_frames": 273,
+                "core": 0.07153389677993831,
+                "safety": 0.009212515932318761,
+                "reference": 0.03920266269881559,
+                "consistency": 0.008750705775771129,
+                "loss": 0.08391141578138912,
+                "weighted_mae": 0.22137648958521775,
+                "risk": {
+                  "drop": {
+                    "missed": 80,
+                    "high_risk": 292,
+                    "miss_rate": 0.273972602739726
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 80,
+                    "high_risk": 292,
+                    "miss_rate": 0.273972602739726
+                  }
+                }
+              },
+              "challenging/depth_noise": {
+                "n_frames": 334,
+                "core": 0.08508340653149177,
+                "safety": 0.010836633460833082,
+                "reference": 0.08029457920659291,
+                "consistency": 0.005458238657674243,
+                "loss": 0.1057538797418046,
+                "weighted_mae": 0.22524248872197675,
+                "risk": {
+                  "drop": {
+                    "missed": 109,
+                    "high_risk": 429,
+                    "miss_rate": 0.2540792540792541
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 109,
+                    "high_risk": 429,
+                    "miss_rate": 0.2540792540792541
+                  }
+                }
+              },
+              "challenging/occlusion_and_depth_noise": {
+                "n_frames": 317,
+                "core": 0.0635458382804311,
+                "safety": 0.007250465251731897,
+                "reference": 0.04080629322038117,
+                "consistency": 0.010072887383679762,
+                "loss": 0.07575569336107206,
+                "weighted_mae": 0.209495860054995,
+                "risk": {
+                  "drop": {
+                    "missed": 44,
+                    "high_risk": 502,
+                    "miss_rate": 0.08764940239043825
+                  },
+                  "person": {
+                    "missed": 5,
+                    "high_risk": 5,
+                    "miss_rate": 1.0
+                  },
+                  "combined": {
+                    "missed": 49,
+                    "high_risk": 507,
+                    "miss_rate": 0.09664694280078895
+                  }
+                }
+              },
+              "sequential/native": {
+                "n_frames": 517,
+                "core": 0.10416978063447783,
+                "safety": 0.004656566303728716,
+                "reference": 0.10351432355799005,
+                "consistency": 0.001214336358139383,
+                "loss": 0.12668459434863866,
+                "weighted_mae": 0.24330120276104897,
+                "risk": {
+                  "drop": {
+                    "missed": 34,
+                    "high_risk": 473,
+                    "miss_rate": 0.07188160676532769
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 34,
+                    "high_risk": 473,
+                    "miss_rate": 0.07188160676532769
+                  }
+                }
+              },
+              "sequential/occlusion": {
+                "n_frames": 162,
+                "core": 0.10192616009455244,
+                "safety": 0.010347878564506752,
+                "reference": 0.07690275726584074,
+                "consistency": 0.006775685642000931,
+                "loss": 0.12194482196211516,
+                "weighted_mae": 0.26490429642805713,
+                "risk": {
+                  "drop": {
+                    "missed": 33,
+                    "high_risk": 308,
+                    "miss_rate": 0.10714285714285714
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 33,
+                    "high_risk": 308,
+                    "miss_rate": 0.10714285714285714
+                  }
+                }
+              },
+              "sequential/depth_noise": {
+                "n_frames": 154,
+                "core": 0.13601610070195005,
+                "safety": 0.004382605387166093,
+                "reference": 0.12080050212019856,
+                "consistency": 0.004959868093736715,
+                "loss": 0.16245409309623654,
+                "weighted_mae": 0.3185695421809403,
+                "risk": {
+                  "drop": {
+                    "missed": 17,
+                    "high_risk": 145,
+                    "miss_rate": 0.11724137931034483
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 17,
+                    "high_risk": 145,
+                    "miss_rate": 0.11724137931034483
+                  }
+                }
+              },
+              "sequential/occlusion_and_depth_noise": {
+                "n_frames": 148,
+                "core": 0.09225636987154044,
+                "safety": 0.004100905329526516,
+                "reference": 0.08692014176945982,
+                "consistency": 0.007653973220373233,
+                "loss": 0.11222381122422882,
+                "weighted_mae": 0.2484196950807362,
+                "risk": {
+                  "drop": {
+                    "missed": 11,
+                    "high_risk": 174,
+                    "miss_rate": 0.06321839080459771
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 11,
+                    "high_risk": 174,
+                    "miss_rate": 0.06321839080459771
+                  }
+                }
+              }
+            },
+            "observed_valid_fraction": {
+              "zero": null,
+              "0_to_0.5": {
+                "n_frames": 377,
+                "core": 0.1177886702035077,
+                "safety": 0.005638468000173049,
+                "reference": 0.089967927147047,
+                "consistency": 0.004572507449460391,
+                "loss": 0.13844159486350313,
+                "weighted_mae": 0.29594419785930876,
+                "risk": {
+                  "drop": {
+                    "missed": 59,
+                    "high_risk": 638,
+                    "miss_rate": 0.09247648902821316
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 59,
+                    "high_risk": 638,
+                    "miss_rate": 0.09247648902821316
+                  }
+                }
+              },
+              "0.5_to_0.75": {
+                "n_frames": 3196,
+                "core": 0.050883740406213025,
+                "safety": 0.004210154615350205,
+                "reference": 0.04245677744851781,
+                "consistency": 0.003977096534776916,
+                "loss": 0.06144521468376296,
+                "weighted_mae": 0.1652556005343725,
+                "risk": {
+                  "drop": {
+                    "missed": 319,
+                    "high_risk": 3632,
+                    "miss_rate": 0.08783039647577093
+                  },
+                  "person": {
+                    "missed": 5,
+                    "high_risk": 5,
+                    "miss_rate": 1.0
+                  },
+                  "combined": {
+                    "missed": 324,
+                    "high_risk": 3637,
+                    "miss_rate": 0.08908441022821006
+                  }
+                }
+              },
+              "0.75_to_1": {
+                "n_frames": 1044,
+                "core": 0.0555744705800294,
+                "safety": 0.005370195578130921,
+                "reference": 0.05287427305363447,
+                "consistency": 0.0035542773252374275,
+                "loss": 0.06856203535925177,
+                "weighted_mae": 0.16170229283214985,
+                "risk": {
+                  "drop": {
+                    "missed": 100,
+                    "high_risk": 358,
+                    "miss_rate": 0.27932960893854747
+                  },
+                  "person": {
+                    "missed": 25,
+                    "high_risk": 143,
+                    "miss_rate": 0.17482517482517482
+                  },
+                  "combined": {
+                    "missed": 125,
+                    "high_risk": 501,
+                    "miss_rate": 0.249500998003992
+                  }
+                }
+              }
+            }
+          }
+        },
+        "candidate": {
+          "overall": {
+            "n_frames": 4617,
+            "core": 0.022519909527968417,
+            "safety": 0.0011559670438015843,
+            "reference": 0.017636825620052508,
+            "consistency": 0.001282795249980977,
+            "loss": 0.02664428248517309,
+            "weighted_mae": 0.11420797090150395,
+            "risk": {
+              "drop": {
+                "missed": 39,
+                "high_risk": 4628,
+                "miss_rate": 0.008426966292134831
+              },
+              "person": {
+                "missed": 12,
+                "high_risk": 148,
+                "miss_rate": 0.08108108108108109
+              },
+              "combined": {
+                "missed": 51,
+                "high_risk": 4776,
+                "miss_rate": 0.010678391959798994
+              }
+            }
+          },
+          "by_group": {
+            "case_id": {
+              "indoor": {
+                "n_frames": 640,
+                "core": 0.011115779855526853,
+                "safety": 0.0,
+                "reference": 0.008092407371805166,
+                "consistency": 0.0007687670160424265,
+                "loss": 0.012849576365078974,
+                "weighted_mae": 0.06576207933831028,
+                "risk": {
+                  "drop": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  }
+                }
+              },
+              "threshold": {
+                "n_frames": 592,
+                "core": 0.03767597788916917,
+                "safety": 0.00011896830849747089,
+                "reference": 0.034311022823547664,
+                "consistency": 0.0009904823775463319,
+                "loss": 0.04472839394952029,
+                "weighted_mae": 0.15452164025014467,
+                "risk": {
+                  "drop": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  }
+                }
+              },
+              "sidewalk": {
+                "n_frames": 631,
+                "core": 0.03725149187151632,
+                "safety": 0.003930120890635666,
+                "reference": 0.03456254441885347,
+                "consistency": 0.0016124290877543251,
+                "loss": 0.04578140770166702,
+                "weighted_mae": 0.13839743071178154,
+                "risk": {
+                  "drop": {
+                    "missed": 22,
+                    "high_risk": 957,
+                    "miss_rate": 0.022988505747126436
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 22,
+                    "high_risk": 957,
+                    "miss_rate": 0.022988505747126436
+                  }
+                }
+              },
+              "ramp": {
+                "n_frames": 563,
+                "core": 0.03347763344577264,
+                "safety": 0.0010368558339561912,
+                "reference": 0.021715877491229777,
+                "consistency": 0.0023321549343535606,
+                "loss": 0.038533531672356,
+                "weighted_mae": 0.1612377369405824,
+                "risk": {
+                  "drop": {
+                    "missed": 5,
+                    "high_risk": 751,
+                    "miss_rate": 0.006657789613848202
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 5,
+                    "high_risk": 751,
+                    "miss_rate": 0.006657789613848202
+                  }
+                }
+              },
+              "curb": {
+                "n_frames": 571,
+                "core": 0.024404797360407852,
+                "safety": 0.0005284443145982452,
+                "reference": 0.016293161756121725,
+                "consistency": 0.001912415069776713,
+                "loss": 0.028135247629473472,
+                "weighted_mae": 0.1266048628308414,
+                "risk": {
+                  "drop": {
+                    "missed": 1,
+                    "high_risk": 708,
+                    "miss_rate": 0.0014124293785310734
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 1,
+                    "high_risk": 708,
+                    "miss_rate": 0.0014124293785310734
+                  }
+                }
+              },
+              "pedestrian": {
+                "n_frames": 640,
+                "core": 0.010667796948246178,
+                "safety": 0.0010781512453201358,
+                "reference": 0.008850493348927558,
+                "consistency": 0.0006995579100022242,
+                "loss": 0.012920182232710431,
+                "weighted_mae": 0.07467558973876294,
+                "risk": {
+                  "drop": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "person": {
+                    "missed": 12,
+                    "high_risk": 148,
+                    "miss_rate": 0.08108108108108109
+                  },
+                  "combined": {
+                    "missed": 12,
+                    "high_risk": 148,
+                    "miss_rate": 0.08108108108108109
+                  }
+                }
+              },
+              "edge": {
+                "n_frames": 425,
+                "core": 0.015007361312369433,
+                "safety": 0.0017196493530952201,
+                "reference": 0.008743123751791084,
+                "consistency": 0.0012290981162414027,
+                "loss": 0.017542228094740386,
+                "weighted_mae": 0.1185682241005056,
+                "risk": {
+                  "drop": {
+                    "missed": 2,
+                    "high_risk": 1638,
+                    "miss_rate": 0.001221001221001221
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 2,
+                    "high_risk": 1638,
+                    "miss_rate": 0.001221001221001221
+                  }
+                }
+              },
+              "depth_loss": {
+                "n_frames": 555,
+                "core": 0.009120517791676762,
+                "safety": 0.0008655946133099402,
+                "reference": 0.00580074667001378,
+                "consistency": 0.0008140008330216816,
+                "loss": 0.010705725379028098,
+                "weighted_mae": 0.08135637084508801,
+                "risk": {
+                  "drop": {
+                    "missed": 9,
+                    "high_risk": 574,
+                    "miss_rate": 0.0156794425087108
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 9,
+                    "high_risk": 574,
+                    "miss_rate": 0.0156794425087108
+                  }
+                }
+              }
+            },
+            "variant": {
+              "basic": {
+                "n_frames": 1686,
+                "core": 0.014925689985376975,
+                "safety": 0.00032570483879018993,
+                "reference": 0.010689951160993146,
+                "consistency": 0.0010987557514824664,
+                "loss": 0.017342490367721192,
+                "weighted_mae": 0.0875520324500218,
+                "risk": {
+                  "drop": {
+                    "missed": 7,
+                    "high_risk": 1238,
+                    "miss_rate": 0.005654281098546042
+                  },
+                  "person": {
+                    "missed": 1,
+                    "high_risk": 110,
+                    "miss_rate": 0.00909090909090909
+                  },
+                  "combined": {
+                    "missed": 8,
+                    "high_risk": 1348,
+                    "miss_rate": 0.005934718100890208
+                  }
+                }
+              },
+              "challenging": {
+                "n_frames": 1950,
+                "core": 0.022160527976811863,
+                "safety": 0.001670400515370077,
+                "reference": 0.01779656281311196,
+                "consistency": 0.0014602637823673183,
+                "loss": 0.026523520298561868,
+                "weighted_mae": 0.12072870927361341,
+                "risk": {
+                  "drop": {
+                    "missed": 25,
+                    "high_risk": 2290,
+                    "miss_rate": 0.010917030567685589
+                  },
+                  "person": {
+                    "missed": 11,
+                    "high_risk": 38,
+                    "miss_rate": 0.2894736842105263
+                  },
+                  "combined": {
+                    "missed": 36,
+                    "high_risk": 2328,
+                    "miss_rate": 0.015463917525773196
+                  }
+                }
+              },
+              "sequential": {
+                "n_frames": 981,
+                "core": 0.036286115617228804,
+                "safety": 0.001560326685076457,
+                "reference": 0.029258581798959897,
+                "consistency": 0.001246329354277739,
+                "loss": 0.04287089591424117,
+                "weighted_mae": 0.14705860535979695,
+                "risk": {
+                  "drop": {
+                    "missed": 7,
+                    "high_risk": 1100,
+                    "miss_rate": 0.006363636363636364
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 7,
+                    "high_risk": 1100,
+                    "miss_rate": 0.006363636363636364
+                  }
+                }
+              }
+            },
+            "aug_kind": {
+              "native": {
+                "n_frames": 2330,
+                "core": 0.01996112590791336,
+                "safety": 0.0009107515989882571,
+                "reference": 0.01880564293057194,
+                "consistency": 0.0003842805378095708,
+                "loss": 0.024098659732492436,
+                "weighted_mae": 0.10225011278983094,
+                "risk": {
+                  "drop": {
+                    "missed": 12,
+                    "high_risk": 2153,
+                    "miss_rate": 0.00557361820715281
+                  },
+                  "person": {
+                    "missed": 7,
+                    "high_risk": 113,
+                    "miss_rate": 0.061946902654867256
+                  },
+                  "combined": {
+                    "missed": 19,
+                    "high_risk": 2266,
+                    "miss_rate": 0.008384819064430714
+                  }
+                }
+              },
+              "occlusion": {
+                "n_frames": 687,
+                "core": 0.022249108231790823,
+                "safety": 0.0017315055123294596,
+                "reference": 0.01496564183561938,
+                "consistency": 0.0020496714491476573,
+                "loss": 0.02615571429572045,
+                "weighted_mae": 0.11795707198545835,
+                "risk": {
+                  "drop": {
+                    "missed": 9,
+                    "high_risk": 814,
+                    "miss_rate": 0.011056511056511056
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 9,
+                    "high_risk": 814,
+                    "miss_rate": 0.011056511056511056
+                  }
+                }
+              },
+              "depth_noise": {
+                "n_frames": 828,
+                "core": 0.020296325367354623,
+                "safety": 0.0010231072346690376,
+                "reference": 0.01607781359827799,
+                "consistency": 0.001342938032932386,
+                "loss": 0.02407141630224274,
+                "weighted_mae": 0.10980845974299355,
+                "risk": {
+                  "drop": {
+                    "missed": 13,
+                    "high_risk": 855,
+                    "miss_rate": 0.0152046783625731
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 30,
+                    "miss_rate": 0.0
+                  },
+                  "combined": {
+                    "missed": 13,
+                    "high_risk": 885,
+                    "miss_rate": 0.014689265536723164
+                  }
+                }
+              },
+              "occlusion_and_depth_noise": {
+                "n_frames": 772,
+                "core": 0.03286852871215302,
+                "safety": 0.0015263880029960796,
+                "reference": 0.018158355257908182,
+                "consistency": 0.003247687874654683,
+                "loss": 0.037521588909222595,
+                "weighted_mae": 0.15168073281182526,
+                "risk": {
+                  "drop": {
+                    "missed": 5,
+                    "high_risk": 806,
+                    "miss_rate": 0.00620347394540943
+                  },
+                  "person": {
+                    "missed": 5,
+                    "high_risk": 5,
+                    "miss_rate": 1.0
+                  },
+                  "combined": {
+                    "missed": 10,
+                    "high_risk": 811,
+                    "miss_rate": 0.012330456226880395
+                  }
+                }
+              }
+            },
+            "variant_by_augmentation": {
+              "basic/native": {
+                "n_frames": 787,
+                "core": 0.011558518330451205,
+                "safety": 0.00025479161087203447,
+                "reference": 0.011026370858378931,
+                "consistency": 0.0002491020244885405,
+                "loss": 0.013890334909569988,
+                "weighted_mae": 0.07455864560043646,
+                "risk": {
+                  "drop": {
+                    "missed": 2,
+                    "high_risk": 613,
+                    "miss_rate": 0.0032626427406199023
+                  },
+                  "person": {
+                    "missed": 1,
+                    "high_risk": 80,
+                    "miss_rate": 0.0125
+                  },
+                  "combined": {
+                    "missed": 3,
+                    "high_risk": 693,
+                    "miss_rate": 0.004329004329004329
+                  }
+                }
+              },
+              "basic/occlusion": {
+                "n_frames": 252,
+                "core": 0.009785344044859003,
+                "safety": 0.0002883764738742963,
+                "reference": 0.007635029946594307,
+                "consistency": 0.001125716428893001,
+                "loss": 0.01158213935444124,
+                "weighted_mae": 0.07724268062941966,
+                "risk": {
+                  "drop": {
+                    "missed": 2,
+                    "high_risk": 214,
+                    "miss_rate": 0.009345794392523364
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 2,
+                    "high_risk": 214,
+                    "miss_rate": 0.009345794392523364
+                  }
+                }
+              },
+              "basic/depth_noise": {
+                "n_frames": 340,
+                "core": 0.00978809817778015,
+                "safety": 0.0003711381927152251,
+                "reference": 0.00648695237661527,
+                "consistency": 0.0011096137124481816,
+                "loss": 0.011381829038145951,
+                "weighted_mae": 0.07501294157358215,
+                "risk": {
+                  "drop": {
+                    "missed": 3,
+                    "high_risk": 281,
+                    "miss_rate": 0.010676156583629894
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 30,
+                    "miss_rate": 0.0
+                  },
+                  "combined": {
+                    "missed": 3,
+                    "high_risk": 311,
+                    "miss_rate": 0.00964630225080386
+                  }
+                }
+              },
+              "basic/occlusion_and_depth_noise": {
+                "n_frames": 307,
+                "core": 0.03346677299521421,
+                "safety": 0.0004878159723272634,
+                "reference": 0.016989942792505753,
+                "consistency": 0.0032427026104675538,
+                "loss": 0.03752190291810271,
+                "weighted_mae": 0.1432101529953146,
+                "risk": {
+                  "drop": {
+                    "missed": 0,
+                    "high_risk": 130,
+                    "miss_rate": 0.0
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 0,
+                    "high_risk": 130,
+                    "miss_rate": 0.0
+                  }
+                }
+              },
+              "challenging/native": {
+                "n_frames": 1026,
+                "core": 0.019583190051997833,
+                "safety": 0.0013708206461211254,
+                "reference": 0.01844423660780639,
+                "consistency": 0.000455175458220423,
+                "loss": 0.02382010097251084,
+                "weighted_mae": 0.10906867813101115,
+                "risk": {
+                  "drop": {
+                    "missed": 8,
+                    "high_risk": 1067,
+                    "miss_rate": 0.007497656982193065
+                  },
+                  "person": {
+                    "missed": 6,
+                    "high_risk": 33,
+                    "miss_rate": 0.18181818181818182
+                  },
+                  "combined": {
+                    "missed": 14,
+                    "high_risk": 1100,
+                    "miss_rate": 0.012727272727272728
+                  }
+                }
+              },
+              "challenging/occlusion": {
+                "n_frames": 273,
+                "core": 0.022917133453323406,
+                "safety": 0.0016495029073273998,
+                "reference": 0.01046373764056825,
+                "consistency": 0.0032922252440841524,
+                "loss": 0.026081040679202534,
+                "weighted_mae": 0.1287889381625004,
+                "risk": {
+                  "drop": {
+                    "missed": 2,
+                    "high_risk": 292,
+                    "miss_rate": 0.00684931506849315
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 2,
+                    "high_risk": 292,
+                    "miss_rate": 0.00684931506849315
+                  }
+                }
+              },
+              "challenging/depth_noise": {
+                "n_frames": 334,
+                "core": 0.023285861461772583,
+                "safety": 0.0017548559082796828,
+                "reference": 0.021860583217411644,
+                "consistency": 0.0014174505407402807,
+                "loss": 0.028484795235577013,
+                "weighted_mae": 0.1198031566563079,
+                "risk": {
+                  "drop": {
+                    "missed": 10,
+                    "high_risk": 429,
+                    "miss_rate": 0.023310023310023312
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 10,
+                    "high_risk": 429,
+                    "miss_rate": 0.023310023310023312
+                  }
+                }
+              },
+              "challenging/occlusion_and_depth_noise": {
+                "n_frames": 317,
+                "core": 0.028665051736416477,
+                "safety": 0.0025690310882825903,
+                "reference": 0.017733361373717196,
+                "consistency": 0.0031807519976021752,
+                "loss": 0.033587997698089934,
+                "weighted_mae": 0.15250121413110182,
+                "risk": {
+                  "drop": {
+                    "missed": 5,
+                    "high_risk": 502,
+                    "miss_rate": 0.0099601593625498
+                  },
+                  "person": {
+                    "missed": 5,
+                    "high_risk": 5,
+                    "miss_rate": 1.0
+                  },
+                  "combined": {
+                    "missed": 10,
+                    "high_risk": 507,
+                    "miss_rate": 0.01972386587771203
+                  }
+                }
+              },
+              "sequential/native": {
+                "n_frames": 517,
+                "core": 0.03350196604646663,
+                "safety": 0.0009962635299150357,
+                "reference": 0.031364811224524274,
+                "consistency": 0.00044936235916762953,
+                "loss": 0.04019102515489299,
+                "weighted_mae": 0.130871653675716,
+                "risk": {
+                  "drop": {
+                    "missed": 2,
+                    "high_risk": 473,
+                    "miss_rate": 0.004228329809725159
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 2,
+                    "high_risk": 473,
+                    "miss_rate": 0.004228329809725159
+                  }
+                }
+              },
+              "sequential/occlusion": {
+                "n_frames": 162,
+                "core": 0.04051143964925022,
+                "safety": 0.004114562480578,
+                "reference": 0.03395535813983714,
+                "consistency": 0.0013930015669656212,
+                "loss": 0.04895155863221275,
+                "weighted_mae": 0.1630368692409477,
+                "risk": {
+                  "drop": {
+                    "missed": 5,
+                    "high_risk": 308,
+                    "miss_rate": 0.016233766233766232
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 5,
+                    "high_risk": 308,
+                    "miss_rate": 0.016233766233766232
+                  }
+                }
+              },
+              "sequential/depth_noise": {
+                "n_frames": 154,
+                "core": 0.03701250841228787,
+                "safety": 0.0008754800741387823,
+                "reference": 0.024710591277334378,
+                "consistency": 0.0016964646001842874,
+                "loss": 0.04251551439353664,
+                "weighted_mae": 0.16495292343489534,
+                "risk": {
+                  "drop": {
+                    "missed": 0,
+                    "high_risk": 145,
+                    "miss_rate": 0.0
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 0,
+                    "high_risk": 145,
+                    "miss_rate": 0.0
+                  }
+                }
+              },
+              "sequential/occlusion_and_depth_noise": {
+                "n_frames": 148,
+                "core": 0.040630969295995564,
+                "safety": 0.0014474944582629887,
+                "reference": 0.021492312610388507,
+                "consistency": 0.0034013983417566663,
+                "loss": 0.045946264674106764,
+                "weighted_mae": 0.1674940802811368,
+                "risk": {
+                  "drop": {
+                    "missed": 0,
+                    "high_risk": 174,
+                    "miss_rate": 0.0
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 0,
+                    "high_risk": 174,
+                    "miss_rate": 0.0
+                  }
+                }
+              }
+            },
+            "observed_valid_fraction": {
+              "zero": null,
+              "0_to_0.5": {
+                "n_frames": 377,
+                "core": 0.0522063294399668,
+                "safety": 0.0015333867956697264,
+                "reference": 0.03082236348369112,
+                "consistency": 0.0028871550960539436,
+                "loss": 0.05934056092735469,
+                "weighted_mae": 0.208009604423922,
+                "risk": {
+                  "drop": {
+                    "missed": 8,
+                    "high_risk": 638,
+                    "miss_rate": 0.012539184952978056
+                  },
+                  "person": {
+                    "missed": 0,
+                    "high_risk": 0,
+                    "miss_rate": null
+                  },
+                  "combined": {
+                    "missed": 8,
+                    "high_risk": 638,
+                    "miss_rate": 0.012539184952978056
+                  }
+                }
+              },
+              "0.5_to_0.75": {
+                "n_frames": 3196,
+                "core": 0.020140349940387447,
+                "safety": 0.0010108585620605694,
+                "reference": 0.01577676887858472,
+                "consistency": 0.0014190375905340318,
+                "loss": 0.023862359943887534,
+                "weighted_mae": 0.10844364708484161,
+                "risk": {
+                  "drop": {
+                    "missed": 17,
+                    "high_risk": 3632,
+                    "miss_rate": 0.004680616740088106
+                  },
+                  "person": {
+                    "missed": 5,
+                    "high_risk": 5,
+                    "miss_rate": 1.0
+                  },
+                  "combined": {
+                    "missed": 22,
+                    "high_risk": 3637,
+                    "miss_rate": 0.006048941435248831
+                  }
+                }
+              },
+              "0.75_to_1": {
+                "n_frames": 1044,
+                "core": 0.01908436559605786,
+                "safety": 0.0014638975621828045,
+                "reference": 0.01856957808282961,
+                "consistency": 0.0002863640408075372,
+                "loss": 0.02335359998445104,
+                "weighted_mae": 0.09798149875600705,
+                "risk": {
+                  "drop": {
+                    "missed": 14,
+                    "high_risk": 358,
+                    "miss_rate": 0.03910614525139665
+                  },
+                  "person": {
+                    "missed": 7,
+                    "high_risk": 143,
+                    "miss_rate": 0.04895104895104895
+                  },
+                  "combined": {
+                    "missed": 21,
+                    "high_risk": 501,
+                    "miss_rate": 0.041916167664670656
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "equal_domain_loss": {
+    "published": 0.13687164486821102,
+    "previous_candidate": 0.11873714096753916,
+    "candidate": 0.07395475840639529
+  }
+}

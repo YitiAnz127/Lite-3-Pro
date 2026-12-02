@@ -1,0 +1,21 @@
+{
+  "gpu": {
+    "physical_index": 1,
+    "uuid": null,
+    "name": "NVIDIA L20",
+    "free_mib": 6347,
+    "utilization": 0
+  },
+  "pid": null,
+  "seed": 193,
+  "train_frames": 42123,
+  "val_frames": 7519,
+  "epochs": 50,
+  "batch": 256,
+  "heads": [
+    "free",
+    "lift",
+    "drop",
+    "person"
+  ]
+}

@@ -1,0 +1,7 @@
+numpy>=1.26,<3
+mujoco==3.3.7
+onnxruntime>=1.20,<2
+Pillow>=10
+imageio-ffmpeg>=0.6
+# Dataset generation and replay use the packages above.
+# For training/export, also install torch (CUDA build) and onnx==1.17.0.

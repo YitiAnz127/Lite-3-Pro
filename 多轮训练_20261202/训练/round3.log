@@ -1,0 +1,17 @@
+Physical index, UUID, model, free MiB, utilization %
+0, [redacted], NVIDIA L20, 2267, 0
+1, [redacted], NVIDIA L20, 4078, 100
+2, [redacted], NVIDIA L20, 1454, 100
+3, [redacted], NVIDIA L20, 8218, 100
+4, [redacted], NVIDIA L20, 31489, 0
+5, [redacted], NVIDIA L20, 3670, 0
+6, [redacted], NVIDIA L20, 5465, 100
+7, [redacted], NVIDIA L20, 3794, 100
+
+Stage 3 training on physical GPU 4 | [109824, 31745, 42123, 10645] frames
+0 0.0 0.06702126336097555
+4 0.054735586047172546 0.06677855879543693
+8 0.054545171558856964 0.06663072168266149
+12 0.05418684706091881 0.0666145837376424
+16 0.05408105626702309 0.06638678265474265
+Completed stage 3, epoch 18, physical card 4

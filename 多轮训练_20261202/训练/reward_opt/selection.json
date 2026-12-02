@@ -1,0 +1,42 @@
+{
+  "method": "bounded diagonal CEM",
+  "settings": {
+    "person_threshold": 0.380828,
+    "lift_factor": 1.063199,
+    "traversal_speed": 0.324523,
+    "cruise_speed": 0.372685
+  },
+  "variant": "stable",
+  "stability": 1.0,
+  "model_sha256": "80c8620ef5aa7995b1324c033cf0f971ec5d3ffb6a38bd12f34e9530ec7e8bfc",
+  "generations": 5,
+  "stopped": "verified_plateau",
+  "converged": true,
+  "final_monitor": {
+    "episodes": 12,
+    "unsafe": 0,
+    "passed": 12,
+    "mean_reward": 9.056856567627806,
+    "std_episode_reward": 0.589414918001866
+  },
+  "physical_retest": {
+    "episodes": 12,
+    "unsafe": 0,
+    "passed": 12,
+    "mean_reward": 9.056856567627806,
+    "std_episode_reward": 0.589414918001866
+  },
+  "historical_best_monitor_reward": 9.087820598699508,
+  "last4_distinct_selected": 1,
+  "plateau": {
+    "reached": true,
+    "generations": 5,
+    "last4_measured_range": 0.0,
+    "last4_counts_identical": true,
+    "last3_best_reward_improvements": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

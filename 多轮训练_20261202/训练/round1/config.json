@@ -1,0 +1,31 @@
+{
+  "stage": 1,
+  "seed": 12021,
+  "gpu": {
+    "physical_index": 4,
+    "uuid": null,
+    "name": "NVIDIA L20",
+    "free_mib": 31489,
+    "utilization": 0
+  },
+  "lr": 0.00028,
+  "min_lr": 7e-05,
+  "max_epochs": 28,
+  "batch": [
+    342,
+    218,
+    56,
+    24
+  ],
+  "counts": [
+    109824,
+    31745,
+    42123,
+    10645
+  ],
+  "updates_per_epoch": 322,
+  "init": "../terrain_tune_20261201/fit01/best.pt",
+  "optimizer": "AdamW",
+  "grad_clip": 1.0,
+  "weight_decay": 0.0001
+}
