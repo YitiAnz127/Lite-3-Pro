@@ -1,0 +1,81 @@
+{
+  "generations": 6,
+  "converged": true,
+  "chosen": {
+    "weight": 0.58,
+    "margin": 0.035,
+    "alpha": 0.5
+  },
+  "config": {
+    "settings": {
+      "person_threshold": 0.380828,
+      "lift_factor": 1.063199,
+      "traversal_speed": 0.324523,
+      "cruise_speed": 0.372685
+    },
+    "support": {
+      "speed": 0.38,
+      "extra_lift": 0.03,
+      "yaw_gain": 1.0
+    },
+    "finish": {
+      "extra_speed_mps": 0.04
+    },
+    "stability": 1.0,
+    "variant": "scaled_temporal",
+    "controller_module": "scaled_temporal",
+    "temporal_alpha": 0.5,
+    "fusion": {
+      "weight": 0.58,
+      "margin": 0.035,
+      "heads": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reference": "reference.onnx"
+    }
+  },
+  "model_sha256": "9ecf4219e60a9717de3caa298e9906ddea653d3ef476ac99c5a8b7d5d57f293c",
+  "reference_sha256": "80c8620ef5aa7995b1324c033cf0f971ec5d3ffb6a38bd12f34e9530ec7e8bfc",
+  "selected_monitor": {
+    "n": 12,
+    "passed": 11,
+    "unsafe": 1,
+    "mean_reward": 7.293973599765486,
+    "reward_variance": 34.06684528669522,
+    "mean_work_j": 227.45659101796704,
+    "mean_power_w": 16.29495154001527,
+    "mean_time_s": 18.527999999998695,
+    "mean_command_variation": 12.059594070965675,
+    "new_graph_calls": 1989,
+    "new_graph_active": true,
+    "changed_fraction": 0.7159376571141277,
+    "temporal_intervention_steps": 118,
+    "measured_effective_new_output": true,
+    "perception_calls": 1989,
+    "mean_abs_output_delta": 0.004536556426314904
+  },
+  "physical_retest": {
+    "n": 12,
+    "passed": 11,
+    "unsafe": 1,
+    "mean_reward": 7.293973599765486,
+    "reward_variance": 34.06684528669522,
+    "mean_work_j": 227.45659101796704,
+    "mean_power_w": 16.29495154001527,
+    "mean_time_s": 18.527999999998695,
+    "mean_command_variation": 12.059594070965675,
+    "new_graph_calls": 1989,
+    "new_graph_active": true,
+    "changed_fraction": 0.7159376571141277,
+    "temporal_intervention_steps": 118,
+    "measured_effective_new_output": true,
+    "perception_calls": 1989,
+    "mean_abs_output_delta": 0.004536556426314904
+  },
+  "last4_distinct_choices": 1,
+  "stopped": "verified_plateau",
+  "confirmed_output_change": true
+}

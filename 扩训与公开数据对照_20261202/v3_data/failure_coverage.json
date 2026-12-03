@@ -1,0 +1,784 @@
+{
+  "definitions": {
+    "curb_band": "0.09 <= height <= 0.11 m AND 0.424 <= friction <= 0.484, only primary curb scenes",
+    "failure_window": "14 decision steps including the final pre-fall/pre-collision step (~1.51 s); excludes timeouts and deliberate edge stops",
+    "timeout_window": "Separate last 14 decision steps of time-limited runs",
+    "near_curb": "capture-time trunk x in [riser_x-1.25, riser_x+0.45]",
+    "near_ramp_crest": "capture-time trunk x within 0.60 m of the primary ramp end",
+    "difficult_ramp": "Primary rise >=0.18m and grade (rise/run) >=0.18",
+    "double_threshold": "Primary threshold with at least one further geometric seam",
+    "visible_degradation": "Observed frame has aug_kind>0. Native noise is still present when aug_kind=0.",
+    "feature_tags": "bitmask: bit 0 curb_band, bit 1 near_curb in band, bit 2 near_ramp_crest, bit 3 double_threshold, bit 4 physical_failure_window, bit 5 timeout_window, bit 6 latency"
+  },
+  "sources": {
+    "friction_load_randomization": "https://github.com/leggedrobotics/legged_gym",
+    "perception_degradation": "https://leggedrobotics.github.io/rl-perceptiveloco/",
+    "data_origin": "All samples generated in the present Lite3 MuJoCo simulation."
+  },
+  "splits": {
+    "static/train": {
+      "layouts": 832,
+      "frames": 226304,
+      "variant_layout_counts": {
+        "0": 168,
+        "1": 168,
+        "2": 168,
+        "3": 168,
+        "4": 160
+      },
+      "per_case": {
+        "indoor": {
+          "layouts": 104,
+          "frames": 28288,
+          "augmented": 14054,
+          "terminal_static_pose_draws": 104,
+          "multistage_layouts": 62
+        },
+        "threshold": {
+          "layouts": 104,
+          "frames": 28288,
+          "augmented": 13955,
+          "terminal_static_pose_draws": 104,
+          "double_threshold_layouts": 83,
+          "double_threshold_frames": 22576,
+          "multistage_layouts": 62
+        },
+        "sidewalk": {
+          "layouts": 104,
+          "frames": 28288,
+          "augmented": 14564,
+          "terminal_static_pose_draws": 104,
+          "multistage_layouts": 62
+        },
+        "ramp": {
+          "layouts": 104,
+          "frames": 28288,
+          "augmented": 13433,
+          "near_crest_frames": 5113,
+          "terminal_static_pose_draws": 104,
+          "difficult_ramp_layouts": 57,
+          "difficult_near_crest_frames": 2922,
+          "multistage_layouts": 62
+        },
+        "curb": {
+          "layouts": 104,
+          "frames": 28288,
+          "augmented": 13446,
+          "terminal_static_pose_draws": 104,
+          "multistage_layouts": 62,
+          "curb_band_layouts": 3,
+          "curb_band_frames": 816,
+          "curb_band_near_frames": 482
+        },
+        "pedestrian": {
+          "layouts": 104,
+          "frames": 28288,
+          "augmented": 13506,
+          "terminal_static_pose_draws": 104,
+          "multistage_layouts": 62
+        },
+        "edge": {
+          "layouts": 104,
+          "frames": 28288,
+          "augmented": 13127,
+          "terminal_static_pose_draws": 104,
+          "multistage_layouts": 62
+        },
+        "depth_loss": {
+          "layouts": 104,
+          "frames": 28288,
+          "augmented": 12944,
+          "terminal_static_pose_draws": 104,
+          "multistage_layouts": 62
+        }
+      },
+      "sampling_file": "train_sampling_flags.npz",
+      "visible_degradation_frames": 109029
+    },
+    "rollout/train": {
+      "layouts": 416,
+      "frames": 54546,
+      "variant_layout_counts": {
+        "0": 88,
+        "1": 88,
+        "2": 80,
+        "3": 80,
+        "4": 80
+      },
+      "per_case": {
+        "indoor": {
+          "layouts": 52,
+          "frames": 7859,
+          "augmented": 3630,
+          "terminal_reached": 24,
+          "terminal_time_limit": 28,
+          "timeout_window_frames": 194,
+          "multistage_layouts": 30
+        },
+        "threshold": {
+          "layouts": 52,
+          "frames": 7062,
+          "augmented": 3647,
+          "terminal_reached": 31,
+          "double_threshold_layouts": 41,
+          "double_threshold_frames": 6032,
+          "terminal_fallen": 3,
+          "failure_window_frames": 42,
+          "multistage_layouts": 30,
+          "terminal_time_limit": 18,
+          "timeout_window_frames": 125
+        },
+        "sidewalk": {
+          "layouts": 52,
+          "frames": 7457,
+          "augmented": 3836,
+          "terminal_reached": 25,
+          "multistage_layouts": 30,
+          "terminal_time_limit": 27,
+          "timeout_window_frames": 201
+        },
+        "ramp": {
+          "layouts": 52,
+          "frames": 6703,
+          "augmented": 3217,
+          "near_crest_frames": 1678,
+          "terminal_reached": 29,
+          "difficult_ramp_layouts": 35,
+          "difficult_near_crest_frames": 1145,
+          "multistage_layouts": 30,
+          "terminal_fallen": 7,
+          "failure_window_frames": 96,
+          "terminal_time_limit": 16,
+          "timeout_window_frames": 105
+        },
+        "curb": {
+          "layouts": 52,
+          "frames": 6134,
+          "augmented": 3272,
+          "terminal_reached": 20,
+          "multistage_layouts": 30,
+          "terminal_fallen": 21,
+          "failure_window_frames": 277,
+          "terminal_time_limit": 11,
+          "timeout_window_frames": 70,
+          "curb_band_layouts": 1,
+          "curb_band_frames": 42,
+          "curb_band_near_frames": 31
+        },
+        "pedestrian": {
+          "layouts": 52,
+          "frames": 7897,
+          "augmented": 4045,
+          "terminal_reached": 28,
+          "terminal_time_limit": 22,
+          "timeout_window_frames": 161,
+          "multistage_layouts": 30,
+          "terminal_collision": 2,
+          "failure_window_frames": 28
+        },
+        "edge": {
+          "layouts": 52,
+          "frames": 4421,
+          "augmented": 2506,
+          "terminal_edge_stop": 52,
+          "multistage_layouts": 30
+        },
+        "depth_loss": {
+          "layouts": 52,
+          "frames": 7013,
+          "augmented": 3661,
+          "terminal_reached": 37,
+          "multistage_layouts": 30,
+          "terminal_time_limit": 14,
+          "timeout_window_frames": 116,
+          "terminal_fallen": 1,
+          "failure_window_frames": 10
+        }
+      },
+      "sampling_file": "train_sampling_flags.npz",
+      "visible_degradation_frames": 27814
+    },
+    "latency/train": {
+      "layouts": 40,
+      "frames": 5313,
+      "variant_layout_counts": {
+        "1": 10,
+        "2": 10,
+        "3": 10,
+        "4": 10
+      },
+      "per_case": {
+        "curb": {
+          "layouts": 8,
+          "frames": 1085,
+          "augmented": 536,
+          "curb_band_layouts": 8,
+          "curb_band_frames": 1085,
+          "curb_band_near_frames": 709,
+          "terminal_reached": 3,
+          "delayed_frames": 1085,
+          "multistage_layouts": 6,
+          "terminal_fallen": 4,
+          "failure_window_frames": 47,
+          "terminal_time_limit": 1,
+          "timeout_window_frames": 8
+        },
+        "threshold": {
+          "layouts": 8,
+          "frames": 997,
+          "augmented": 478,
+          "double_threshold_layouts": 8,
+          "double_threshold_frames": 997,
+          "terminal_reached": 3,
+          "delayed_frames": 997,
+          "multistage_layouts": 6,
+          "terminal_fallen": 2,
+          "failure_window_frames": 28,
+          "terminal_time_limit": 3,
+          "timeout_window_frames": 24
+        },
+        "ramp": {
+          "layouts": 8,
+          "frames": 1054,
+          "augmented": 549,
+          "near_crest_frames": 157,
+          "difficult_ramp_layouts": 8,
+          "difficult_near_crest_frames": 157,
+          "terminal_time_limit": 6,
+          "timeout_window_frames": 48,
+          "delayed_frames": 1054,
+          "multistage_layouts": 6,
+          "terminal_fallen": 1,
+          "failure_window_frames": 14,
+          "terminal_reached": 1
+        },
+        "pedestrian": {
+          "layouts": 8,
+          "frames": 1084,
+          "augmented": 606,
+          "terminal_collision": 1,
+          "failure_window_frames": 14,
+          "delayed_frames": 1084,
+          "multistage_layouts": 6,
+          "terminal_reached": 2,
+          "terminal_time_limit": 5,
+          "timeout_window_frames": 40
+        },
+        "depth_loss": {
+          "layouts": 8,
+          "frames": 1093,
+          "augmented": 566,
+          "terminal_reached": 4,
+          "delayed_frames": 1093,
+          "multistage_layouts": 6,
+          "terminal_time_limit": 4,
+          "timeout_window_frames": 32
+        }
+      },
+      "sampling_file": "train_sampling_flags.npz",
+      "visible_degradation_frames": 2735,
+      "actual_latency_frames_by_age_s": {
+        "0.108": 2032,
+        "0.216": 1948,
+        "0.324": 1333
+      }
+    },
+    "static/val": {
+      "layouts": 96,
+      "frames": 15360,
+      "variant_layout_counts": {
+        "0": 24,
+        "1": 24,
+        "2": 16,
+        "3": 16,
+        "4": 16
+      },
+      "per_case": {
+        "indoor": {
+          "layouts": 12,
+          "frames": 1920,
+          "augmented": 991,
+          "terminal_static_pose_draws": 12,
+          "multistage_layouts": 6
+        },
+        "threshold": {
+          "layouts": 12,
+          "frames": 1920,
+          "augmented": 889,
+          "terminal_static_pose_draws": 12,
+          "double_threshold_layouts": 9,
+          "double_threshold_frames": 1440,
+          "multistage_layouts": 6
+        },
+        "sidewalk": {
+          "layouts": 12,
+          "frames": 1920,
+          "augmented": 995,
+          "terminal_static_pose_draws": 12,
+          "multistage_layouts": 6
+        },
+        "ramp": {
+          "layouts": 12,
+          "frames": 1920,
+          "augmented": 828,
+          "near_crest_frames": 316,
+          "terminal_static_pose_draws": 12,
+          "difficult_ramp_layouts": 7,
+          "difficult_near_crest_frames": 178,
+          "multistage_layouts": 6
+        },
+        "curb": {
+          "layouts": 12,
+          "frames": 1920,
+          "augmented": 1073,
+          "terminal_static_pose_draws": 12,
+          "multistage_layouts": 6,
+          "curb_band_layouts": 1,
+          "curb_band_frames": 160,
+          "curb_band_near_frames": 89
+        },
+        "pedestrian": {
+          "layouts": 12,
+          "frames": 1920,
+          "augmented": 1059,
+          "terminal_static_pose_draws": 12,
+          "multistage_layouts": 6
+        },
+        "edge": {
+          "layouts": 12,
+          "frames": 1920,
+          "augmented": 980,
+          "terminal_static_pose_draws": 12,
+          "multistage_layouts": 6
+        },
+        "depth_loss": {
+          "layouts": 12,
+          "frames": 1920,
+          "augmented": 906,
+          "terminal_static_pose_draws": 12,
+          "multistage_layouts": 6
+        }
+      },
+      "sampling_file": "val_sampling_flags.npz",
+      "visible_degradation_frames": 7721
+    },
+    "rollout/val": {
+      "layouts": 48,
+      "frames": 5850,
+      "variant_layout_counts": {
+        "0": 16,
+        "1": 8,
+        "2": 8,
+        "3": 8,
+        "4": 8
+      },
+      "per_case": {
+        "indoor": {
+          "layouts": 6,
+          "frames": 849,
+          "augmented": 477,
+          "terminal_time_limit": 5,
+          "timeout_window_frames": 35,
+          "multistage_layouts": 3,
+          "terminal_reached": 1
+        },
+        "threshold": {
+          "layouts": 6,
+          "frames": 767,
+          "augmented": 403,
+          "terminal_reached": 6,
+          "double_threshold_layouts": 4,
+          "double_threshold_frames": 568,
+          "multistage_layouts": 3
+        },
+        "sidewalk": {
+          "layouts": 6,
+          "frames": 785,
+          "augmented": 420,
+          "terminal_reached": 3,
+          "multistage_layouts": 3,
+          "terminal_time_limit": 3,
+          "timeout_window_frames": 21
+        },
+        "ramp": {
+          "layouts": 6,
+          "frames": 687,
+          "augmented": 345,
+          "near_crest_frames": 196,
+          "terminal_reached": 5,
+          "difficult_ramp_layouts": 4,
+          "difficult_near_crest_frames": 125,
+          "multistage_layouts": 3,
+          "terminal_fallen": 1,
+          "failure_window_frames": 8
+        },
+        "curb": {
+          "layouts": 6,
+          "frames": 762,
+          "augmented": 381,
+          "terminal_reached": 3,
+          "multistage_layouts": 3,
+          "terminal_fallen": 2,
+          "failure_window_frames": 20,
+          "terminal_time_limit": 1,
+          "timeout_window_frames": 7
+        },
+        "pedestrian": {
+          "layouts": 6,
+          "frames": 748,
+          "augmented": 374,
+          "terminal_collision": 2,
+          "failure_window_frames": 28,
+          "terminal_reached": 2,
+          "multistage_layouts": 3,
+          "terminal_time_limit": 2,
+          "timeout_window_frames": 14
+        },
+        "edge": {
+          "layouts": 6,
+          "frames": 510,
+          "augmented": 251,
+          "terminal_edge_stop": 6,
+          "multistage_layouts": 3
+        },
+        "depth_loss": {
+          "layouts": 6,
+          "frames": 742,
+          "augmented": 316,
+          "terminal_reached": 6,
+          "multistage_layouts": 3
+        }
+      },
+      "sampling_file": "val_sampling_flags.npz",
+      "visible_degradation_frames": 2967
+    },
+    "latency/val": {
+      "layouts": 15,
+      "frames": 1622,
+      "variant_layout_counts": {
+        "1": 5,
+        "2": 5,
+        "3": 5
+      },
+      "per_case": {
+        "curb": {
+          "layouts": 3,
+          "frames": 330,
+          "augmented": 183,
+          "curb_band_layouts": 3,
+          "curb_band_frames": 330,
+          "curb_band_near_frames": 181,
+          "terminal_fallen": 1,
+          "failure_window_frames": 11,
+          "delayed_frames": 330,
+          "multistage_layouts": 2,
+          "terminal_reached": 2
+        },
+        "threshold": {
+          "layouts": 3,
+          "frames": 330,
+          "augmented": 151,
+          "double_threshold_layouts": 3,
+          "double_threshold_frames": 330,
+          "terminal_reached": 2,
+          "delayed_frames": 330,
+          "multistage_layouts": 2,
+          "terminal_time_limit": 1,
+          "timeout_window_frames": 6
+        },
+        "ramp": {
+          "layouts": 3,
+          "frames": 309,
+          "augmented": 207,
+          "near_crest_frames": 96,
+          "difficult_ramp_layouts": 2,
+          "difficult_near_crest_frames": 85,
+          "terminal_reached": 1,
+          "delayed_frames": 309,
+          "multistage_layouts": 2,
+          "terminal_fallen": 1,
+          "failure_window_frames": 8,
+          "terminal_time_limit": 1,
+          "timeout_window_frames": 6
+        },
+        "pedestrian": {
+          "layouts": 3,
+          "frames": 323,
+          "augmented": 130,
+          "terminal_collision": 1,
+          "failure_window_frames": 14,
+          "delayed_frames": 323,
+          "multistage_layouts": 2,
+          "terminal_reached": 1,
+          "terminal_time_limit": 1,
+          "timeout_window_frames": 6
+        },
+        "depth_loss": {
+          "layouts": 3,
+          "frames": 330,
+          "augmented": 192,
+          "terminal_reached": 3,
+          "delayed_frames": 330,
+          "multistage_layouts": 2
+        }
+      },
+      "sampling_file": "val_sampling_flags.npz",
+      "visible_degradation_frames": 863,
+      "actual_latency_frames_by_age_s": {
+        "0.108": 522,
+        "0.216": 550,
+        "0.324": 550
+      }
+    },
+    "static/test": {
+      "layouts": 96,
+      "frames": 15360,
+      "variant_layout_counts": {
+        "0": 24,
+        "1": 24,
+        "2": 16,
+        "3": 16,
+        "4": 16
+      },
+      "per_case": {
+        "indoor": {
+          "layouts": 12,
+          "frames": 1920,
+          "augmented": 923,
+          "terminal_static_pose_draws": 12,
+          "multistage_layouts": 6
+        },
+        "threshold": {
+          "layouts": 12,
+          "frames": 1920,
+          "augmented": 1103,
+          "terminal_static_pose_draws": 12,
+          "double_threshold_layouts": 9,
+          "double_threshold_frames": 1440,
+          "multistage_layouts": 6
+        },
+        "sidewalk": {
+          "layouts": 12,
+          "frames": 1920,
+          "augmented": 885,
+          "terminal_static_pose_draws": 12,
+          "multistage_layouts": 6
+        },
+        "ramp": {
+          "layouts": 12,
+          "frames": 1920,
+          "augmented": 812,
+          "near_crest_frames": 294,
+          "terminal_static_pose_draws": 12,
+          "difficult_ramp_layouts": 8,
+          "difficult_near_crest_frames": 216,
+          "multistage_layouts": 6
+        },
+        "curb": {
+          "layouts": 12,
+          "frames": 1920,
+          "augmented": 851,
+          "terminal_static_pose_draws": 12,
+          "multistage_layouts": 6
+        },
+        "pedestrian": {
+          "layouts": 12,
+          "frames": 1920,
+          "augmented": 1051,
+          "terminal_static_pose_draws": 12,
+          "multistage_layouts": 6
+        },
+        "edge": {
+          "layouts": 12,
+          "frames": 1920,
+          "augmented": 1046,
+          "terminal_static_pose_draws": 12,
+          "multistage_layouts": 6
+        },
+        "depth_loss": {
+          "layouts": 12,
+          "frames": 1920,
+          "augmented": 865,
+          "terminal_static_pose_draws": 12,
+          "multistage_layouts": 6
+        }
+      },
+      "sampling_file": "test_sampling_flags.npz",
+      "visible_degradation_frames": 7536
+    },
+    "rollout/test": {
+      "layouts": 48,
+      "frames": 5712,
+      "variant_layout_counts": {
+        "0": 16,
+        "1": 8,
+        "2": 8,
+        "3": 8,
+        "4": 8
+      },
+      "per_case": {
+        "indoor": {
+          "layouts": 6,
+          "frames": 845,
+          "augmented": 378,
+          "terminal_reached": 3,
+          "multistage_layouts": 3,
+          "terminal_time_limit": 3,
+          "timeout_window_frames": 21
+        },
+        "threshold": {
+          "layouts": 6,
+          "frames": 770,
+          "augmented": 306,
+          "terminal_reached": 3,
+          "double_threshold_layouts": 4,
+          "double_threshold_frames": 516,
+          "multistage_layouts": 3,
+          "terminal_fallen": 1,
+          "failure_window_frames": 14,
+          "terminal_time_limit": 2,
+          "timeout_window_frames": 14
+        },
+        "sidewalk": {
+          "layouts": 6,
+          "frames": 827,
+          "augmented": 358,
+          "terminal_reached": 4,
+          "multistage_layouts": 3,
+          "terminal_time_limit": 2,
+          "timeout_window_frames": 14
+        },
+        "ramp": {
+          "layouts": 6,
+          "frames": 668,
+          "augmented": 307,
+          "near_crest_frames": 165,
+          "terminal_reached": 4,
+          "multistage_layouts": 3,
+          "difficult_ramp_layouts": 2,
+          "difficult_near_crest_frames": 73,
+          "terminal_time_limit": 1,
+          "timeout_window_frames": 7,
+          "terminal_fallen": 1,
+          "failure_window_frames": 13
+        },
+        "curb": {
+          "layouts": 6,
+          "frames": 495,
+          "augmented": 211,
+          "terminal_reached": 2,
+          "terminal_fallen": 3,
+          "failure_window_frames": 42,
+          "multistage_layouts": 3,
+          "terminal_time_limit": 1,
+          "timeout_window_frames": 7
+        },
+        "pedestrian": {
+          "layouts": 6,
+          "frames": 852,
+          "augmented": 428,
+          "terminal_reached": 3,
+          "multistage_layouts": 3,
+          "terminal_time_limit": 3,
+          "timeout_window_frames": 21
+        },
+        "edge": {
+          "layouts": 6,
+          "frames": 510,
+          "augmented": 252,
+          "terminal_edge_stop": 6,
+          "multistage_layouts": 3
+        },
+        "depth_loss": {
+          "layouts": 6,
+          "frames": 745,
+          "augmented": 386,
+          "terminal_reached": 4,
+          "multistage_layouts": 3,
+          "terminal_time_limit": 2,
+          "timeout_window_frames": 16
+        }
+      },
+      "sampling_file": "test_sampling_flags.npz",
+      "visible_degradation_frames": 2626
+    },
+    "latency/test": {
+      "layouts": 15,
+      "frames": 1609,
+      "variant_layout_counts": {
+        "1": 5,
+        "2": 5,
+        "3": 5
+      },
+      "per_case": {
+        "curb": {
+          "layouts": 3,
+          "frames": 330,
+          "augmented": 173,
+          "curb_band_layouts": 3,
+          "curb_band_frames": 330,
+          "curb_band_near_frames": 165,
+          "terminal_reached": 2,
+          "delayed_frames": 330,
+          "multistage_layouts": 2,
+          "terminal_time_limit": 1,
+          "timeout_window_frames": 6
+        },
+        "threshold": {
+          "layouts": 3,
+          "frames": 330,
+          "augmented": 136,
+          "double_threshold_layouts": 3,
+          "double_threshold_frames": 330,
+          "terminal_time_limit": 3,
+          "timeout_window_frames": 18,
+          "delayed_frames": 330,
+          "multistage_layouts": 2
+        },
+        "ramp": {
+          "layouts": 3,
+          "frames": 311,
+          "augmented": 170,
+          "near_crest_frames": 115,
+          "difficult_ramp_layouts": 3,
+          "difficult_near_crest_frames": 115,
+          "terminal_reached": 2,
+          "delayed_frames": 311,
+          "multistage_layouts": 2,
+          "terminal_time_limit": 1,
+          "timeout_window_frames": 6
+        },
+        "pedestrian": {
+          "layouts": 3,
+          "frames": 308,
+          "augmented": 149,
+          "terminal_collision": 1,
+          "failure_window_frames": 14,
+          "delayed_frames": 308,
+          "multistage_layouts": 2,
+          "terminal_reached": 1,
+          "terminal_time_limit": 1,
+          "timeout_window_frames": 6
+        },
+        "depth_loss": {
+          "layouts": 3,
+          "frames": 330,
+          "augmented": 155,
+          "terminal_reached": 2,
+          "delayed_frames": 330,
+          "multistage_layouts": 2,
+          "terminal_time_limit": 1,
+          "timeout_window_frames": 7
+        }
+      },
+      "sampling_file": "test_sampling_flags.npz",
+      "visible_degradation_frames": 783,
+      "actual_latency_frames_by_age_s": {
+        "0.108": 509,
+        "0.216": 550,
+        "0.324": 550
+      }
+    }
+  },
+  "unique_layouts_all": 1606
+}

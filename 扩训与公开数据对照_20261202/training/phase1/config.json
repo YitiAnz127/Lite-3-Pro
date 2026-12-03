@@ -1,0 +1,30 @@
+{
+  "physical_gpu": 5,
+  "gpu_name": "NVIDIA L20",
+  "free_mib": 3670,
+  "stage": 1,
+  "seed": 30001,
+  "min_epochs": 36,
+  "max_epochs": 44,
+  "lr": 0.00024,
+  "eta_min": 7e-05,
+  "batch": [
+    496,
+    240,
+    64,
+    48,
+    48
+  ],
+  "updates_per_epoch": 457,
+  "counts": [
+    226304,
+    54546,
+    109824,
+    31745
+  ],
+  "priority_pool": 32494,
+  "priority_type": "known difficult terrain",
+  "anchor_weight": 0.18,
+  "trainable": 100644,
+  "frozen": 106588
+}

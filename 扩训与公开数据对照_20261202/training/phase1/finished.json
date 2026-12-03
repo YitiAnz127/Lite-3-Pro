@@ -1,0 +1,18 @@
+{
+  "actual_epochs": 42,
+  "onnx_max_abs": 7.748603820800781e-07,
+  "plateau": {
+    "enough_epochs": true,
+    "val_window_means": [
+      0.06305253680954631,
+      0.06269466145425781
+    ],
+    "train_window_means": [
+      0.06843716502189637,
+      0.06777557134628295
+    ],
+    "recent_best_gain": 0.0005331017013288919,
+    "validation_plateau": true,
+    "training_plateau": true
+  }
+}

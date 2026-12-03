@@ -1,0 +1,2713 @@
+{
+  "summary": {
+    "confirmation": {
+      "old": {
+        "n": 8,
+        "passed": 6,
+        "unsafe": 1,
+        "mean_reward": 4.5662431883774275,
+        "temporal_steps": 0
+      },
+      "candidate": {
+        "n": 8,
+        "passed": 6,
+        "unsafe": 1,
+        "mean_reward": 4.5944876268627555,
+        "temporal_steps": 0
+      }
+    },
+    "retest": {
+      "candidate": {
+        "n": 12,
+        "passed": 12,
+        "unsafe": 0,
+        "mean_reward": 8.998405466692144,
+        "temporal_steps": 0
+      }
+    },
+    "monitor": {
+      "old": {
+        "n": 12,
+        "passed": 12,
+        "unsafe": 0,
+        "mean_reward": 8.996291844148688,
+        "temporal_steps": 0
+      },
+      "candidate": {
+        "n": 12,
+        "passed": 12,
+        "unsafe": 0,
+        "mean_reward": 8.998405466692144,
+        "temporal_steps": 0
+      }
+    }
+  },
+  "panels": [
+    "confirmation",
+    "confirmation",
+    "confirmation",
+    "confirmation",
+    "confirmation",
+    "confirmation",
+    "confirmation",
+    "confirmation",
+    "confirmation",
+    "confirmation",
+    "confirmation",
+    "confirmation",
+    "confirmation",
+    "confirmation",
+    "confirmation",
+    "confirmation",
+    "monitor",
+    "monitor",
+    "monitor",
+    "monitor",
+    "monitor",
+    "monitor",
+    "monitor",
+    "monitor",
+    "monitor",
+    "monitor",
+    "monitor",
+    "monitor",
+    "monitor",
+    "monitor",
+    "monitor",
+    "monitor",
+    "monitor",
+    "monitor",
+    "monitor",
+    "monitor",
+    "monitor",
+    "monitor",
+    "monitor",
+    "monitor",
+    "retest",
+    "retest",
+    "retest",
+    "retest",
+    "retest",
+    "retest",
+    "retest",
+    "retest",
+    "retest",
+    "retest",
+    "retest",
+    "retest"
+  ],
+  "episodes": [
+    {
+      "candidate": "old",
+      "suite": "regular",
+      "case": "indoor",
+      "seed": 186701,
+      "old_default": true,
+      "parameters": {
+        "weight": 0.0,
+        "margin": 0.0,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 9.060246672973374,
+      "power_w": 12.258550515019591,
+      "network_usage": {
+        "policy_perception_calls": 150,
+        "new_graph_calls": 0,
+        "reference_graph_calls_for_control": 150,
+        "changed_vs_reference_calls": 0,
+        "mean_abs_output_delta": 0.0,
+        "changed_fraction": 0.0,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true
+      },
+      "passed": true,
+      "work_j": 198.58851834327834,
+      "time_s": 16.199999999996816,
+      "command_variation": 28.295826330495977,
+      "goal_progress_m": 3.1898656819516833
+    },
+    {
+      "candidate": "old",
+      "suite": "stress",
+      "case": "curb",
+      "seed": 751063,
+      "old_default": true,
+      "parameters": {
+        "weight": 0.0,
+        "margin": 0.0,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 9.42415699941273,
+      "power_w": 23.799697949842912,
+      "network_usage": {
+        "policy_perception_calls": 97,
+        "new_graph_calls": 0,
+        "reference_graph_calls_for_control": 97,
+        "changed_vs_reference_calls": 0,
+        "mean_abs_output_delta": 0.0,
+        "changed_fraction": 0.0,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "climbed_raised_surface": true
+      },
+      "passed": true,
+      "work_j": 251.8960031011272,
+      "time_s": 10.583999999999573,
+      "command_variation": 9.74370537279211,
+      "goal_progress_m": 3.4212739186710586
+    },
+    {
+      "candidate": "old",
+      "suite": "mixed",
+      "case": "pedestrian",
+      "seed": 9100099,
+      "old_default": true,
+      "parameters": {
+        "weight": 0.0,
+        "margin": 0.0,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 9.003128695473999,
+      "power_w": 13.677221520023293,
+      "network_usage": {
+        "policy_perception_calls": 208,
+        "new_graph_calls": 0,
+        "reference_graph_calls_for_control": 208,
+        "changed_vs_reference_calls": 0,
+        "mean_abs_output_delta": 0.0,
+        "changed_fraction": 0.0,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "encounter_observed": true,
+        "advanced_after_clear": true,
+        "crossed_ridge_after_pedestrian": true
+      },
+      "passed": true,
+      "work_j": 310.19938407419306,
+      "time_s": 22.680000000004735,
+      "command_variation": 24.6255653135031,
+      "goal_progress_m": 3.5931046564648996
+    },
+    {
+      "candidate": "old",
+      "suite": "stress",
+      "case": "edge",
+      "seed": 751001,
+      "old_default": true,
+      "parameters": {
+        "weight": 0.0,
+        "margin": 0.0,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 7.8725062487983735,
+      "power_w": 1.8303810902175237,
+      "network_usage": {
+        "policy_perception_calls": 370,
+        "new_graph_calls": 0,
+        "reference_graph_calls_for_control": 370,
+        "changed_vs_reference_calls": 0,
+        "mean_abs_output_delta": 0.0,
+        "changed_fraction": 0.0,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "approached_edge": true,
+        "feet_and_body_before_edge": true,
+        "parked_at_edge": true
+      },
+      "passed": true,
+      "work_j": 73.33970952283083,
+      "time_s": 40.06799999999732,
+      "command_variation": 7.357417341289748,
+      "goal_progress_m": 1.1558042811914833
+    },
+    {
+      "candidate": "old",
+      "suite": "sequence",
+      "case": "curb",
+      "seed": 41100017,
+      "old_default": true,
+      "parameters": {
+        "weight": 0.0,
+        "margin": 0.0,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": -0.5304181368775267,
+      "power_w": 17.759458882665747,
+      "network_usage": {
+        "policy_perception_calls": 368,
+        "new_graph_calls": 0,
+        "reference_graph_calls_for_control": 368,
+        "changed_vs_reference_calls": 0,
+        "mean_abs_output_delta": 0.0,
+        "changed_fraction": 0.0,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": false,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "climbed_raised_surface": true,
+        "crossed_series_0": false,
+        "crossed_series_1": false
+      },
+      "passed": false,
+      "work_j": 711.5859985106035,
+      "time_s": 40.06799999999732,
+      "command_variation": 42.547069193635835,
+      "goal_progress_m": 3.08635451709928
+    },
+    {
+      "candidate": "old",
+      "suite": "sequence",
+      "case": "ramp",
+      "seed": 41100031,
+      "old_default": true,
+      "parameters": {
+        "weight": 0.0,
+        "margin": 0.0,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 8.634542531716553,
+      "power_w": 17.711578592811122,
+      "network_usage": {
+        "policy_perception_calls": 290,
+        "new_graph_calls": 0,
+        "reference_graph_calls_for_control": 290,
+        "changed_vs_reference_calls": 0,
+        "mean_abs_output_delta": 0.0,
+        "changed_fraction": 0.0,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "climbed_raised_surface": true,
+        "crossed_series_0": true,
+        "crossed_series_1": true
+      },
+      "passed": true,
+      "work_j": 564.290893967245,
+      "time_s": 31.860000000015955,
+      "command_variation": 41.542839104851566,
+      "goal_progress_m": 7.6386392303094075
+    },
+    {
+      "candidate": "old",
+      "suite": "sequence",
+      "case": "threshold",
+      "seed": 41100059,
+      "old_default": true,
+      "parameters": {
+        "weight": 0.0,
+        "margin": 0.0,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": true,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": true,
+      "reward": -15.809538556844613,
+      "power_w": 32.61206405011783,
+      "network_usage": {
+        "policy_perception_calls": 47,
+        "new_graph_calls": 0,
+        "reference_graph_calls_for_control": 47,
+        "changed_vs_reference_calls": 0,
+        "mean_abs_output_delta": 0.0,
+        "changed_fraction": 0.0,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": false,
+        "no_collision": true,
+        "reached_goal": false,
+        "traversed_feature": false,
+        "crossed_inside_terrain": false,
+        "crossed_second_threshold": false,
+        "crossed_series_0": false,
+        "crossed_series_1": false
+      },
+      "passed": false,
+      "work_j": 165.93018188700063,
+      "time_s": 5.088000000000034,
+      "command_variation": 7.759192571943943,
+      "goal_progress_m": 1.500416407282163
+    },
+    {
+      "candidate": "old",
+      "suite": "sequence",
+      "case": "depth_loss",
+      "seed": 41100083,
+      "old_default": true,
+      "parameters": {
+        "weight": 0.0,
+        "margin": 0.0,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 8.875321052366534,
+      "power_w": 16.34526224679164,
+      "network_usage": {
+        "policy_perception_calls": 282,
+        "new_graph_calls": 0,
+        "reference_graph_calls_for_control": 282,
+        "changed_vs_reference_calls": 0,
+        "mean_abs_output_delta": 0.0,
+        "changed_fraction": 0.0,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "advanced_before_outage": true,
+        "actual_camera_outage": true,
+        "parked_during_outage": true,
+        "advanced_after_recovery": true,
+        "no_stale_valid_depth_in_outage": true,
+        "crossed_series_0": true,
+        "crossed_series_1": true
+      },
+      "passed": true,
+      "work_j": 552.5352449907394,
+      "time_s": 33.80400000001192,
+      "command_variation": 23.821484041424142,
+      "goal_progress_m": 7.7256397965302295
+    },
+    {
+      "candidate": "candidate",
+      "suite": "regular",
+      "case": "indoor",
+      "seed": 186701,
+      "old_default": false,
+      "parameters": {
+        "weight": 0.8,
+        "margin": 0.12,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 9.060246672973374,
+      "power_w": 12.258550515019591,
+      "network_usage": {
+        "policy_perception_calls": 150,
+        "new_graph_calls": 150,
+        "reference_graph_calls_for_control": 150,
+        "changed_vs_reference_calls": 0,
+        "mean_abs_output_delta": 0.0,
+        "changed_fraction": 0.0,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true
+      },
+      "passed": true,
+      "work_j": 198.58851834327834,
+      "time_s": 16.199999999996816,
+      "command_variation": 28.295826330495977,
+      "goal_progress_m": 3.1898656819516833
+    },
+    {
+      "candidate": "candidate",
+      "suite": "stress",
+      "case": "curb",
+      "seed": 751063,
+      "old_default": false,
+      "parameters": {
+        "weight": 0.8,
+        "margin": 0.12,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 9.42415699941273,
+      "power_w": 23.799697949842912,
+      "network_usage": {
+        "policy_perception_calls": 97,
+        "new_graph_calls": 97,
+        "reference_graph_calls_for_control": 97,
+        "changed_vs_reference_calls": 5,
+        "mean_abs_output_delta": 5.247801849522541e-05,
+        "changed_fraction": 0.05154639175257732,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "climbed_raised_surface": true
+      },
+      "passed": true,
+      "work_j": 251.8960031011272,
+      "time_s": 10.583999999999573,
+      "command_variation": 9.74370537279211,
+      "goal_progress_m": 3.4212739186710586
+    },
+    {
+      "candidate": "candidate",
+      "suite": "mixed",
+      "case": "pedestrian",
+      "seed": 9100099,
+      "old_default": false,
+      "parameters": {
+        "weight": 0.8,
+        "margin": 0.12,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 9.229084203356617,
+      "power_w": 11.624582927282017,
+      "network_usage": {
+        "policy_perception_calls": 202,
+        "new_graph_calls": 202,
+        "reference_graph_calls_for_control": 202,
+        "changed_vs_reference_calls": 71,
+        "mean_abs_output_delta": 0.0011679787170326356,
+        "changed_fraction": 0.35148514851485146,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "encounter_observed": true,
+        "advanced_after_clear": true,
+        "crossed_ridge_after_pedestrian": true
+      },
+      "passed": true,
+      "work_j": 256.1128110539232,
+      "time_s": 22.032000000003944,
+      "command_variation": 12.047170307505127,
+      "goal_progress_m": 3.615656147055938
+    },
+    {
+      "candidate": "candidate",
+      "suite": "stress",
+      "case": "edge",
+      "seed": 751001,
+      "old_default": false,
+      "parameters": {
+        "weight": 0.8,
+        "margin": 0.12,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 7.8725062487983735,
+      "power_w": 1.8303810902175237,
+      "network_usage": {
+        "policy_perception_calls": 370,
+        "new_graph_calls": 370,
+        "reference_graph_calls_for_control": 370,
+        "changed_vs_reference_calls": 9,
+        "mean_abs_output_delta": 2.557783916189864e-05,
+        "changed_fraction": 0.024324324324324326,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "approached_edge": true,
+        "feet_and_body_before_edge": true,
+        "parked_at_edge": true
+      },
+      "passed": true,
+      "work_j": 73.33970952283083,
+      "time_s": 40.06799999999732,
+      "command_variation": 7.357417341289748,
+      "goal_progress_m": 1.1558042811914833
+    },
+    {
+      "candidate": "candidate",
+      "suite": "sequence",
+      "case": "curb",
+      "seed": 41100017,
+      "old_default": false,
+      "parameters": {
+        "weight": 0.8,
+        "margin": 0.12,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": -0.5304181368775267,
+      "power_w": 17.759458882665747,
+      "network_usage": {
+        "policy_perception_calls": 368,
+        "new_graph_calls": 368,
+        "reference_graph_calls_for_control": 368,
+        "changed_vs_reference_calls": 122,
+        "mean_abs_output_delta": 0.0006928731910074534,
+        "changed_fraction": 0.33152173913043476,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": false,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "climbed_raised_surface": true,
+        "crossed_series_0": false,
+        "crossed_series_1": false
+      },
+      "passed": false,
+      "work_j": 711.5859985106035,
+      "time_s": 40.06799999999732,
+      "command_variation": 42.547069193635835,
+      "goal_progress_m": 3.08635451709928
+    },
+    {
+      "candidate": "candidate",
+      "suite": "sequence",
+      "case": "ramp",
+      "seed": 41100031,
+      "old_default": false,
+      "parameters": {
+        "weight": 0.8,
+        "margin": 0.12,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 8.634542531716553,
+      "power_w": 17.711578592811122,
+      "network_usage": {
+        "policy_perception_calls": 290,
+        "new_graph_calls": 290,
+        "reference_graph_calls_for_control": 290,
+        "changed_vs_reference_calls": 82,
+        "mean_abs_output_delta": 0.0008506761105923817,
+        "changed_fraction": 0.2827586206896552,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "climbed_raised_surface": true,
+        "crossed_series_0": true,
+        "crossed_series_1": true
+      },
+      "passed": true,
+      "work_j": 564.290893967245,
+      "time_s": 31.860000000015955,
+      "command_variation": 41.542839104851566,
+      "goal_progress_m": 7.6386392303094075
+    },
+    {
+      "candidate": "candidate",
+      "suite": "sequence",
+      "case": "threshold",
+      "seed": 41100059,
+      "old_default": false,
+      "parameters": {
+        "weight": 0.8,
+        "margin": 0.12,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": true,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": true,
+      "reward": -15.809538556844613,
+      "power_w": 32.61206405011783,
+      "network_usage": {
+        "policy_perception_calls": 47,
+        "new_graph_calls": 47,
+        "reference_graph_calls_for_control": 47,
+        "changed_vs_reference_calls": 15,
+        "mean_abs_output_delta": 0.007727995800211074,
+        "changed_fraction": 0.3191489361702128,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": false,
+        "no_collision": true,
+        "reached_goal": false,
+        "traversed_feature": false,
+        "crossed_inside_terrain": false,
+        "crossed_second_threshold": false,
+        "crossed_series_0": false,
+        "crossed_series_1": false
+      },
+      "passed": false,
+      "work_j": 165.93018188700063,
+      "time_s": 5.088000000000034,
+      "command_variation": 7.759192571943943,
+      "goal_progress_m": 1.500416407282163
+    },
+    {
+      "candidate": "candidate",
+      "suite": "sequence",
+      "case": "depth_loss",
+      "seed": 41100083,
+      "old_default": false,
+      "parameters": {
+        "weight": 0.8,
+        "margin": 0.12,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 8.875321052366534,
+      "power_w": 16.34526224679164,
+      "network_usage": {
+        "policy_perception_calls": 282,
+        "new_graph_calls": 282,
+        "reference_graph_calls_for_control": 282,
+        "changed_vs_reference_calls": 27,
+        "mean_abs_output_delta": 0.00012866077640800612,
+        "changed_fraction": 0.09574468085106383,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "advanced_before_outage": true,
+        "actual_camera_outage": true,
+        "parked_during_outage": true,
+        "advanced_after_recovery": true,
+        "no_stale_valid_depth_in_outage": true,
+        "crossed_series_0": true,
+        "crossed_series_1": true
+      },
+      "passed": true,
+      "work_j": 552.5352449907394,
+      "time_s": 33.80400000001192,
+      "command_variation": 23.821484041424142,
+      "goal_progress_m": 7.7256397965302295
+    },
+    {
+      "candidate": "old",
+      "suite": "stress",
+      "case": "threshold",
+      "seed": 7300007,
+      "old_default": true,
+      "parameters": {
+        "weight": 0.0,
+        "margin": 0.0,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 9.024665425141736,
+      "power_w": 23.468012102735663,
+      "network_usage": {
+        "policy_perception_calls": 208,
+        "new_graph_calls": 0,
+        "reference_graph_calls_for_control": 208,
+        "changed_vs_reference_calls": 0,
+        "mean_abs_output_delta": 0.0,
+        "changed_fraction": 0.0,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "crossed_second_threshold": true
+      },
+      "passed": true,
+      "work_j": 529.7199691830574,
+      "time_s": 22.572000000004603,
+      "command_variation": 18.21541343985991,
+      "goal_progress_m": 3.361634127394678
+    },
+    {
+      "candidate": "old",
+      "suite": "stress",
+      "case": "curb",
+      "seed": 7300007,
+      "old_default": true,
+      "parameters": {
+        "weight": 0.0,
+        "margin": 0.0,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 9.157067592347078,
+      "power_w": 35.10878604066075,
+      "network_usage": {
+        "policy_perception_calls": 155,
+        "new_graph_calls": 0,
+        "reference_graph_calls_for_control": 155,
+        "changed_vs_reference_calls": 0,
+        "mean_abs_output_delta": 0.0,
+        "changed_fraction": 0.0,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "climbed_raised_surface": true
+      },
+      "passed": true,
+      "work_j": 591.5128272129684,
+      "time_s": 16.847999999997608,
+      "command_variation": 14.986337788688095,
+      "goal_progress_m": 3.615477650131273
+    },
+    {
+      "candidate": "old",
+      "suite": "stress",
+      "case": "ramp",
+      "seed": 7300007,
+      "old_default": true,
+      "parameters": {
+        "weight": 0.0,
+        "margin": 0.0,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 9.253639770972047,
+      "power_w": 12.805259261175042,
+      "network_usage": {
+        "policy_perception_calls": 171,
+        "new_graph_calls": 0,
+        "reference_graph_calls_for_control": 171,
+        "changed_vs_reference_calls": 0,
+        "mean_abs_output_delta": 0.0,
+        "changed_fraction": 0.0,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "climbed_raised_surface": true
+      },
+      "passed": true,
+      "work_j": 239.25346403579258,
+      "time_s": 18.683999999999852,
+      "command_variation": 13.30336084634627,
+      "goal_progress_m": 3.5971683440993654
+    },
+    {
+      "candidate": "old",
+      "suite": "stress",
+      "case": "pedestrian",
+      "seed": 7300007,
+      "old_default": true,
+      "parameters": {
+        "weight": 0.0,
+        "margin": 0.0,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 9.27348444622855,
+      "power_w": 8.370599240700708,
+      "network_usage": {
+        "policy_perception_calls": 197,
+        "new_graph_calls": 0,
+        "reference_graph_calls_for_control": 197,
+        "changed_vs_reference_calls": 0,
+        "mean_abs_output_delta": 0.0,
+        "changed_fraction": 0.0,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "encounter_observed": true,
+        "advanced_after_clear": true
+      },
+      "passed": true,
+      "work_j": 179.9009188811671,
+      "time_s": 21.492000000003284,
+      "command_variation": 10.956371866643792,
+      "goal_progress_m": 3.568961196092435
+    },
+    {
+      "candidate": "old",
+      "suite": "stress",
+      "case": "edge",
+      "seed": 7300007,
+      "old_default": true,
+      "parameters": {
+        "weight": 0.0,
+        "margin": 0.0,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 7.725865572188016,
+      "power_w": 1.9200775567493369,
+      "network_usage": {
+        "policy_perception_calls": 369,
+        "new_graph_calls": 0,
+        "reference_graph_calls_for_control": 369,
+        "changed_vs_reference_calls": 0,
+        "mean_abs_output_delta": 0.0,
+        "changed_fraction": 0.0,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "approached_edge": true,
+        "feet_and_body_before_edge": true,
+        "parked_at_edge": true
+      },
+      "passed": true,
+      "work_j": 76.93366754382728,
+      "time_s": 40.06799999999732,
+      "command_variation": 10.75519944602928,
+      "goal_progress_m": 0.9607571324369859
+    },
+    {
+      "candidate": "old",
+      "suite": "stress",
+      "case": "depth_loss",
+      "seed": 7300007,
+      "old_default": true,
+      "parameters": {
+        "weight": 0.0,
+        "margin": 0.0,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 9.245752442101317,
+      "power_w": 12.640018392103391,
+      "network_usage": {
+        "policy_perception_calls": 120,
+        "new_graph_calls": 0,
+        "reference_graph_calls_for_control": 120,
+        "changed_vs_reference_calls": 0,
+        "mean_abs_output_delta": 0.0,
+        "changed_fraction": 0.0,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "advanced_before_outage": true,
+        "actual_camera_outage": true,
+        "parked_during_outage": true,
+        "advanced_after_recovery": true,
+        "no_stale_valid_depth_in_outage": true
+      },
+      "passed": true,
+      "work_j": 202.03805397933738,
+      "time_s": 15.98399999999658,
+      "command_variation": 17.256207532427972,
+      "goal_progress_m": 3.5483518027794796
+    },
+    {
+      "candidate": "old",
+      "suite": "stress",
+      "case": "threshold",
+      "seed": 7300043,
+      "old_default": true,
+      "parameters": {
+        "weight": 0.0,
+        "margin": 0.0,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 9.346486431200951,
+      "power_w": 24.203977329058272,
+      "network_usage": {
+        "policy_perception_calls": 109,
+        "new_graph_calls": 0,
+        "reference_graph_calls_for_control": 109,
+        "changed_vs_reference_calls": 0,
+        "mean_abs_output_delta": 0.0,
+        "changed_fraction": 0.0,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "crossed_second_threshold": true
+      },
+      "passed": true,
+      "work_j": 287.54325066918454,
+      "time_s": 11.879999999998855,
+      "command_variation": 12.32032283881795,
+      "goal_progress_m": 3.3126594216670835
+    },
+    {
+      "candidate": "old",
+      "suite": "stress",
+      "case": "curb",
+      "seed": 7300043,
+      "old_default": true,
+      "parameters": {
+        "weight": 0.0,
+        "margin": 0.0,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 8.922937547418103,
+      "power_w": 32.07390333468226,
+      "network_usage": {
+        "policy_perception_calls": 178,
+        "new_graph_calls": 0,
+        "reference_graph_calls_for_control": 178,
+        "changed_vs_reference_calls": 0,
+        "mean_abs_output_delta": 0.0,
+        "changed_fraction": 0.0,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "climbed_raised_surface": true
+      },
+      "passed": true,
+      "work_j": 620.052699266098,
+      "time_s": 19.332000000000644,
+      "command_variation": 25.9824743278938,
+      "goal_progress_m": 3.2777672307850425
+    },
+    {
+      "candidate": "old",
+      "suite": "stress",
+      "case": "ramp",
+      "seed": 7300043,
+      "old_default": true,
+      "parameters": {
+        "weight": 0.0,
+        "margin": 0.0,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 9.50971263397575,
+      "power_w": 20.957981345537156,
+      "network_usage": {
+        "policy_perception_calls": 87,
+        "new_graph_calls": 0,
+        "reference_graph_calls_for_control": 87,
+        "changed_vs_reference_calls": 0,
+        "mean_abs_output_delta": 0.0,
+        "changed_fraction": 0.0,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "climbed_raised_surface": true
+      },
+      "passed": true,
+      "work_j": 201.4481166933055,
+      "time_s": 9.612000000000112,
+      "command_variation": 6.718342604047082,
+      "goal_progress_m": 3.538094126938982
+    },
+    {
+      "candidate": "old",
+      "suite": "stress",
+      "case": "pedestrian",
+      "seed": 7300043,
+      "old_default": true,
+      "parameters": {
+        "weight": 0.0,
+        "margin": 0.0,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 9.218261764016159,
+      "power_w": 7.723385155624129,
+      "network_usage": {
+        "policy_perception_calls": 195,
+        "new_graph_calls": 0,
+        "reference_graph_calls_for_control": 195,
+        "changed_vs_reference_calls": 0,
+        "mean_abs_output_delta": 0.0,
+        "changed_fraction": 0.0,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "encounter_observed": true,
+        "advanced_after_clear": true
+      },
+      "passed": true,
+      "work_j": 164.3227425710823,
+      "time_s": 21.27600000000302,
+      "command_variation": 14.846049701090513,
+      "goal_progress_m": 3.504327281370316
+    },
+    {
+      "candidate": "old",
+      "suite": "stress",
+      "case": "edge",
+      "seed": 7300043,
+      "old_default": true,
+      "parameters": {
+        "weight": 0.0,
+        "margin": 0.0,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 7.817595068825628,
+      "power_w": 2.0630914903104687,
+      "network_usage": {
+        "policy_perception_calls": 370,
+        "new_graph_calls": 0,
+        "reference_graph_calls_for_control": 370,
+        "changed_vs_reference_calls": 0,
+        "mean_abs_output_delta": 0.0,
+        "changed_fraction": 0.0,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "approached_edge": true,
+        "feet_and_body_before_edge": true,
+        "parked_at_edge": true
+      },
+      "passed": true,
+      "work_j": 82.66394983375433,
+      "time_s": 40.06799999999732,
+      "command_variation": 9.27388032444296,
+      "goal_progress_m": 1.1044302248028215
+    },
+    {
+      "candidate": "old",
+      "suite": "stress",
+      "case": "depth_loss",
+      "seed": 7300043,
+      "old_default": true,
+      "parameters": {
+        "weight": 0.0,
+        "margin": 0.0,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 9.460033435368912,
+      "power_w": 11.850918534599055,
+      "network_usage": {
+        "policy_perception_calls": 106,
+        "new_graph_calls": 0,
+        "reference_graph_calls_for_control": 106,
+        "changed_vs_reference_calls": 0,
+        "mean_abs_output_delta": 0.0,
+        "changed_fraction": 0.0,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "advanced_before_outage": true,
+        "actual_camera_outage": true,
+        "parked_during_outage": true,
+        "advanced_after_recovery": true,
+        "no_stale_valid_depth_in_outage": true
+      },
+      "passed": true,
+      "work_j": 170.22659383095095,
+      "time_s": 14.363999999997478,
+      "command_variation": 5.0565165228698294,
+      "goal_progress_m": 3.477637832593476
+    },
+    {
+      "candidate": "candidate",
+      "suite": "stress",
+      "case": "threshold",
+      "seed": 7300007,
+      "old_default": false,
+      "parameters": {
+        "weight": 0.8,
+        "margin": 0.12,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 9.024665425141736,
+      "power_w": 23.468012102735663,
+      "network_usage": {
+        "policy_perception_calls": 208,
+        "new_graph_calls": 208,
+        "reference_graph_calls_for_control": 208,
+        "changed_vs_reference_calls": 5,
+        "mean_abs_output_delta": 9.013719570178252e-06,
+        "changed_fraction": 0.02403846153846154,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "crossed_second_threshold": true
+      },
+      "passed": true,
+      "work_j": 529.7199691830574,
+      "time_s": 22.572000000004603,
+      "command_variation": 18.21541343985991,
+      "goal_progress_m": 3.361634127394678
+    },
+    {
+      "candidate": "candidate",
+      "suite": "stress",
+      "case": "curb",
+      "seed": 7300007,
+      "old_default": false,
+      "parameters": {
+        "weight": 0.8,
+        "margin": 0.12,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 9.157067592347078,
+      "power_w": 35.10878604066075,
+      "network_usage": {
+        "policy_perception_calls": 155,
+        "new_graph_calls": 155,
+        "reference_graph_calls_for_control": 155,
+        "changed_vs_reference_calls": 29,
+        "mean_abs_output_delta": 0.0004191077092001515,
+        "changed_fraction": 0.1870967741935484,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "climbed_raised_surface": true
+      },
+      "passed": true,
+      "work_j": 591.5128272129684,
+      "time_s": 16.847999999997608,
+      "command_variation": 14.986337788688095,
+      "goal_progress_m": 3.615477650131273
+    },
+    {
+      "candidate": "candidate",
+      "suite": "stress",
+      "case": "ramp",
+      "seed": 7300007,
+      "old_default": false,
+      "parameters": {
+        "weight": 0.8,
+        "margin": 0.12,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 9.253639770972047,
+      "power_w": 12.805259261175042,
+      "network_usage": {
+        "policy_perception_calls": 171,
+        "new_graph_calls": 171,
+        "reference_graph_calls_for_control": 171,
+        "changed_vs_reference_calls": 49,
+        "mean_abs_output_delta": 0.0006351128525552694,
+        "changed_fraction": 0.28654970760233917,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "climbed_raised_surface": true
+      },
+      "passed": true,
+      "work_j": 239.25346403579258,
+      "time_s": 18.683999999999852,
+      "command_variation": 13.30336084634627,
+      "goal_progress_m": 3.5971683440993654
+    },
+    {
+      "candidate": "candidate",
+      "suite": "stress",
+      "case": "pedestrian",
+      "seed": 7300007,
+      "old_default": false,
+      "parameters": {
+        "weight": 0.8,
+        "margin": 0.12,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 9.298847916750027,
+      "power_w": 8.446003242000918,
+      "network_usage": {
+        "policy_perception_calls": 194,
+        "new_graph_calls": 194,
+        "reference_graph_calls_for_control": 194,
+        "changed_vs_reference_calls": 39,
+        "mean_abs_output_delta": 0.0007606361099739664,
+        "changed_fraction": 0.20103092783505155,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "encounter_observed": true,
+        "advanced_after_clear": true
+      },
+      "passed": true,
+      "work_j": 178.78499662669984,
+      "time_s": 21.168000000002888,
+      "command_variation": 9.721353332976555,
+      "goal_progress_m": 3.5721942194930243
+    },
+    {
+      "candidate": "candidate",
+      "suite": "stress",
+      "case": "edge",
+      "seed": 7300007,
+      "old_default": false,
+      "parameters": {
+        "weight": 0.8,
+        "margin": 0.12,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 7.725865572188016,
+      "power_w": 1.9200775567493369,
+      "network_usage": {
+        "policy_perception_calls": 369,
+        "new_graph_calls": 369,
+        "reference_graph_calls_for_control": 369,
+        "changed_vs_reference_calls": 10,
+        "mean_abs_output_delta": 7.105150277698589e-05,
+        "changed_fraction": 0.02710027100271003,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "approached_edge": true,
+        "feet_and_body_before_edge": true,
+        "parked_at_edge": true
+      },
+      "passed": true,
+      "work_j": 76.93366754382728,
+      "time_s": 40.06799999999732,
+      "command_variation": 10.75519944602928,
+      "goal_progress_m": 0.9607571324369859
+    },
+    {
+      "candidate": "candidate",
+      "suite": "stress",
+      "case": "depth_loss",
+      "seed": 7300007,
+      "old_default": false,
+      "parameters": {
+        "weight": 0.8,
+        "margin": 0.12,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 9.245752442101317,
+      "power_w": 12.640018392103391,
+      "network_usage": {
+        "policy_perception_calls": 120,
+        "new_graph_calls": 120,
+        "reference_graph_calls_for_control": 120,
+        "changed_vs_reference_calls": 14,
+        "mean_abs_output_delta": 0.0002002269650499026,
+        "changed_fraction": 0.11666666666666667,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "advanced_before_outage": true,
+        "actual_camera_outage": true,
+        "parked_during_outage": true,
+        "advanced_after_recovery": true,
+        "no_stale_valid_depth_in_outage": true
+      },
+      "passed": true,
+      "work_j": 202.03805397933738,
+      "time_s": 15.98399999999658,
+      "command_variation": 17.256207532427972,
+      "goal_progress_m": 3.5483518027794796
+    },
+    {
+      "candidate": "candidate",
+      "suite": "stress",
+      "case": "threshold",
+      "seed": 7300043,
+      "old_default": false,
+      "parameters": {
+        "weight": 0.8,
+        "margin": 0.12,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 9.346486431200951,
+      "power_w": 24.203977329058272,
+      "network_usage": {
+        "policy_perception_calls": 109,
+        "new_graph_calls": 109,
+        "reference_graph_calls_for_control": 109,
+        "changed_vs_reference_calls": 4,
+        "mean_abs_output_delta": 3.551861971890161e-05,
+        "changed_fraction": 0.03669724770642202,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "crossed_second_threshold": true
+      },
+      "passed": true,
+      "work_j": 287.54325066918454,
+      "time_s": 11.879999999998855,
+      "command_variation": 12.32032283881795,
+      "goal_progress_m": 3.3126594216670835
+    },
+    {
+      "candidate": "candidate",
+      "suite": "stress",
+      "case": "curb",
+      "seed": 7300043,
+      "old_default": false,
+      "parameters": {
+        "weight": 0.8,
+        "margin": 0.12,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 8.922937547418103,
+      "power_w": 32.07390333468226,
+      "network_usage": {
+        "policy_perception_calls": 178,
+        "new_graph_calls": 178,
+        "reference_graph_calls_for_control": 178,
+        "changed_vs_reference_calls": 48,
+        "mean_abs_output_delta": 0.0009599140604560295,
+        "changed_fraction": 0.2696629213483146,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "climbed_raised_surface": true
+      },
+      "passed": true,
+      "work_j": 620.052699266098,
+      "time_s": 19.332000000000644,
+      "command_variation": 25.9824743278938,
+      "goal_progress_m": 3.2777672307850425
+    },
+    {
+      "candidate": "candidate",
+      "suite": "stress",
+      "case": "ramp",
+      "seed": 7300043,
+      "old_default": false,
+      "parameters": {
+        "weight": 0.8,
+        "margin": 0.12,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 9.50971263397575,
+      "power_w": 20.957981345537156,
+      "network_usage": {
+        "policy_perception_calls": 87,
+        "new_graph_calls": 87,
+        "reference_graph_calls_for_control": 87,
+        "changed_vs_reference_calls": 23,
+        "mean_abs_output_delta": 0.0004194406942389477,
+        "changed_fraction": 0.26436781609195403,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "climbed_raised_surface": true
+      },
+      "passed": true,
+      "work_j": 201.4481166933055,
+      "time_s": 9.612000000000112,
+      "command_variation": 6.718342604047082,
+      "goal_progress_m": 3.538094126938982
+    },
+    {
+      "candidate": "candidate",
+      "suite": "stress",
+      "case": "pedestrian",
+      "seed": 7300043,
+      "old_default": false,
+      "parameters": {
+        "weight": 0.8,
+        "margin": 0.12,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 9.218261764016159,
+      "power_w": 7.723385155624129,
+      "network_usage": {
+        "policy_perception_calls": 195,
+        "new_graph_calls": 195,
+        "reference_graph_calls_for_control": 195,
+        "changed_vs_reference_calls": 5,
+        "mean_abs_output_delta": 1.4939921406599191e-05,
+        "changed_fraction": 0.02564102564102564,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "encounter_observed": true,
+        "advanced_after_clear": true
+      },
+      "passed": true,
+      "work_j": 164.3227425710823,
+      "time_s": 21.27600000000302,
+      "command_variation": 14.846049701090513,
+      "goal_progress_m": 3.504327281370316
+    },
+    {
+      "candidate": "candidate",
+      "suite": "stress",
+      "case": "edge",
+      "seed": 7300043,
+      "old_default": false,
+      "parameters": {
+        "weight": 0.8,
+        "margin": 0.12,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 7.817595068825628,
+      "power_w": 2.0630914903104687,
+      "network_usage": {
+        "policy_perception_calls": 370,
+        "new_graph_calls": 370,
+        "reference_graph_calls_for_control": 370,
+        "changed_vs_reference_calls": 12,
+        "mean_abs_output_delta": 6.0283525570018874e-05,
+        "changed_fraction": 0.032432432432432434,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "approached_edge": true,
+        "feet_and_body_before_edge": true,
+        "parked_at_edge": true
+      },
+      "passed": true,
+      "work_j": 82.66394983375433,
+      "time_s": 40.06799999999732,
+      "command_variation": 9.27388032444296,
+      "goal_progress_m": 1.1044302248028215
+    },
+    {
+      "candidate": "candidate",
+      "suite": "stress",
+      "case": "depth_loss",
+      "seed": 7300043,
+      "old_default": false,
+      "parameters": {
+        "weight": 0.8,
+        "margin": 0.12,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 9.460033435368912,
+      "power_w": 11.850918534599055,
+      "network_usage": {
+        "policy_perception_calls": 106,
+        "new_graph_calls": 106,
+        "reference_graph_calls_for_control": 106,
+        "changed_vs_reference_calls": 2,
+        "mean_abs_output_delta": 7.976668904412467e-06,
+        "changed_fraction": 0.018867924528301886,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "advanced_before_outage": true,
+        "actual_camera_outage": true,
+        "parked_during_outage": true,
+        "advanced_after_recovery": true,
+        "no_stale_valid_depth_in_outage": true
+      },
+      "passed": true,
+      "work_j": 170.22659383095095,
+      "time_s": 14.363999999997478,
+      "command_variation": 5.0565165228698294,
+      "goal_progress_m": 3.477637832593476
+    },
+    {
+      "candidate": "candidate",
+      "suite": "stress",
+      "case": "threshold",
+      "seed": 7300007,
+      "old_default": false,
+      "parameters": {
+        "weight": 0.8,
+        "margin": 0.12,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 9.024665425141736,
+      "power_w": 23.468012102735663,
+      "network_usage": {
+        "policy_perception_calls": 208,
+        "new_graph_calls": 208,
+        "reference_graph_calls_for_control": 208,
+        "changed_vs_reference_calls": 5,
+        "mean_abs_output_delta": 9.013719570178252e-06,
+        "changed_fraction": 0.02403846153846154,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "crossed_second_threshold": true
+      },
+      "passed": true,
+      "work_j": 529.7199691830574,
+      "time_s": 22.572000000004603,
+      "command_variation": 18.21541343985991,
+      "goal_progress_m": 3.361634127394678
+    },
+    {
+      "candidate": "candidate",
+      "suite": "stress",
+      "case": "curb",
+      "seed": 7300007,
+      "old_default": false,
+      "parameters": {
+        "weight": 0.8,
+        "margin": 0.12,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 9.157067592347078,
+      "power_w": 35.10878604066075,
+      "network_usage": {
+        "policy_perception_calls": 155,
+        "new_graph_calls": 155,
+        "reference_graph_calls_for_control": 155,
+        "changed_vs_reference_calls": 29,
+        "mean_abs_output_delta": 0.0004191077092001515,
+        "changed_fraction": 0.1870967741935484,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "climbed_raised_surface": true
+      },
+      "passed": true,
+      "work_j": 591.5128272129684,
+      "time_s": 16.847999999997608,
+      "command_variation": 14.986337788688095,
+      "goal_progress_m": 3.615477650131273
+    },
+    {
+      "candidate": "candidate",
+      "suite": "stress",
+      "case": "ramp",
+      "seed": 7300007,
+      "old_default": false,
+      "parameters": {
+        "weight": 0.8,
+        "margin": 0.12,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 9.253639770972047,
+      "power_w": 12.805259261175042,
+      "network_usage": {
+        "policy_perception_calls": 171,
+        "new_graph_calls": 171,
+        "reference_graph_calls_for_control": 171,
+        "changed_vs_reference_calls": 49,
+        "mean_abs_output_delta": 0.0006351128525552694,
+        "changed_fraction": 0.28654970760233917,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "climbed_raised_surface": true
+      },
+      "passed": true,
+      "work_j": 239.25346403579258,
+      "time_s": 18.683999999999852,
+      "command_variation": 13.30336084634627,
+      "goal_progress_m": 3.5971683440993654
+    },
+    {
+      "candidate": "candidate",
+      "suite": "stress",
+      "case": "pedestrian",
+      "seed": 7300007,
+      "old_default": false,
+      "parameters": {
+        "weight": 0.8,
+        "margin": 0.12,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 9.298847916750027,
+      "power_w": 8.446003242000918,
+      "network_usage": {
+        "policy_perception_calls": 194,
+        "new_graph_calls": 194,
+        "reference_graph_calls_for_control": 194,
+        "changed_vs_reference_calls": 39,
+        "mean_abs_output_delta": 0.0007606361099739664,
+        "changed_fraction": 0.20103092783505155,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "encounter_observed": true,
+        "advanced_after_clear": true
+      },
+      "passed": true,
+      "work_j": 178.78499662669984,
+      "time_s": 21.168000000002888,
+      "command_variation": 9.721353332976555,
+      "goal_progress_m": 3.5721942194930243
+    },
+    {
+      "candidate": "candidate",
+      "suite": "stress",
+      "case": "edge",
+      "seed": 7300007,
+      "old_default": false,
+      "parameters": {
+        "weight": 0.8,
+        "margin": 0.12,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 7.725865572188016,
+      "power_w": 1.9200775567493369,
+      "network_usage": {
+        "policy_perception_calls": 369,
+        "new_graph_calls": 369,
+        "reference_graph_calls_for_control": 369,
+        "changed_vs_reference_calls": 10,
+        "mean_abs_output_delta": 7.105150277698589e-05,
+        "changed_fraction": 0.02710027100271003,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "approached_edge": true,
+        "feet_and_body_before_edge": true,
+        "parked_at_edge": true
+      },
+      "passed": true,
+      "work_j": 76.93366754382728,
+      "time_s": 40.06799999999732,
+      "command_variation": 10.75519944602928,
+      "goal_progress_m": 0.9607571324369859
+    },
+    {
+      "candidate": "candidate",
+      "suite": "stress",
+      "case": "depth_loss",
+      "seed": 7300007,
+      "old_default": false,
+      "parameters": {
+        "weight": 0.8,
+        "margin": 0.12,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 9.245752442101317,
+      "power_w": 12.640018392103391,
+      "network_usage": {
+        "policy_perception_calls": 120,
+        "new_graph_calls": 120,
+        "reference_graph_calls_for_control": 120,
+        "changed_vs_reference_calls": 14,
+        "mean_abs_output_delta": 0.0002002269650499026,
+        "changed_fraction": 0.11666666666666667,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "advanced_before_outage": true,
+        "actual_camera_outage": true,
+        "parked_during_outage": true,
+        "advanced_after_recovery": true,
+        "no_stale_valid_depth_in_outage": true
+      },
+      "passed": true,
+      "work_j": 202.03805397933738,
+      "time_s": 15.98399999999658,
+      "command_variation": 17.256207532427972,
+      "goal_progress_m": 3.5483518027794796
+    },
+    {
+      "candidate": "candidate",
+      "suite": "stress",
+      "case": "threshold",
+      "seed": 7300043,
+      "old_default": false,
+      "parameters": {
+        "weight": 0.8,
+        "margin": 0.12,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 9.346486431200951,
+      "power_w": 24.203977329058272,
+      "network_usage": {
+        "policy_perception_calls": 109,
+        "new_graph_calls": 109,
+        "reference_graph_calls_for_control": 109,
+        "changed_vs_reference_calls": 4,
+        "mean_abs_output_delta": 3.551861971890161e-05,
+        "changed_fraction": 0.03669724770642202,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "crossed_second_threshold": true
+      },
+      "passed": true,
+      "work_j": 287.54325066918454,
+      "time_s": 11.879999999998855,
+      "command_variation": 12.32032283881795,
+      "goal_progress_m": 3.3126594216670835
+    },
+    {
+      "candidate": "candidate",
+      "suite": "stress",
+      "case": "curb",
+      "seed": 7300043,
+      "old_default": false,
+      "parameters": {
+        "weight": 0.8,
+        "margin": 0.12,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 8.922937547418103,
+      "power_w": 32.07390333468226,
+      "network_usage": {
+        "policy_perception_calls": 178,
+        "new_graph_calls": 178,
+        "reference_graph_calls_for_control": 178,
+        "changed_vs_reference_calls": 48,
+        "mean_abs_output_delta": 0.0009599140604560295,
+        "changed_fraction": 0.2696629213483146,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "climbed_raised_surface": true
+      },
+      "passed": true,
+      "work_j": 620.052699266098,
+      "time_s": 19.332000000000644,
+      "command_variation": 25.9824743278938,
+      "goal_progress_m": 3.2777672307850425
+    },
+    {
+      "candidate": "candidate",
+      "suite": "stress",
+      "case": "ramp",
+      "seed": 7300043,
+      "old_default": false,
+      "parameters": {
+        "weight": 0.8,
+        "margin": 0.12,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 9.50971263397575,
+      "power_w": 20.957981345537156,
+      "network_usage": {
+        "policy_perception_calls": 87,
+        "new_graph_calls": 87,
+        "reference_graph_calls_for_control": 87,
+        "changed_vs_reference_calls": 23,
+        "mean_abs_output_delta": 0.0004194406942389477,
+        "changed_fraction": 0.26436781609195403,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "traversed_feature": true,
+        "crossed_inside_terrain": true,
+        "climbed_raised_surface": true
+      },
+      "passed": true,
+      "work_j": 201.4481166933055,
+      "time_s": 9.612000000000112,
+      "command_variation": 6.718342604047082,
+      "goal_progress_m": 3.538094126938982
+    },
+    {
+      "candidate": "candidate",
+      "suite": "stress",
+      "case": "pedestrian",
+      "seed": 7300043,
+      "old_default": false,
+      "parameters": {
+        "weight": 0.8,
+        "margin": 0.12,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 9.218261764016159,
+      "power_w": 7.723385155624129,
+      "network_usage": {
+        "policy_perception_calls": 195,
+        "new_graph_calls": 195,
+        "reference_graph_calls_for_control": 195,
+        "changed_vs_reference_calls": 5,
+        "mean_abs_output_delta": 1.4939921406599191e-05,
+        "changed_fraction": 0.02564102564102564,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "encounter_observed": true,
+        "advanced_after_clear": true
+      },
+      "passed": true,
+      "work_j": 164.3227425710823,
+      "time_s": 21.27600000000302,
+      "command_variation": 14.846049701090513,
+      "goal_progress_m": 3.504327281370316
+    },
+    {
+      "candidate": "candidate",
+      "suite": "stress",
+      "case": "edge",
+      "seed": 7300043,
+      "old_default": false,
+      "parameters": {
+        "weight": 0.8,
+        "margin": 0.12,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 7.817595068825628,
+      "power_w": 2.0630914903104687,
+      "network_usage": {
+        "policy_perception_calls": 370,
+        "new_graph_calls": 370,
+        "reference_graph_calls_for_control": 370,
+        "changed_vs_reference_calls": 12,
+        "mean_abs_output_delta": 6.0283525570018874e-05,
+        "changed_fraction": 0.032432432432432434,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "approached_edge": true,
+        "feet_and_body_before_edge": true,
+        "parked_at_edge": true
+      },
+      "passed": true,
+      "work_j": 82.66394983375433,
+      "time_s": 40.06799999999732,
+      "command_variation": 9.27388032444296,
+      "goal_progress_m": 1.1044302248028215
+    },
+    {
+      "candidate": "candidate",
+      "suite": "stress",
+      "case": "depth_loss",
+      "seed": 7300043,
+      "old_default": false,
+      "parameters": {
+        "weight": 0.8,
+        "margin": 0.12,
+        "alpha": 0.0
+      },
+      "heads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hazards": {
+        "fall": false,
+        "collision": false,
+        "crossed_edge": false,
+        "moving_during_observed_outage": false
+      },
+      "unsafe": false,
+      "reward": 9.460033435368912,
+      "power_w": 11.850918534599055,
+      "network_usage": {
+        "policy_perception_calls": 106,
+        "new_graph_calls": 106,
+        "reference_graph_calls_for_control": 106,
+        "changed_vs_reference_calls": 2,
+        "mean_abs_output_delta": 7.976668904412467e-06,
+        "changed_fraction": 0.018867924528301886,
+        "shadow_reference_calls_for_audit": 0
+      },
+      "temporal_intervention_steps": 0,
+      "checks": {
+        "no_fall": true,
+        "no_collision": true,
+        "reached_goal": true,
+        "advanced_before_outage": true,
+        "actual_camera_outage": true,
+        "parked_during_outage": true,
+        "advanced_after_recovery": true,
+        "no_stale_valid_depth_in_outage": true
+      },
+      "passed": true,
+      "work_j": 170.22659383095095,
+      "time_s": 14.363999999997478,
+      "command_variation": 5.0565165228698294,
+      "goal_progress_m": 3.477637832593476
+    }
+  ]
+}

@@ -15,9 +15,16 @@ def main():
     p.add_argument("--seed", type=int, default=186701)
     p.add_argument("--model", default=DEFAULT_MODEL)
     p.add_argument("--headless", action="store_true")
-    p.add_argument("--stress", action="store_true", help="运行带视野遮挡和相机延迟的压力场景")
+    group = p.add_mutually_exclusive_group()
+    group.add_argument("--transfer", action="store_true", help="运行带交错障碍的首组迁移场景，须指定登记的种子")
+    group.add_argument("--stress", action="store_true", help="运行带视野遮挡和相机延迟的压力场景")
     args = p.parse_args()
-    if args.stress:
+    if args.transfer:
+        from .transfer_panel import BASES, SEEDS, TransferEnv
+        if args.case not in BASES or args.seed not in SEEDS:
+            p.error(f"迁移场景 {BASES}，可用种子 {SEEDS}")
+        env = TransferEnv(args.case, args.seed)
+    elif args.stress:
         from .stress import STRESS_CASES, StressEnv
         if args.case not in STRESS_CASES:
             p.error("可用压力场景：" + ", ".join(STRESS_CASES))

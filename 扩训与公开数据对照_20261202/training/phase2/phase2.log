@@ -1,0 +1,21 @@
+Physical index, UUID, model, free MiB, utilization %
+0, device-id-omitted, NVIDIA L20, 2267, 96
+1, device-id-omitted, NVIDIA L20, 4078, 100
+2, device-id-omitted, NVIDIA L20, 8258, 99
+3, device-id-omitted, NVIDIA L20, 1830, 99
+4, device-id-omitted, NVIDIA L20, 5451, 100
+5, device-id-omitted, NVIDIA L20, 3670, 0
+6, device-id-omitted, NVIDIA L20, 5465, 100
+7, device-id-omitted, NVIDIA L20, 3794, 100
+
+{'physical_gpu': 5, 'gpu_name': 'NVIDIA L20', 'free_mib': 3670, 'stage': 2, 'seed': 30002, 'min_epochs': 34, 'max_epochs': 46, 'lr': 0.00011, 'eta_min': 2e-05, 'batch': [432, 304, 64, 48, 48], 'updates_per_epoch': 524, 'counts': [226304, 54546, 109824, 31745], 'priority_pool': 5313, 'balanced_priority_layouts': 23, 'priority_type': 'half delayed, half layout-balanced failure features', 'anchor_weight': 0.18, 'trainable': 100644, 'frozen': 106588}
+0 None 0.06254988853748028
+4 0.06221691891551018 0.06215794909713615
+8 0.061624832451343536 0.061906864826495836
+12 0.061137132346630096 0.061770048182234805
+16 0.0606815330684185 0.06141532871458266
+20 0.06032225117087364 0.06137487085456522
+24 0.059942491352558136 0.06123095033515213
+28 0.05968113988637924 0.061078239200461626
+32 0.05947369337081909 0.060822991652366445
+Completed 2 34 5

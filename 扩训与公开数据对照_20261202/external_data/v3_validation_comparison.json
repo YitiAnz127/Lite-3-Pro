@@ -1,0 +1,282 @@
+{
+  "repository": "leggedrobotics/grand_tour_dataset",
+  "revision": "af6b6dd6f91696f8ec8c98134e195514834911b2",
+  "real_aggregate_sha256": "be74f881c96c9b6ca8153698126d1239202e5c9e63ea7867a95aec85a3e6a620",
+  "virtual_grid": [
+    12,
+    24
+  ],
+  "common_fov_rays": 264,
+  "common_fov_lower_center_rays": 36,
+  "valid_axial_depth_m": [
+    0.2,
+    4.0
+  ],
+  "common_fov_real": {
+    "frames": 24,
+    "rays": 6912,
+    "within_0p2_4m_fraction": 0.5842013888888888,
+    "valid_fraction_frame_p10_p50_p90": [
+      0.5447916666666667,
+      0.6232638888888888,
+      0.671875
+    ],
+    "zero_fraction": 0.1863425925925926,
+    "out_of_native_fov_fraction": 0.08333333333333333,
+    "within_range_among_observable": 0.6373106060606061,
+    "lower_center_within_range_among_observable": 0.9120370370370371,
+    "positive_below_0p2m_fraction": 0.00028935185185185184,
+    "beyond_4m_fraction": 0.14583333333333334,
+    "lower_center_valid_fraction": 0.6840277777777777,
+    "five_sector_valid_fraction": [
+      0.5770833333333333,
+      0.5792824074074074,
+      0.5740740740740741,
+      0.6041666666666666,
+      0.58125
+    ],
+    "valid_depth_m_p10_p50_p90": [
+      0.7200827956199646,
+      1.1782269477844238,
+      2.6995147943496702
+    ],
+    "frames_below_input_coverage_threshold": 2
+  },
+  "v3_validation": {
+    "static": {
+      "split": "validation",
+      "archive_sha256": "17a726976275d3aafed95e9964513a8a9b07e4d80c467343d5aa37ea49831cc1",
+      "grid": {
+        "frames": 15360,
+        "rays": 4423680,
+        "within_0p2_4m_fraction": 0.6437870732060185,
+        "valid_fraction_frame_p10_p50_p90": [
+          0.4861111111111111,
+          0.6527777777777778,
+          0.7986111111111112
+        ],
+        "zero_fraction": 0.3559837058738426,
+        "out_of_native_fov_fraction": 0.0,
+        "within_range_among_observable": 0.6437870732060185,
+        "lower_center_within_range_among_observable": 0.8964694552951389,
+        "positive_below_0p2m_fraction": 0.0002292209201388889,
+        "beyond_4m_fraction": 0.0,
+        "lower_center_valid_fraction": 0.8964694552951388,
+        "five_sector_valid_fraction": [
+          0.6520442708333334,
+          0.6386266637731481,
+          0.6291910807291666,
+          0.6386112919560185,
+          0.6609505208333334
+        ],
+        "valid_depth_m_p10_p50_p90": [
+          0.459228515625,
+          0.845703125,
+          2.31640625
+        ],
+        "frames_below_input_coverage_threshold": 254
+      },
+      "common_fov_grid": {
+        "frames": 15360,
+        "rays": 4423680,
+        "within_0p2_4m_fraction": 0.5665470829716435,
+        "valid_fraction_frame_p10_p50_p90": [
+          0.4097222222222222,
+          0.5729166666666666,
+          0.71875
+        ],
+        "zero_fraction": 0.34993557400173614,
+        "out_of_native_fov_fraction": 0.08333333333333333,
+        "within_range_among_observable": 0.6180513632417929,
+        "lower_center_within_range_among_observable": 0.886328125,
+        "positive_below_0p2m_fraction": 0.00018400969328703702,
+        "beyond_4m_fraction": 0.0,
+        "lower_center_valid_fraction": 0.66474609375,
+        "five_sector_valid_fraction": [
+          0.5747710503472222,
+          0.561131004050926,
+          0.5518292462384259,
+          0.5616093388310185,
+          0.5837847222222222
+        ],
+        "valid_depth_m_p10_p50_p90": [
+          0.499267578125,
+          0.93017578125,
+          2.443359375
+        ],
+        "frames_below_input_coverage_threshold": 308
+      },
+      "layout_count": 96,
+      "layout_seed_range": [
+        31000000,
+        31007011
+      ],
+      "delta_vs_real": {
+        "coverage_percentage_points": -1.9259242818813194,
+        "median_in_band_depth_m": -0.24805116653442383
+      }
+    },
+    "rollout": {
+      "split": "validation",
+      "archive_sha256": "524ce279118f672fd4a9175b4c6155cd0aedc60b67244ccc9ce54e3d0cfdf783",
+      "grid": {
+        "frames": 5850,
+        "rays": 1684800,
+        "within_0p2_4m_fraction": 0.6707270892687559,
+        "valid_fraction_frame_p10_p50_p90": [
+          0.5277777777777778,
+          0.6736111111111112,
+          0.8125
+        ],
+        "zero_fraction": 0.3290948480531814,
+        "out_of_native_fov_fraction": 0.0,
+        "within_range_among_observable": 0.6707270892687559,
+        "lower_center_within_range_among_observable": 0.9145014245014245,
+        "positive_below_0p2m_fraction": 0.00017806267806267807,
+        "beyond_4m_fraction": 0.0,
+        "lower_center_valid_fraction": 0.9145014245014246,
+        "five_sector_valid_fraction": [
+          0.6686894586894587,
+          0.6430460588793923,
+          0.6584876543209877,
+          0.6792782526115859,
+          0.7066666666666667
+        ],
+        "valid_depth_m_p10_p50_p90": [
+          0.455078125,
+          0.755859375,
+          2.251953125
+        ],
+        "frames_below_input_coverage_threshold": 21
+      },
+      "common_fov_grid": {
+        "frames": 5850,
+        "rays": 1684800,
+        "within_0p2_4m_fraction": 0.5920477207977208,
+        "valid_fraction_frame_p10_p50_p90": [
+          0.4548611111111111,
+          0.5902777777777778,
+          0.7291666666666666
+        ],
+        "zero_fraction": 0.32453169515669517,
+        "out_of_native_fov_fraction": 0.08333333333333333,
+        "within_range_among_observable": 0.6458702408702409,
+        "lower_center_within_range_among_observable": 0.9060731244064577,
+        "positive_below_0p2m_fraction": 8.725071225071225e-05,
+        "beyond_4m_fraction": 0.0,
+        "lower_center_valid_fraction": 0.6795548433048433,
+        "five_sector_valid_fraction": [
+          0.5902877492877493,
+          0.5657312440645774,
+          0.5801685660018994,
+          0.5998314339981007,
+          0.6267977207977208
+        ],
+        "valid_depth_m_p10_p50_p90": [
+          0.5,
+          0.84033203125,
+          2.369140625
+        ],
+        "frames_below_input_coverage_threshold": 43
+      },
+      "layout_count": 48,
+      "layout_seed_range": [
+        36000000,
+        36007005
+      ],
+      "delta_vs_real": {
+        "coverage_percentage_points": 0.8559634809634842,
+        "median_in_band_depth_m": -0.33789491653442383
+      }
+    },
+    "latency": {
+      "split": "validation",
+      "archive_sha256": "c01632b01411835fa46b8ddb9c638395333624772e2a18205a23e07a6537ccd1",
+      "grid": {
+        "frames": 1622,
+        "rays": 467136,
+        "within_0p2_4m_fraction": 0.6441485991231676,
+        "valid_fraction_frame_p10_p50_p90": [
+          0.4895833333333333,
+          0.65625,
+          0.7881944444444444
+        ],
+        "zero_fraction": 0.35584711946842035,
+        "out_of_native_fov_fraction": 0.0,
+        "within_range_among_observable": 0.6441485991231676,
+        "lower_center_within_range_among_observable": 0.9151767365392519,
+        "positive_below_0p2m_fraction": 4.281408412111248e-06,
+        "beyond_4m_fraction": 0.0,
+        "lower_center_valid_fraction": 0.9151767365392519,
+        "five_sector_valid_fraction": [
+          0.6703144266337855,
+          0.6347616111796136,
+          0.630274695163721,
+          0.6271663926565283,
+          0.6617653103164817
+        ],
+        "valid_depth_m_p10_p50_p90": [
+          0.462890625,
+          0.76220703125,
+          2.208984375
+        ],
+        "frames_below_input_coverage_threshold": 3
+      },
+      "common_fov_grid": {
+        "frames": 1622,
+        "rays": 467136,
+        "within_0p2_4m_fraction": 0.564657829839704,
+        "valid_fraction_frame_p10_p50_p90": [
+          0.4131944444444444,
+          0.5746527777777777,
+          0.7048611111111112
+        ],
+        "zero_fraction": 0.3520088368269626,
+        "out_of_native_fov_fraction": 0.08333333333333333,
+        "within_range_among_observable": 0.6159903598251317,
+        "lower_center_within_range_among_observable": 0.9039251952322236,
+        "positive_below_0p2m_fraction": 0.0,
+        "beyond_4m_fraction": 0.0,
+        "lower_center_valid_fraction": 0.6779438964241677,
+        "five_sector_valid_fraction": [
+          0.5903205918618989,
+          0.5550417865461023,
+          0.5512912727770928,
+          0.548260035621318,
+          0.5818434032059187
+        ],
+        "valid_depth_m_p10_p50_p90": [
+          0.51220703125,
+          0.8466796875,
+          2.333984375
+        ],
+        "frames_below_input_coverage_threshold": 10
+      },
+      "layout_count": 15,
+      "layout_seed_range": [
+        38300000,
+        38304002
+      ],
+      "depth_age_s_and_frame_counts": [
+        {
+          "age_s": 0.108,
+          "frames": 522
+        },
+        {
+          "age_s": 0.216,
+          "frames": 550
+        },
+        {
+          "age_s": 0.324,
+          "frames": 550
+        }
+      ],
+      "delta_vs_real": {
+        "coverage_percentage_points": -2.132024623547435,
+        "median_in_band_depth_m": -0.33154726028442383
+      }
+    }
+  },
+  "network_payload_bytes": 0,
+  "note": "Compares archived depth inputs under a common camera-frame mask; no labels, transfer episodes or model outputs are read."
+}

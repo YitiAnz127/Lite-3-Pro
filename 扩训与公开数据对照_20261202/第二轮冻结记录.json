@@ -1,0 +1,24 @@
+{
+  "model": "9ecf4219e60a9717de3caa298e9906ddea653d3ef476ac99c5a8b7d5d57f293c",
+  "reference": "80c8620ef5aa7995b1324c033cf0f971ec5d3ffb6a38bd12f34e9530ec7e8bfc",
+  "sidecar": "50f31130f9de316140e3aaa66330e93bf1c2f93ff340a05b0afa96d0b19243a4",
+  "source": {
+    "avoidance.py": "610cd3231ce9e29e03c4d87b56b08bdc8716d1c5fd280ef37e348ba6bdcdbcd9",
+    "brace_control.py": "aa3d85ada4b253926106f3a097c3f6dd6cc8895aaa60f4fe9e26576a9e3a8675",
+    "command_filter.py": "c19d6e34ff8ab52e6e8efbb983b07876426b42384f4bb5cdb0b60a0cffd8cd05",
+    "corridor_upgrade.py": "60c2a8cce30a9615edee76286ac80efc859c03eae94e131ae0a316553e2bd780",
+    "crossing_release.py": "b06881c7880fc3bcebbda086aea457dab1ab320468e7d41e2490df7d99bd8e58",
+    "finish_control.py": "90a7eba76c2bfe33f9b101801c9fd6031b42ab5562a39398b8e371adf810a9e5",
+    "person_guard.py": "df53caed9b6aeafc8c17140ed2cefff75c65b128041d86dcddd6533bd30587b6",
+    "policy.py": "56567e47e74d096026a9c2dced0cbfcd90e91777ba5b112178d3bd98da1e0aa9",
+    "reacquire.py": "39d9e771d36af9c1e2132d2ec911c037a35c8ec784e8bfaf10ba98e5a8279b13",
+    "recovery_control.py": "d874f3191227b8acecd1bac510a47137a054c44bec83aab3bffb9be40c641cd5",
+    "scaled_temporal.py": "ee71bb3e730296cf03cbfa5073c727d5c4a2d6442f17b33660fc873e3d7dc2dc",
+    "scale_control.py": "23627601dc9fd76900799c17a4e583809f3e5ea5cb3ea4b820b5e98d57a6e6f1",
+    "stable_control.py": "1ce3f8060ae7dfb2c3882439e0190a329fdde33e79e1e3c570422f0ced58b752",
+    "temporal_control.py": "e1b74c286b1e93ec676ccffe5bcb23ee8c255fe94a7f32b793c649fbb9279ea1",
+    "__init__.py": "40de75db4e8b141aa625ebed794d6f572030f37a79d3af720149f3dbb17cd2ae"
+  },
+  "calibration": "two rounds: initial semantics and subsequently exposed 4900 layouts",
+  "blind_lock": "lite3_transfer_5200_v1"
+}

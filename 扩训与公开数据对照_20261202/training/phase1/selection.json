@@ -1,0 +1,36 @@
+{
+  "epoch": 41,
+  "val_loss": 0.06254988853748028,
+  "validation": {
+    "static": {
+      "n": 15360,
+      "loss": 0.09926250775655111,
+      "weighted_mae": 0.2062304973602295,
+      "missed_risk": 1610,
+      "high_risk": 22322
+    },
+    "rollout": {
+      "n": 5850,
+      "loss": 0.025837269318409455,
+      "weighted_mae": 0.11067000951522436,
+      "missed_risk": 79,
+      "high_risk": 5549
+    }
+  },
+  "training_loss": 0.06767132133245468,
+  "unanchored_training_loss": 0.06755424290895462,
+  "plateau": {
+    "enough_epochs": true,
+    "val_window_means": [
+      0.06315062387172993,
+      0.06266826428307427
+    ],
+    "train_window_means": [
+      0.06858151853084564,
+      0.06793702542781829
+    ],
+    "recent_best_gain": 0.0006815843704419261,
+    "validation_plateau": false,
+    "training_plateau": true
+  }
+}

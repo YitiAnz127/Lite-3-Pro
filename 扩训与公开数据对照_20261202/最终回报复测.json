@@ -1,0 +1,236 @@
+{
+  "summaries": [
+    {
+      "passed": 12,
+      "unsafe": 0,
+      "mean_reward": 9.01212358040374
+    },
+    {
+      "passed": 12,
+      "unsafe": 0,
+      "mean_reward": 9.01212358040374
+    }
+  ],
+  "runs": [
+    [
+      {
+        "case": "threshold",
+        "seed": 7300007,
+        "passed": true,
+        "fallen": false,
+        "collision": false,
+        "unsafe": false,
+        "reward": 9.024665425141736
+      },
+      {
+        "case": "curb",
+        "seed": 7300007,
+        "passed": true,
+        "fallen": false,
+        "collision": false,
+        "unsafe": false,
+        "reward": 9.157067592347078
+      },
+      {
+        "case": "ramp",
+        "seed": 7300007,
+        "passed": true,
+        "fallen": false,
+        "collision": false,
+        "unsafe": false,
+        "reward": 9.253639770972047
+      },
+      {
+        "case": "pedestrian",
+        "seed": 7300007,
+        "passed": true,
+        "fallen": false,
+        "collision": false,
+        "unsafe": false,
+        "reward": 9.298847916750027
+      },
+      {
+        "case": "edge",
+        "seed": 7300007,
+        "passed": true,
+        "fallen": false,
+        "collision": false,
+        "unsafe": false,
+        "reward": 7.725865572188016
+      },
+      {
+        "case": "depth_loss",
+        "seed": 7300007,
+        "passed": true,
+        "fallen": false,
+        "collision": false,
+        "unsafe": false,
+        "reward": 9.416596577715863
+      },
+      {
+        "case": "threshold",
+        "seed": 7300043,
+        "passed": true,
+        "fallen": false,
+        "collision": false,
+        "unsafe": false,
+        "reward": 9.346486431200951
+      },
+      {
+        "case": "curb",
+        "seed": 7300043,
+        "passed": true,
+        "fallen": false,
+        "collision": false,
+        "unsafe": false,
+        "reward": 8.922937547418103
+      },
+      {
+        "case": "ramp",
+        "seed": 7300043,
+        "passed": true,
+        "fallen": false,
+        "collision": false,
+        "unsafe": false,
+        "reward": 9.50971263397575
+      },
+      {
+        "case": "pedestrian",
+        "seed": 7300043,
+        "passed": true,
+        "fallen": false,
+        "collision": false,
+        "unsafe": false,
+        "reward": 9.218261764016159
+      },
+      {
+        "case": "edge",
+        "seed": 7300043,
+        "passed": true,
+        "fallen": false,
+        "collision": false,
+        "unsafe": false,
+        "reward": 7.817595068825628
+      },
+      {
+        "case": "depth_loss",
+        "seed": 7300043,
+        "passed": true,
+        "fallen": false,
+        "collision": false,
+        "unsafe": false,
+        "reward": 9.453806664293515
+      }
+    ],
+    [
+      {
+        "case": "threshold",
+        "seed": 7300007,
+        "passed": true,
+        "fallen": false,
+        "collision": false,
+        "unsafe": false,
+        "reward": 9.024665425141736
+      },
+      {
+        "case": "curb",
+        "seed": 7300007,
+        "passed": true,
+        "fallen": false,
+        "collision": false,
+        "unsafe": false,
+        "reward": 9.157067592347078
+      },
+      {
+        "case": "ramp",
+        "seed": 7300007,
+        "passed": true,
+        "fallen": false,
+        "collision": false,
+        "unsafe": false,
+        "reward": 9.253639770972047
+      },
+      {
+        "case": "pedestrian",
+        "seed": 7300007,
+        "passed": true,
+        "fallen": false,
+        "collision": false,
+        "unsafe": false,
+        "reward": 9.298847916750027
+      },
+      {
+        "case": "edge",
+        "seed": 7300007,
+        "passed": true,
+        "fallen": false,
+        "collision": false,
+        "unsafe": false,
+        "reward": 7.725865572188016
+      },
+      {
+        "case": "depth_loss",
+        "seed": 7300007,
+        "passed": true,
+        "fallen": false,
+        "collision": false,
+        "unsafe": false,
+        "reward": 9.416596577715863
+      },
+      {
+        "case": "threshold",
+        "seed": 7300043,
+        "passed": true,
+        "fallen": false,
+        "collision": false,
+        "unsafe": false,
+        "reward": 9.346486431200951
+      },
+      {
+        "case": "curb",
+        "seed": 7300043,
+        "passed": true,
+        "fallen": false,
+        "collision": false,
+        "unsafe": false,
+        "reward": 8.922937547418103
+      },
+      {
+        "case": "ramp",
+        "seed": 7300043,
+        "passed": true,
+        "fallen": false,
+        "collision": false,
+        "unsafe": false,
+        "reward": 9.50971263397575
+      },
+      {
+        "case": "pedestrian",
+        "seed": 7300043,
+        "passed": true,
+        "fallen": false,
+        "collision": false,
+        "unsafe": false,
+        "reward": 9.218261764016159
+      },
+      {
+        "case": "edge",
+        "seed": 7300043,
+        "passed": true,
+        "fallen": false,
+        "collision": false,
+        "unsafe": false,
+        "reward": 7.817595068825628
+      },
+      {
+        "case": "depth_loss",
+        "seed": 7300043,
+        "passed": true,
+        "fallen": false,
+        "collision": false,
+        "unsafe": false,
+        "reward": 9.453806664293515
+      }
+    ]
+  ]
+}

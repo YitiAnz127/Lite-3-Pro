@@ -9,3 +9,5 @@ runs/
 .DS_Store
 Thumbs.db
 
+# Reconstructed from checked-in, SHA-256-verified parts.
+/扩训与公开数据对照_20261202/v3_data/static/train.npz

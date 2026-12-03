@@ -1,0 +1,86 @@
+{
+  "winner": "semantic",
+  "eligible": [
+    "clearance_and_risk",
+    "risk_consensus",
+    "semantic",
+    "semantic_temporal"
+  ],
+  "scores": {
+    "cem": {
+      "loss": 0.052684761122265444,
+      "platforms": [
+        {
+          "passed": 72,
+          "unsafe": 1,
+          "reward": 8.577639657479235
+        },
+        {
+          "passed": 73,
+          "unsafe": 1,
+          "reward": 8.731387743740257
+        }
+      ]
+    },
+    "clearance_and_risk": {
+      "loss": 0.05815591919898485,
+      "platforms": [
+        {
+          "passed": 74,
+          "unsafe": 0,
+          "reward": 9.069872848820285
+        },
+        {
+          "passed": 74,
+          "unsafe": 0,
+          "reward": 9.077438405976398
+        }
+      ]
+    },
+    "risk_consensus": {
+      "loss": 0.059187464610735326,
+      "platforms": [
+        {
+          "passed": 74,
+          "unsafe": 0,
+          "reward": 9.068131704587268
+        },
+        {
+          "passed": 74,
+          "unsafe": 0,
+          "reward": 9.074430475765219
+        }
+      ]
+    },
+    "semantic": {
+      "loss": 0.05812856296898597,
+      "platforms": [
+        {
+          "passed": 74,
+          "unsafe": 0,
+          "reward": 9.079103939662826
+        },
+        {
+          "passed": 74,
+          "unsafe": 0,
+          "reward": 9.085999405055219
+        }
+      ]
+    },
+    "semantic_temporal": {
+      "loss": 0.05812856296898597,
+      "platforms": [
+        {
+          "passed": 74,
+          "unsafe": 0,
+          "reward": 9.076754225505159
+        },
+        {
+          "passed": 74,
+          "unsafe": 0,
+          "reward": 9.083871641062903
+        }
+      ]
+    }
+  }
+}

@@ -156,7 +156,7 @@ def norm_arrays(rows,case,seed,variant):
                 aug_kind=np.asarray(aug,np.uint8))
 
 
-def static_rows(scene,seed,count):
+def static_rows(scene,seed,count,*,image_corrupt=corrupt):
     r=np.random.default_rng(seed)
     m=create_model(scene);d=mujoco.MjData(m);mujoco.mj_forward(m,d)
     cam=DepthCamera(m,d,scene,r)
@@ -189,24 +189,29 @@ def static_rows(scene,seed,count):
         native[valid]=np.clip(native[valid]+r.normal(0,.002+.0015*native[valid]**2),.20,4.)
         if scene.loss_interval is not None and scene.loss_interval[0]<=t<scene.loss_interval[1]:
             step+=1;continue
-        depth,aug=corrupt(native,step,r,cfg)
+        depth,aug=image_corrupt(native,step,r,cfg)
         if np.any(depth):
             rows.append((depth,clean,(roll,pitch),targets(scene,x,y,yaw,t),step,t,(x,y,yaw),aug))
         step+=1
     return rows,{"attempted_states":step,"termination":"static_pose_draws"}
 
 
-def rollout_rows(scene,seed,teacher,cap,split):
-    _,controller_cls=frozen_modules(teacher)
-    ctrl=controller_cls(Path(teacher)/"vision.onnx",mode="learned")
+def rollout_rows(scene,seed,teacher,cap,split,*,controller_factory=None,image_corrupt=corrupt,
+                 horizon_s=26.,include_teacher_stats=False):
+    if controller_factory is None:
+        _,controller_factory=frozen_modules(teacher)
+    ctrl=controller_factory(Path(teacher)/"vision.onnx",mode="learned")
+    action_reasons = {}
     env=WalkEnv(scene.case,seed,mode="development",scene_factory=lambda *a,**kw: scene)
     r=np.random.default_rng(seed);cfg=appearance(seed);rows=[];steps=0;reason="time_limit"
     try:
         obs=env.reset();check_stages(scene,env.robot.model,env.robot.data)
-        while obs["t"]<26.:
+        while obs["t"]<horizon_s:
             t=float(obs["t"])
-            depth,aug=corrupt(obs["depth"],steps,r,cfg)
+            depth,aug=image_corrupt(obs["depth"],steps,r,cfg)
             action=ctrl.act(dict(obs,depth=depth,valid=depth>0))
+            if include_teacher_stats:
+                action_reasons[ctrl.last_reason] = 1 + action_reasons.get(ctrl.last_reason, 0)
             if np.any(depth):
                 clean,_=env.camera.capture(t,corrupt=False)
                 body=env.robot.data.xmat[env.body].reshape(3,3)
@@ -229,7 +234,11 @@ def rollout_rows(scene,seed,teacher,cap,split):
             risk=np.asarray([.45+max(1-rows[j][3][0].min(),rows[j][3][1:].max()) for j in extra])
             take=np.sort(np.r_[keep,r.choice(extra,cap-len(keep),False,p=risk/risk.sum())])
         rows=[rows[j] for j in take]
-    return rows,{"attempted_states":steps,"termination":reason}
+    report={"attempted_states":steps,"termination":reason}
+    if include_teacher_stats:
+        report.update(teacher_class=type(ctrl).__module__+"."+type(ctrl).__name__,
+                      action_reasons=action_reasons,finish_extra_speed=ctrl.finish_extra_speed)
+    return rows,report
 
 
 def collect(task):

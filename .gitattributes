@@ -10,4 +10,5 @@
 *.png binary
 *.jpg binary
 *.STL binary
-
+*.npz.001 binary
+*.npz.002 binary

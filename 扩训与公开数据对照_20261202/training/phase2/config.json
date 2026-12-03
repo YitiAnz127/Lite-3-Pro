@@ -1,0 +1,31 @@
+{
+  "physical_gpu": 5,
+  "gpu_name": "NVIDIA L20",
+  "free_mib": 3670,
+  "stage": 2,
+  "seed": 30002,
+  "min_epochs": 34,
+  "max_epochs": 46,
+  "lr": 0.00011,
+  "eta_min": 2e-05,
+  "batch": [
+    432,
+    304,
+    64,
+    48,
+    48
+  ],
+  "updates_per_epoch": 524,
+  "counts": [
+    226304,
+    54546,
+    109824,
+    31745
+  ],
+  "priority_pool": 5313,
+  "balanced_priority_layouts": 23,
+  "priority_type": "half delayed, half layout-balanced failure features",
+  "anchor_weight": 0.18,
+  "trainable": 100644,
+  "frozen": 106588
+}

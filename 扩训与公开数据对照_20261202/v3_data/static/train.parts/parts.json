@@ -1,0 +1,17 @@
+{
+  "filename": "train.npz",
+  "bytes": 158670635,
+  "sha256": "49ca2830d291f564cdf4614b2775c3bdeb91e799214b1f58577da024f43cca5e",
+  "parts": [
+    {
+      "name": "train.npz.001",
+      "bytes": 83886080,
+      "sha256": "b944dfe0edb4f019fbf6044806a1bb5f5456350473ebd507ed8cea936957f95d"
+    },
+    {
+      "name": "train.npz.002",
+      "bytes": 74784555,
+      "sha256": "bc212c15b1e9c45cf1db7900a69b783b026bb7519e3dc29a91572d95d5b46f9b"
+    }
+  ]
+}
