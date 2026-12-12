@@ -35,7 +35,7 @@ python -m pip install -r requirements.txt
 python -m lite3_terrain.demo --case sidewalk
 ```
 
-Windows 也可在安装依赖后双击 [启动仿真.cmd](启动仿真.cmd) 选择场景。服务器或无图形界面的机器可直接运行高路缘回合：
+Windows 安装依赖后可双击 [启动仿真.cmd](启动仿真.cmd) 选择场景。以下两条命令无需图形界面，分别运行低摩擦路缘和错列路桩场景。
 
 ```bash
 python -m lite3_terrain.demo --case curb --seed 9100067 --stress --headless
@@ -62,11 +62,14 @@ python -m lite3_terrain.demo --case sidewalk --seed 49000103 --transfer --headle
 
 两端使用相同权重与参数，均记录到 0 次跌倒、0 次危险障碍碰撞。这 74 个固定布局参与了后期调参，结果表示这些布局上的仿真回归表现。目标相对定位由模拟器提供；真实相机标定、负载和实机通行能力仍待验证。[Windows 逐局结果](扩训与公开数据对照_20261202/评估/windows/fixed_final/report.json) · [Linux 逐局结果](扩训与公开数据对照_20261202/评估/linux/fixed_final/report.json)
 
-运行相机几何测试和完整验收：
+2026-12-12 用仓库默认权重在 Windows 复跑。固定面板 **74/74、零危险事件**，第二组独立迁移面板 **22/24、一次偏置门框碰撞**，与归档结果一致。[独立续验协议](扩训与公开数据对照_20261202/独立续验协议.md) · [Windows 迁移逐局记录](扩训与公开数据对照_20261202/评估/windows/fresh_final/report.json)
+
+运行相机、通道保护测试以及两套验收。
 
 ```bash
-python -m unittest lite3_terrain.test_camera -v
+python -m unittest lite3_terrain.test_camera lite3_terrain.test_corridor -v
 python -m lite3_terrain.acceptance run --label current --policy-root lite3_terrain --module crossing_release --model lite3_terrain/vision.onnx --out runs/acceptance_current --workers 4
+python -m lite3_terrain.transfer_validation run --lock "扩训与公开数据对照_20261202/transfer_lock_5200.json" --label current --policy-root lite3_terrain --module crossing_release --model lite3_terrain/vision.onnx --out runs/heldout_current --workers 4
 ```
 
 `--out` 需要新目录。报告中的实测环境为 MuJoCo 3.3.7、ONNX Runtime 1.20.1；Windows 使用 Python 3.13.5 / NumPy 2.1.3，Linux 使用 Python 3.12.12 / NumPy 1.26.4。
