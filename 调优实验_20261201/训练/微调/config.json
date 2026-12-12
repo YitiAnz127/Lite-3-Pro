@@ -1,11 +1,4 @@
 {
-  "physical_gpu": {
-    "physical_index": 1,
-    "uuid": null,
-    "name": "NVIDIA L20",
-    "free_mib": 6347,
-    "utilization": 0
-  },
   "seed": 617,
   "epochs": 24,
   "optimizer": "AdamW",
@@ -26,5 +19,5 @@
   "extra_underprediction": 0.35,
   "clean_supervision": 0.2,
   "pair_consistency": 0.15,
-  "initial_checkpoint": "../runs/lite3_terrain_02/best.pt"
+  "initial_checkpoint": "结果/best.pt"
 }

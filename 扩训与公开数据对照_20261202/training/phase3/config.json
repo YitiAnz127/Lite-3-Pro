@@ -1,7 +1,4 @@
 {
-  "physical_gpu": 5,
-  "gpu_name": "NVIDIA L20",
-  "free_mib": 3670,
   "stage": 3,
   "seed": 30003,
   "min_epochs": 32,

@@ -82,10 +82,10 @@ python -m lite3_terrain.transfer_validation run --lock "扩训与公开数据对
 
 视觉训练新增 **141,569 帧、672 个独立训练布局**，其中 31,745 帧来自 256 条闭环物理仿真轨迹。验证和感知测试分别使用另外 104 个布局。三轮训练共 64 个 epoch（28、18、18），固定验证集的复合 loss 从 0.10906 降至 0.06630。后续在 CPU 物理回合中按任务完成、安全、耗时、绝对机械功和指令变化选择高层参数。[训练数据](多轮训练_20261202/数据) · [训练曲线](多轮训练_20261202/收敛曲线.png) · [训练与测试报告](多轮训练_20261202/训练与结果.md)
 
-重新训练需要 NVIDIA GPU、匹配驱动的 PyTorch 和 `onnx==1.17.0`；上述演示与验收使用 ONNX Runtime。原训练使用 PyTorch 2.5.1 的 CUDA 12.4 构建。下例从仓库内的上一阶段检查点启动第一轮；先执行 `nvidia-smi`，把 `--physical-gpu` 的示例值 `0` 改为实际选定的物理卡号：
+重新训练需要 NVIDIA GPU、与驱动匹配的 PyTorch 和 `onnx==1.17.0`。演示与验收使用 ONNX Runtime。以下 Bash 示例从仓库内的检查点启动第一轮训练。运行前请将环境变量 `GPU_DEVICE` 设为训练设备的物理索引。
 
 ```bash
-python -m lite3_terrain.multi_fit --stage 1 --physical-gpu 0 --expanded "多轮训练_20261202/数据" --old-static "结果/训练数据" --old-rollout "调优实验_20261201/数据" --init "调优实验_20261201/训练/微调/best.pt" --out runs/round1
+python -m lite3_terrain.multi_fit --stage 1 --physical-gpu "$GPU_DEVICE" --expanded "多轮训练_20261202/数据" --old-static "结果/训练数据" --old-rollout "调优实验_20261201/数据" --init "调优实验_20261201/训练/微调/best.pt" --out runs/round1
 ```
 
 第 2、3 轮将 `--stage` 依次改为 `2`、`3`，`--init` 指向上一轮的 `best.pt`，并为每轮选择新的输出目录。训练、验证和测试的种子清单随对应数据归档。

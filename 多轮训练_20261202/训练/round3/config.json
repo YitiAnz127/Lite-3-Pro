@@ -1,13 +1,6 @@
 {
   "stage": 3,
   "seed": 12023,
-  "gpu": {
-    "physical_index": 4,
-    "uuid": null,
-    "name": "NVIDIA L20",
-    "free_mib": 31489,
-    "utilization": 0
-  },
   "lr": 5e-05,
   "min_lr": 4e-06,
   "max_epochs": 36,

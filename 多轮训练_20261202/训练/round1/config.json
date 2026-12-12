@@ -1,13 +1,6 @@
 {
   "stage": 1,
   "seed": 12021,
-  "gpu": {
-    "physical_index": 4,
-    "uuid": null,
-    "name": "NVIDIA L20",
-    "free_mib": 31489,
-    "utilization": 0
-  },
   "lr": 0.00028,
   "min_lr": 7e-05,
   "max_epochs": 28,
@@ -24,7 +17,7 @@
     10645
   ],
   "updates_per_epoch": 322,
-  "init": "../terrain_tune_20261201/fit01/best.pt",
+  "init": "调优实验_20261201/训练/微调/best.pt",
   "optimizer": "AdamW",
   "grad_clip": 1.0,
   "weight_decay": 0.0001
